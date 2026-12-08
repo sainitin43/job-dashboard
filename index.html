@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Application Dashboard</title>
+<style>
+:root{
+  --bg:#0b0e14; --panel:#121722; --panel2:#171d2b; --line:#232b3d; --line2:#2e3850;
+  --text:#e6e9f0; --muted:#8b94a8; --dim:#5f6880;
+  --blue:#4f8cff; --blue2:#2f6fe0; --red:#f0656b; --green:#3ecf8e; --amber:#f0b44f; --violet:#a78bfa;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding:24px 24px 48px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted)}
+.updated{color:var(--muted);font-size:13px;text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--blue))}
+.kpi .v{font-size:30px;font-weight:650;letter-spacing:-.02em}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.panel h2{font-size:14px;margin:0 0 12px;font-weight:600;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.panel h2 .hint{color:var(--dim);font-weight:400;font-size:12px}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:16px}
+.btn{background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:6px 12px;cursor:pointer;transition:background .12s,border-color .12s}
+.btn:hover{border-color:var(--blue)}
+.btn.active{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.btn.small{padding:4px 9px;font-size:13px}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-head .m{font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{color:var(--dim);font-size:11px;text-align:center;padding:2px 0}
+.day{position:relative;aspect-ratio:1/1;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;padding:0}
+.day.blank{cursor:default}
+.day.in{color:var(--text);background:var(--panel2)}
+.day.has{border-color:var(--line2)}
+.day.before{opacity:.35;cursor:default}
+.day.today{outline:1px dashed var(--dim);outline-offset:-3px}
+.day.sel{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.day.inrange{background:#1d3158;color:#fff}
+.day .badge{position:absolute;top:2px;right:3px;font-size:10px;font-weight:600;background:rgba(79,140,255,.22);color:#9fc0ff;border-radius:6px;padding:0 4px;line-height:14px}
+.day.sel .badge,.day.inrange .badge{background:rgba(255,255,255,.22);color:#fff}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.range label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+input[type=date],input[type=search]{background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:6px 10px;color:var(--text);color-scheme:dark}
+input[type=search]{flex:1;min-width:180px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:13px;transition:background .12s,border-color .12s}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:rgba(79,140,255,.2);border-color:var(--blue);color:#cfe0ff}
+.chip .n{color:var(--muted);font-size:12px;background:rgba(255,255,255,.06);border-radius:999px;padding:0 6px}
+.chip.on .n{color:#cfe0ff}
+.fgroup{margin-bottom:12px}
+.fgroup:last-child{margin-bottom:0}
+.fgroup .t{color:var(--muted);font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.summary .big{font-size:18px;font-weight:600;margin-bottom:8px}
+.summary .lines{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.summary .lines .k{color:var(--muted)}
+.summary .lines .v{font-weight:600;text-align:right}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.toolbar .spacer{flex:1}
+kbd{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--muted);background:var(--panel)}
+.gsearch{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:14px;padding:6px 8px 6px 16px;margin-bottom:16px;transition:border-color .12s,box-shadow .12s}
+.gsearch:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,140,255,.18)}
+.gsearch .icon{color:var(--muted);font-size:18px;line-height:1}
+.gsearch input{flex:1;background:transparent;border:0;outline:none;font-size:16px;padding:8px 0;color:var(--text);min-width:0}
+.gsearch input::-webkit-search-cancel-button{display:none}
+.gsearch .hint{color:var(--dim);font-size:12px;white-space:nowrap}
+.gsearch .clear{display:none}
+.gsearch.has .clear{display:inline-flex}
+.gsearch.has{border-color:rgba(79,140,255,.55)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(79,140,255,.12);border:1px solid rgba(79,140,255,.35);color:#cfe0ff;border-radius:999px;padding:3px 10px;font-size:12px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:760px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{position:sticky;top:0;background:#161c2a;color:var(--muted);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+thead th .ar{color:var(--blue);margin-left:4px;font-size:11px}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover td{background:rgba(255,255,255,.025)}
+td.date{white-space:nowrap;color:var(--muted)}
+td.role{min-width:260px}
+.status{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;border:1px solid transparent}
+.st-Submitted{background:rgba(79,140,255,.14);color:#9fc0ff;border-color:rgba(79,140,255,.3)}
+.st-Rejected{background:rgba(240,101,107,.14);color:#ff9aa0;border-color:rgba(240,101,107,.3)}
+.st-Interview{background:rgba(62,207,142,.14);color:#7fe3b5;border-color:rgba(62,207,142,.3)}
+.st-Assessment{background:rgba(240,180,79,.14);color:#f5cd86;border-color:rgba(240,180,79,.3)}
+.st-Offer{background:rgba(167,139,250,.16);color:#c4b5fd;border-color:rgba(167,139,250,.35)}
+.note{color:var(--dim);font-size:12px}
+.pill button{background:transparent;border:0;color:inherit;cursor:pointer;padding:0 0 0 2px;font-size:14px;line-height:1}
+.pill.global{background:rgba(62,207,142,.14);border-color:rgba(62,207,142,.4);color:#9fe8c6}
+.jid{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.jid code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.copy{background:transparent;border:1px solid var(--line2);border-radius:6px;color:var(--muted);cursor:pointer;font-size:11px;padding:1px 6px;line-height:16px}
+.copy:hover{border-color:var(--blue);color:var(--text)}
+.copy.done{border-color:var(--green);color:var(--green)}
+td.jidcell{white-space:nowrap}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{fill:var(--muted);font-size:11px}
+.chart .val{fill:var(--text);font-size:11px;font-weight:600}
+.chart .bar{fill:var(--blue)}
+.chart .bar.dim{fill:#2a3650}
+.chart .grid{stroke:#1f2738;stroke-width:1}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;color:var(--muted);font-size:13px}
+@media (max-width:1000px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:16px 12px 32px}}
+/* passcode screen */
+.wrap.locked{display:none}
+.lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.lock-card{width:100%;max-width:380px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:32px 28px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.lock-icon{font-size:28px}
+.lock-title{font-size:20px;margin:0}
+.lock-sub{margin:0;color:var(--muted)}
+.lock-card input[type=password]{background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:11px 12px;font-size:16px;color:var(--text);outline:none}
+.lock-card input[type=password]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,140,255,.18)}
+.remember{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;cursor:pointer}
+.btn.primary{background:var(--blue2);border-color:var(--blue2);color:#fff;padding:10px 14px;font-weight:600}
+.btn.primary:disabled{opacity:.6}
+.lock-msg{min-height:18px;font-size:13px;color:var(--muted)}
+.lock-msg.bad{color:#ff9aa0}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:middle;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.55)}70%{box-shadow:0 0 0 7px rgba(62,207,142,0)}100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}}
+</style>
+</head>
+<body>
+<div class="wrap locked">
+  <header class="top">
+    <div>
+      <h1>Job Application Dashboard</h1>
+      <div class="sub" id="tracking">Tracking since Dec 7, 2026</div>
+    </div>
+    <div class="updated" id="updated"></div>
+  </header>
+
+  <div class="gsearch" id="gsearch">
+    <span class="icon" aria-hidden="true">⌕</span>
+    <input type="search" id="search" placeholder="Search all dates: company, role, job ID, source, bot, status, URL" aria-label="Search all dates" autocomplete="off">
+    <span class="hint"><kbd>/</kbd></span>
+    <button class="btn small clear" id="search-clear" type="button">Clear</button>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+  <div class="grid">
+    <div class="stack">
+      <section class="panel" id="calendar-panel">
+        <h2>Calendar <span class="hint">click a day</span></h2>
+        <div class="row" id="quick" style="margin-bottom:12px">
+          <button class="btn small" data-quick="today">Today</button>
+          <button class="btn small" data-quick="yesterday">Yesterday</button>
+          <button class="btn small" data-quick="last7">Last 7 days</button>
+          <button class="btn small" data-quick="all">All</button>
+        </div>
+        <div class="cal-head">
+          <button class="btn small" id="prev-month" aria-label="Previous month">‹</button>
+          <div class="m" id="month-label"></div>
+          <button class="btn small" id="next-month" aria-label="Next month">›</button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <div class="range">
+          <label>From<input type="date" id="from"></label>
+          <label>To<input type="date" id="to"></label>
+        </div>
+      </section>
+
+      <section class="panel summary" id="summary-panel">
+        <h2 id="summary-heading">Selected period</h2>
+        <div class="big" id="summary-title"></div>
+        <div class="lines" id="summary-lines"></div>
+      </section>
+
+      <section class="panel chart" id="chart-panel">
+        <h2>Submissions per day</h2>
+        <div id="chart"></div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel" id="filters-panel">
+        <h2>Filters <button class="btn small" id="reset">Reset all</button></h2>
+        <div class="fgroup"><div class="t">Source</div><div class="chips" id="chips-source"></div></div>
+        <div class="fgroup"><div class="t">Applied by</div><div class="chips" id="chips-by"></div></div>
+        <div class="fgroup"><div class="t">Status</div><div class="chips" id="chips-status"></div></div>
+      </section>
+
+      <section class="panel" id="results-panel">
+        <h2>Results <span class="row"><span class="hint" id="results-count"></span> <button class="btn small" id="export">Export CSV</button></span></h2>
+        <div class="row" id="active-filters" style="margin-bottom:10px"></div>
+        <div class="note" id="no-rows" style="display:none;padding:6px 0 12px">Nothing matches the current filters.</div>
+        <div class="tablewrap">
+          <table id="table">
+            <thead><tr>
+              <th data-sort="date">Date</th>
+              <th data-sort="company">Company</th>
+              <th data-sort="role">Role</th>
+              <th data-sort="jobId">Job ID</th>
+              <th data-sort="source">Source</th>
+              <th data-sort="by">Applied by</th>
+              <th data-sort="status">Status</th>
+            </tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="lock" id="lock">
+  <div class="lock-card">
+    <div class="lock-icon" aria-hidden="true">🔒</div>
+    <h1 class="lock-title">Job Application Dashboard</h1>
+    <p class="lock-sub">Enter the passcode to view the dashboard.</p>
+    <input type="password" id="passcode" placeholder="Passcode" autocomplete="current-password" aria-label="Passcode">
+    <label class="remember"><input type="checkbox" id="remember" checked> Remember on this device</label>
+    <button class="btn primary" id="unlock" type="button">Unlock</button>
+    <div class="lock-msg" id="lock-msg" role="alert"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  let START = "2026-12-07";
+  let RECS = [];
+  let DATA_UPDATED = "";
+  let DATA_ASOF = "";
+  let END = START;
+  const OUTCOMES = ["Rejected", "Interview", "Assessment", "Offer"];
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+  function p2(n) { return String(n).padStart(2, "0"); }
+  function ymd(y, m, d) { const t = new Date(Date.UTC(y, m, d)); return t.getUTCFullYear() + "-" + p2(t.getUTCMonth() + 1) + "-" + p2(t.getUTCDate()); }
+  function parse(d) { const p = d.split("-").map(Number); return p; }
+  function shift(d, n) { const [y, m, dd] = parse(d); return ymd(y, m - 1, dd + n); }
+  function etToday() {
+    const f = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+    return f.format(new Date());
+  }
+  function fmtLong(d) { const [y, m, dd] = parse(d); const wd = new Date(Date.UTC(y, m - 1, dd)).getUTCDay(); return WD[wd] + ", " + MON[m - 1] + " " + dd + ", " + y; }
+  function fmtMed(d) { const [y, m, dd] = parse(d); return MON[m - 1] + " " + dd + ", " + y; }
+  function fmtShort(d) { const [, m, dd] = parse(d); return MON[m - 1] + " " + dd; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+
+  const TODAY = etToday();
+  function computeEnd() {
+    const lastData = RECS.reduce((a, r) => r.date > a ? r.date : a, START);
+    END = [DATA_ASOF || TODAY, lastData, START].sort().pop();
+  }
+
+  // dateSel: {kind:'all'} | {kind:'day', day} | {kind:'range', from, to}
+  const state = {
+    dateSel: { kind: "all" },
+    source: new Set(), by: new Set(), status: new Set(),
+    q: "",
+    sort: { key: "date", dir: "desc" },
+    month: END.slice(0, 7),
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function dateBounds() {
+    const s = state.dateSel;
+    if (s.kind === "day") return [s.day, s.day];
+    if (s.kind === "range") {
+      let a = s.from || START, b = s.to || "9999-12-31";
+      if (a > b) { const t = a; a = b; b = t; }
+      return [a, b];
+    }
+    return [START, "9999-12-31"];
+  }
+  function globalSearch() { return state.q.length > 0; }
+  function inDates(r) { if (globalSearch()) return true; const [a, b] = dateBounds(); return r.date >= a && r.date <= b; }
+  function matchText(r) {
+    if (!state.q) return true;
+    const hay = [r.company, r.role, r.jobId, r.source, r.by, r.status, r.url].join(" ").toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(t => hay.includes(t));
+  }
+  function shortId(id) {
+    if (!id) return "";
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(id)) return id.slice(0, 8) + "…";
+    if (id.length > 16) return id.slice(0, 14) + "…";
+    return id;
+  }
+
+  // Facet filters excluding one facet, so each chip count reflects the other active filters.
+  function passFacets(r, skip) {
+    if (skip !== "source" && state.source.size && !state.source.has(r.source)) return false;
+    if (skip !== "by" && state.by.size && !state.by.has(r.by)) return false;
+    if (skip !== "status" && state.status.size && !state.status.has(r.status)) return false;
+    return true;
+  }
+  function filtered(opts) {
+    opts = opts || {};
+    return RECS.filter(r => (opts.ignoreDates || inDates(r)) && matchText(r) && passFacets(r, opts.skip));
+  }
+
+  function counts(rows) {
+    const c = { submitted: 0, Rejected: 0, Interview: 0, Assessment: 0, Offer: 0 };
+    rows.forEach(r => {
+      if (r.kind === "submission") c.submitted++;
+      if (r.kind === "outcome") c[r.status] = (c[r.status] || 0) + 1;
+    });
+    return c;
+  }
+
+  function renderKpis() {
+    const c = counts(filtered());
+    const items = [
+      ["Submitted", c.submitted, "var(--blue)"],
+      ["Rejected", c.Rejected, "var(--red)"],
+      ["Interviews", c.Interview, "var(--green)"],
+      ["Assessments", c.Assessment, "var(--amber)"],
+      ["Offers", c.Offer, "var(--violet)"],
+    ];
+    $("kpis").innerHTML = items.map(([l, v, col]) =>
+      '<div class="kpi" style="--c:' + col + '" data-kpi="' + l + '"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>').join("");
+  }
+
+  function periodLabelRaw() {
+    const s = state.dateSel;
+    if (s.kind === "all") return "All days since " + fmtMed(START);
+    if (s.kind === "day") return fmtLong(s.day);
+    const [a, b] = dateBounds();
+    if (a === b) return fmtLong(a);
+    return fmtMed(a) + " – " + fmtMed(b);
+  }
+  function periodLabel() {
+    if (globalSearch()) return "All dates (search)";
+    const s = state.dateSel;
+    if (s.kind === "all") return "All days since " + fmtMed(START);
+    if (s.kind === "day") return fmtLong(s.day);
+    const [a, b] = dateBounds();
+    if (a === b) return fmtLong(a);
+    return fmtMed(a) + " – " + fmtMed(b);
+  }
+
+  function renderSummary() {
+    const c = counts(filtered());
+    $("summary-title").textContent = periodLabel();
+    $("summary-heading").textContent = globalSearch() ? "Search results" : "Selected period";
+    $("summary-lines").innerHTML =
+      '<div class="k">Submitted</div><div class="v" data-sum="submitted">' + c.submitted + '</div>' +
+      '<div class="k">Rejections</div><div class="v" data-sum="rejected">' + c.Rejected + '</div>' +
+      '<div class="k">Interviews</div><div class="v" data-sum="interviews">' + c.Interview + '</div>' +
+      (c.Assessment ? '<div class="k">Assessments</div><div class="v">' + c.Assessment + '</div>' : "") +
+      (c.Offer ? '<div class="k">Offers</div><div class="v">' + c.Offer + '</div>' : "");
+  }
+
+  function renderQuick() {
+    const s = state.dateSel;
+    const g = globalSearch();
+    document.querySelectorAll("#quick .btn").forEach(b => {
+      const k = b.dataset.quick;
+      let on = false;
+      if (k === "all") on = s.kind === "all";
+      if (k === "today") on = s.kind === "day" && s.day === TODAY;
+      if (k === "yesterday") on = s.kind === "day" && s.day === shift(TODAY, -1);
+      if (k === "last7") on = s.kind === "range" && s.quick === "last7";
+      if (g) on = false;
+      b.classList.toggle("active", on);
+    });
+  }
+
+  function renderCalendar() {
+    const [y, m] = state.month.split("-").map(Number);
+    $("month-label").textContent = MONTHS[m - 1] + " " + y;
+    const [sy, sm] = parse(START);
+    $("prev-month").disabled = (y < sy) || (y === sy && m <= sm);
+    const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+    const ndays = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const subs = {};
+    filtered({ ignoreDates: true }).forEach(r => { if (r.kind === "submission") subs[r.date] = (subs[r.date] || 0) + 1; });
+    const g = globalSearch();
+    const [a, b] = g ? [null, null] : dateBounds();
+    const s = state.dateSel;
+    let html = WD.map(w => '<div class="wd">' + w[0] + '</div>').join("");
+    for (let i = 0; i < first; i++) html += '<div class="day blank"></div>';
+    for (let d = 1; d <= ndays; d++) {
+      const key = ymd(y, m - 1, d);
+      const before = key < START;
+      const cls = ["day"];
+      if (before) cls.push("before"); else cls.push("in");
+      if (subs[key]) cls.push("has");
+      if (key === TODAY) cls.push("today");
+      if (!g && s.kind !== "all" && key >= a && key <= b) cls.push(s.kind === "day" || a === b ? "sel" : "inrange");
+      const badge = subs[key] ? '<span class="badge">' + subs[key] + "</span>" : "";
+      html += '<button class="' + cls.join(" ") + '" data-day="' + key + '"' + (before ? " disabled" : "") +
+        ' aria-label="' + fmtLong(key) + (subs[key] ? ", " + subs[key] + " submitted" : "") + '">' + d + badge + "</button>";
+    }
+    $("cal").innerHTML = html;
+    const hide = s.kind === "all" || g;
+    $("from").value = hide ? "" : (s.kind === "day" ? s.day : s.from || "");
+    $("to").value = hide ? "" : (s.kind === "day" ? s.day : s.to || "");
+    $("from").min = START; $("to").min = START;
+  }
+
+  function chipCounts(field) {
+    const rows = filtered({ skip: field });
+    const map = new Map();
+    RECS.forEach(r => { if (!map.has(r[field])) map.set(r[field], 0); });
+    rows.forEach(r => map.set(r[field], (map.get(r[field]) || 0) + 1));
+    return map;
+  }
+  const SOURCE_ORDER = ["Greenhouse", "Lever", "Ashby", "Dice", "Workday", "LinkedIn"];
+  const STATUS_ORDER = ["Submitted", "Rejected", "Interview", "Assessment", "Offer"];
+  function renderChips(id, field, order) {
+    const map = chipCounts(field);
+    let keys = Array.from(map.keys());
+    if (order) {
+      keys.sort((x, y) => {
+        const ix = order.indexOf(x), iy = order.indexOf(y);
+        if (ix >= 0 && iy >= 0) return ix - iy;
+        if (ix >= 0) return -1;
+        if (iy >= 0) return 1;
+        return x.localeCompare(y);
+      });
+    } else {
+      keys.sort((x, y) => (map.get(y) - map.get(x)) || x.localeCompare(y));
+    }
+    $(id).innerHTML = keys.map(k =>
+      '<button class="chip' + (state[field].has(k) ? " on" : "") + '" data-field="' + field + '" data-value="' + esc(k) + '" aria-pressed="' + state[field].has(k) + '">' +
+      esc(k) + '<span class="n">' + map.get(k) + "</span></button>").join("");
+  }
+
+  function sortedRows() {
+    const rows = filtered().slice();
+    const { key, dir } = state.sort;
+    const mul = dir === "asc" ? 1 : -1;
+    rows.sort((x, y) => {
+      const bx = !String(x[key] || ""), by = !String(y[key] || "");
+      if (bx !== by) return bx ? 1 : -1;
+      let c = String(x[key] || "").localeCompare(String(y[key] || ""), undefined, { numeric: true, sensitivity: "base" });
+      if (c !== 0) return c * mul;
+      c = x.company.localeCompare(y.company, undefined, { sensitivity: "base" });
+      if (c === 0) c = x.role.localeCompare(y.role);
+      return c;
+    });
+    return rows;
+  }
+
+  function renderTable() {
+    const rows = sortedRows();
+    $("results-count").textContent = rows.length + (rows.length === 1 ? " row" : " rows");
+    $("no-rows").style.display = rows.length ? "none" : "";
+    document.querySelector("#results-panel .tablewrap").style.display = rows.length ? "" : "none";
+    document.querySelectorAll("thead th").forEach(th => {
+      const k = th.dataset.sort;
+      const base = th.textContent.replace(/[▲▼]/g, "").trim();
+      th.innerHTML = esc(base) + (state.sort.key === k ? '<span class="ar">' + (state.sort.dir === "asc" ? "▲" : "▼") + "</span>" : "");
+    });
+    $("tbody").innerHTML = rows.map(r => {
+      const u = safeUrl(r.url);
+      const role = u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.role) + "</a>" : esc(r.role);
+      const note = r.kind === "outcome" ? ' <span class="note">(reply received)</span>' : "";
+      return "<tr>" +
+        '<td class="date">' + esc(fmtShort(r.date)) + "</td>" +
+        "<td>" + esc(r.company) + "</td>" +
+        '<td class="role">' + role + note + "</td>" +
+        '<td class="jidcell">' + (r.jobId ? '<span class="jid"><code title="' + esc(r.jobId) + '">' + esc(shortId(r.jobId)) + '</code><button class="copy" type="button" data-copy="' + esc(r.jobId) + '" title="Copy job ID" aria-label="Copy job ID ' + esc(r.jobId) + '">Copy</button></span>' : '<span class="note">—</span>') + "</td>" +
+        "<td>" + esc(r.source) + "</td>" +
+        "<td>" + esc(r.by) + "</td>" +
+        '<td><span class="status st-' + esc(r.status) + '">' + esc(r.status) + "</span></td>" +
+        "</tr>";
+    }).join("");
+
+    const pills = [];
+    const s = state.dateSel;
+    if (globalSearch()) {
+      const back = s.kind === "all" ? "all days" : periodLabelRaw();
+      pills.push('<span class="pill global">Searching all dates for "' + esc(state.q) + '"<button type="button" data-clear-search aria-label="Clear search" title="Clear search and go back to ' + esc(back) + '">×</button></span>');
+    } else if (s.kind !== "all") pills.push('<span class="pill">' + esc(periodLabel()) + "</span>");
+    state.source.forEach(v => pills.push('<span class="pill">Source: ' + esc(v) + "</span>"));
+    state.by.forEach(v => pills.push('<span class="pill">Applied by: ' + esc(v) + "</span>"));
+    state.status.forEach(v => pills.push('<span class="pill">Status: ' + esc(v) + "</span>"));
+    $("active-filters").innerHTML = pills.join("");
+  }
+
+  function renderChart() {
+    const subs = {};
+    filtered({ ignoreDates: true }).forEach(r => { if (r.kind === "submission") subs[r.date] = (subs[r.date] || 0) + 1; });
+    const days = [];
+    for (let d = START; d <= END; d = shift(d, 1)) days.push(d);
+    const W = 320, H = 170, padL = 26, padR = 6, padT = 18, padB = 26;
+    const max = Math.max(1, ...days.map(d => subs[d] || 0));
+    const step = (W - padL - padR) / days.length;
+    const bw = Math.min(40, step * 0.62);
+    const [a, b] = dateBounds();
+    const sel = state.dateSel.kind !== "all" && !globalSearch();
+    let svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Submissions per day">';
+    const ticks = max <= 5 ? max : 4;
+    for (let i = 0; i <= ticks; i++) {
+      const v = Math.round(max * i / ticks);
+      const y = padT + (H - padT - padB) * (1 - v / max);
+      svg += '<line class="grid" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y + '" y2="' + y + '"/>';
+      svg += '<text x="' + (padL - 5) + '" y="' + (y + 4) + '" text-anchor="end">' + v + "</text>";
+    }
+    const labelEvery = Math.ceil(days.length / 8);
+    days.forEach((d, i) => {
+      const v = subs[d] || 0;
+      const h = (H - padT - padB) * v / max;
+      const x = padL + step * i + (step - bw) / 2;
+      const y = H - padB - h;
+      const dim = sel && !(d >= a && d <= b);
+      svg += '<rect class="bar' + (dim ? " dim" : "") + '" x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="3"><title>' + fmtLong(d) + ": " + v + " submitted</title></rect>";
+      if (v) svg += '<text class="val" x="' + (x + bw / 2) + '" y="' + (y - 5) + '" text-anchor="middle">' + v + "</text>";
+      if (i % labelEvery === 0 || i === days.length - 1) svg += '<text x="' + (x + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + fmtShort(d) + "</text>";
+    });
+    svg += "</svg>";
+    $("chart").innerHTML = svg;
+  }
+
+  function renderAll() {
+    renderKpis(); renderSummary(); renderQuick(); renderCalendar();
+    renderChips("chips-source", "source", SOURCE_ORDER);
+    renderChips("chips-by", "by", null);
+    renderChips("chips-status", "status", STATUS_ORDER);
+    renderTable(); renderChart();
+  }
+
+  // Events
+  function clearSearch() {
+    state.q = "";
+    $("search").value = "";
+    $("gsearch").classList.remove("has");
+  }
+  $("quick").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-quick]"); if (!b) return;
+    clearSearch();
+    const k = b.dataset.quick;
+    if (k === "all") state.dateSel = { kind: "all" };
+    if (k === "today") state.dateSel = { kind: "day", day: TODAY };
+    if (k === "yesterday") state.dateSel = { kind: "day", day: shift(TODAY, -1) };
+    if (k === "last7") state.dateSel = { kind: "range", from: shift(TODAY, -6), to: TODAY, quick: "last7" };
+    const focus = state.dateSel.kind === "day" ? state.dateSel.day : (state.dateSel.to || END);
+    state.month = focus.slice(0, 7);
+    renderAll();
+  });
+  $("cal").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-day]"); if (!b || b.disabled) return;
+    const d = b.dataset.day;
+    clearSearch();
+    if (state.dateSel.kind === "day" && state.dateSel.day === d) state.dateSel = { kind: "all" };
+    else state.dateSel = { kind: "day", day: d };
+    renderAll();
+  });
+  function onRange() {
+    clearSearch();
+    const f = $("from").value, t = $("to").value;
+    if (!f && !t) state.dateSel = { kind: "all" };
+    else if (f && t && f === t) state.dateSel = { kind: "day", day: f };
+    else state.dateSel = { kind: "range", from: f, to: t };
+    renderAll();
+  }
+  $("from").addEventListener("change", onRange);
+  $("to").addEventListener("change", onRange);
+  $("prev-month").addEventListener("click", () => { const [y, m] = state.month.split("-").map(Number); state.month = ymd(y, m - 2, 1).slice(0, 7); renderCalendar(); });
+  $("next-month").addEventListener("click", () => { const [y, m] = state.month.split("-").map(Number); state.month = ymd(y, m, 1).slice(0, 7); renderCalendar(); });
+
+  $("filters-panel").addEventListener("click", (e) => {
+    const c = e.target.closest(".chip"); if (!c) return;
+    const set = state[c.dataset.field];
+    const v = c.dataset.value;
+    if (set.has(v)) set.delete(v); else set.add(v);
+    renderAll();
+  });
+  $("search").addEventListener("input", (e) => { state.q = e.target.value.trim(); $("gsearch").classList.toggle("has", !!state.q); renderAll(); });
+  $("search-clear").addEventListener("click", () => { clearSearch(); renderAll(); $("search").focus(); });
+  $("active-filters").addEventListener("click", (e) => { if (e.target.closest("[data-clear-search]")) { clearSearch(); renderAll(); } });
+  document.addEventListener("keydown", (e) => {
+    const t = e.target;
+    const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+    if (e.key === "/" && !typing) { e.preventDefault(); $("search").focus(); $("search").select(); }
+    if (e.key === "Escape" && t === $("search")) { clearSearch(); renderAll(); $("search").blur(); }
+  });
+  $("tbody").addEventListener("click", (e) => {
+    const b = e.target.closest("button.copy"); if (!b) return;
+    const v = b.dataset.copy;
+    const done = () => { b.textContent = "Copied"; b.classList.add("done"); setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1200); };
+    const fallback = () => {
+      const ta = document.createElement("textarea"); ta.value = v; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (err) {}
+      ta.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fallback); else fallback();
+  });
+  $("reset").addEventListener("click", () => {
+    state.dateSel = { kind: "all" }; state.source.clear(); state.by.clear(); state.status.clear();
+    clearSearch();
+    renderAll();
+  });
+  document.querySelector("thead").addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-sort]"); if (!th) return;
+    const k = th.dataset.sort;
+    if (state.sort.key === k) state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc";
+    else state.sort = { key: k, dir: k === "date" ? "desc" : "asc" };
+    renderTable();
+  });
+
+  function csvCell(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  $("export").addEventListener("click", () => {
+    const rows = sortedRows();
+    const lines = [["Date", "Company", "Role", "Job ID", "Job URL", "Source", "Applied by", "Status"].join(",")];
+    rows.forEach(r => lines.push([r.date, r.company, r.role, r.jobId || "", r.url, r.source, r.by, r.status].map(csvCell).join(",")));
+    const blob = new Blob(["\ufeff" + lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    const s = state.dateSel;
+    a.download = globalSearch() ? "applications_search_" + state.q.replace(/[^a-z0-9]+/gi, "_") + ".csv" :
+      "applications_" + (s.kind === "all" ? "since_" + START : dateBounds().join("_to_")) + ".csv";
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+
+  function setUpdated() {
+    $("updated").innerHTML = '<span class="live-dot" title="Checks for new data every minute"></span>Last updated: ' + esc(DATA_UPDATED || "");
+  }
+
+  // ---------- encryption / passcode ----------
+  const DATA_URL = "data.enc.json";
+  const STORE_KEY = "jobdash_key_v1";
+  const b64d = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const b64e = (buf) => { const b = new Uint8Array(buf); let s = ""; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); };
+  let encFile = null;
+  let encRaw = "";
+  let aesKey = null;
+
+  async function fetchEnc() {
+    const res = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("data " + res.status);
+    const text = await res.text();
+    return { text, json: JSON.parse(text) };
+  }
+  async function deriveKey(pass, salt, iter) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base,
+      { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+  }
+  async function decryptWith(key, payload) {
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(payload.iv) }, key, b64d(payload.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  function applyData(d) {
+    START = d.start || "2026-12-07";
+    RECS = d.records || [];
+    DATA_UPDATED = d.updated || "";
+    DATA_ASOF = d.asof || "";
+    computeEnd();
+    setUpdated();
+    $("tracking").textContent = "Tracking since " + fmtMed(START);
+  }
+  function showApp() {
+    $("lock").style.display = "none";
+    document.querySelector(".wrap").classList.remove("locked");
+    renderAll();
+  }
+  function lockMsg(t, bad) { const m = $("lock-msg"); m.textContent = t; m.classList.toggle("bad", !!bad); }
+
+  async function tryPasscode() {
+    const input = $("passcode");
+    const pass = input.value;
+    if (!pass) { lockMsg("Enter the passcode.", true); return; }
+    const btn = $("unlock"); btn.disabled = true; lockMsg("Unlocking\u2026", false);
+    try {
+      if (!encFile) { const f = await fetchEnc(); encFile = f.json; encRaw = f.text; }
+      const key = await deriveKey(pass, b64d(encFile.salt), encFile.iter || 250000);
+      const data = await decryptWith(key, encFile);
+      aesKey = key;
+      input.value = "";
+      try {
+        if ($("remember").checked) {
+          localStorage.setItem(STORE_KEY, JSON.stringify({ k: b64e(await crypto.subtle.exportKey("raw", key)), salt: encFile.salt, iter: encFile.iter || 250000 }));
+        } else {
+          localStorage.removeItem(STORE_KEY);
+        }
+      } catch (e) {}
+      applyData(data);
+      lockMsg("", false);
+      showApp();
+      startPolling();
+    } catch (e) {
+      lockMsg(encFile ? "Wrong passcode" : "Could not load the data. Check your connection and try again.", true);
+      input.select();
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function tryRemembered() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { saved = null; }
+    if (!saved || !saved.k) return false;
+    try {
+      const f = await fetchEnc(); encFile = f.json; encRaw = f.text;
+      if (saved.salt !== encFile.salt || (saved.iter || 250000) !== (encFile.iter || 250000)) return false;
+      const key = await crypto.subtle.importKey("raw", b64d(saved.k), { name: "AES-GCM" }, true, ["decrypt"]);
+      const data = await decryptWith(key, encFile);
+      aesKey = key;
+      applyData(data);
+      showApp();
+      startPolling();
+      return true;
+    } catch (e) {
+      try { localStorage.removeItem(STORE_KEY); } catch (e2) {}
+      return false;
+    }
+  }
+
+  let pollTimer = null;
+  function startPolling() {
+    if (pollTimer) return;
+    pollTimer = setInterval(poll, 60000);
+  }
+  async function poll() {
+    if (!aesKey) return;
+    try {
+      const f = await fetchEnc();
+      if (f.text === encRaw) return;
+      const data = await decryptWith(aesKey, f.json);
+      encFile = f.json; encRaw = f.text;
+      applyData(data);
+      renderAll();
+    } catch (e) { /* keep showing the last good data */ }
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+
+  $("unlock").addEventListener("click", tryPasscode);
+  $("passcode").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); tryPasscode(); } });
+
+  
+  tryRemembered().then((ok) => { if (!ok) setTimeout(() => $("passcode").focus(), 50); });
+})();
+</script>
+</body>
+</html>
