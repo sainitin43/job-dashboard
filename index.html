@@ -129,6 +129,24 @@ td.jidcell{white-space:nowrap}
 .lock-msg.bad{color:#ff9aa0}
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:middle;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.55)}70%{box-shadow:0 0 0 7px rgba(62,207,142,0)}100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}}
+
+.goal{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px}
+.goal .gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
+.goal .big{font-size:44px;font-weight:750;letter-spacing:-.02em;color:var(--blue)}
+.goal .big small{font-size:22px;color:var(--muted);font-weight:500}
+.goal .gt{font-size:16px;font-weight:600}
+.goal .bar{height:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:12px 0 14px}
+.goal .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--green))}
+.goal .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.goal h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.goal .kv{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dashed var(--line)}
+.goal table{width:100%;border-collapse:collapse;font-size:13px}
+.goal th,.goal td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.goal th{color:var(--muted);font-weight:500}
+.goal .muted{color:var(--muted);font-size:12.5px}
+.goal .full{grid-column:1/-1}
+@media (max-width:1000px){.goal .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.goal .cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -147,6 +165,8 @@ td.jidcell{white-space:nowrap}
     <span class="hint"><kbd>/</kbd></span>
     <button class="btn small clear" id="search-clear" type="button">Clear</button>
   </div>
+
+  <section class="goal" id="goal-panel" aria-label="Today's goal" style="display:none"></section>
 
   <section class="kpis" id="kpis" aria-label="Key figures"></section>
 
@@ -522,7 +542,52 @@ td.jidcell{white-space:nowrap}
     $("chart").innerHTML = svg;
   }
 
+  let EXTRA = null;
+  function kvList(o) {
+    const ks = Object.keys(o || {});
+    if (!ks.length) return '<div class="muted">None</div>';
+    return ks.map(k => '<div class="kv"><span>' + esc(k) + '</span><b>' + o[k] + '</b></div>').join("");
+  }
+  function renderGoal() {
+    const el = $("goal-panel");
+    if (!EXTRA || !EXTRA.goal) { el.style.display = "none"; return; }
+    el.style.display = "";
+    const g = EXTRA.goal;
+    const subs = RECS.filter(r => r.kind === "submission");
+    const tally = (rows, key) => { const c = {}; rows.forEach(r => { const k = r[key] || "Other"; c[k] = (c[k] || 0) + 1; }); return Object.fromEntries(Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))); };
+    const cur = { Submitted: 0, Rejected: 0, Assessment: 0, Interview: 0, Offer: 0 };
+    subs.forEach(r => { cur[r.status] = (cur[r.status] || 0) + 1; });
+    const oc = counts(RECS);
+    const pct = Math.min(100, Math.round(100 * g.submitted / g.target));
+    const today = subs.filter(r => r.date === g.date).sort((a, b) => a.company.localeCompare(b.company));
+    const link = r => safeUrl(r.url) ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.company) + '</a>' : esc(r.company);
+    const todayRows = today.length ? today.map(r => '<tr><td>' + link(r) + '</td><td>' + esc(r.role) + '</td><td>' + esc(shortId(r.jobId)) + '</td><td>' + esc(r.source) + '</td><td>' + esc(r.who || "") + '</td><td>' + esc(r.status) + '</td><td>' + esc(r.confirmed || (r.src === "Gmail" ? "Gmail only" : "")) + '</td></tr>').join("")
+      : '<tr><td colspan="7" class="muted">No submissions recorded yet today.</td></tr>';
+    const pend = (EXTRA.pending || []);
+    const pendRows = pend.length ? pend.map(p => '<tr><td>' + link(p) + '</td><td>' + esc(p.role) + '</td><td>' + esc(p.source) + '</td><td>' + esc(p.list) + '</td><td>' + (p.submitted ? "Submitted since" : "Not submitted") + '</td><td class="muted">' + esc(p.reason) + '</td></tr>').join("") : '<tr><td colspan="6" class="muted">None</td></tr>';
+    const gm = EXTRA.gmail || {};
+    const li = EXTRA.linkedinLeads || {};
+    el.innerHTML =
+      '<div class="gh"><div class="big">' + g.submitted + '<small> / ' + g.target + '</small></div>' +
+      '<div><div class="gt">Submitted today (' + esc(fmtLong(g.date)) + ', ET) vs goal of ' + g.target + '</div>' +
+      '<div class="muted">' + Math.max(0, g.target - g.submitted) + ' more to reach the goal</div></div></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="cols">' +
+      '<div><h3>Today by platform</h3>' + kvList(g.bySource) + '</div>' +
+      '<div><h3>Today: GROK vs Sai</h3>' + kvList(g.byWho) + '</div>' +
+      '<div><h3>Since Dec 7: current status</h3>' + kvList(cur) + '</div>' +
+      '<div><h3>Since Dec 7: replies received</h3>' + kvList({ Rejected: oc.Rejected, Interview: oc.Interview, Assessment: oc.Assessment, Offer: oc.Offer }) + '</div>' +
+      '<div><h3>Since Dec 7: by platform</h3>' + kvList(tally(subs, "source")) + '</div>' +
+      '<div><h3>Since Dec 7: GROK vs Sai</h3>' + kvList(tally(subs, "who")) + '</div>' +
+      '<div><h3>Since Dec 7: submitted</h3><div class="kv"><span>All submissions</span><b>' + subs.length + '</b></div></div>' +
+      '<div><h3>Other sources</h3><div class="muted">LinkedIn post leads: ' + (li.total || 0) + ' found, ' + (li.submitted || 0) + ' submitted.<br>Gmail checked ' + esc(gm.checkedAt || "n/a") + ': ' + (gm.confirmations || 0) + ' confirmations today, ' + (gm.added || 0) + ' not already in the ledger.</div></div>' +
+      '<div class="full"><h3>Today\'s applications</h3><table><thead><tr><th>Company</th><th>Role</th><th>Job ID</th><th>Platform</th><th>Applied by</th><th>Status</th><th>Confirmation</th></tr></thead><tbody>' + todayRows + '</tbody></table></div>' +
+      '<div class="full"><h3>Pending manual applications (not counted as submitted)</h3><table><thead><tr><th>Company</th><th>Role</th><th>Platform</th><th>List</th><th>State</th><th>Reason</th></tr></thead><tbody>' + pendRows + '</tbody></table></div>' +
+      '</div>';
+  }
+
   function renderAll() {
+    renderGoal();
     renderKpis(); renderSummary(); renderQuick(); renderCalendar();
     renderChips("chips-source", "source", SOURCE_ORDER);
     renderChips("chips-by", "by", null);
@@ -658,6 +723,7 @@ td.jidcell{white-space:nowrap}
     RECS = d.records || [];
     DATA_UPDATED = d.updated || "";
     DATA_ASOF = d.asof || "";
+    EXTRA = d.extra || null;
     computeEnd();
     setUpdated();
     $("tracking").textContent = "Tracking since " + fmtMed(START);
