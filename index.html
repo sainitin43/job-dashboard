@@ -583,7 +583,7 @@ td.jidcell{white-space:nowrap}
       '<div><h3>Since Dec 7: current status</h3>' + kvList(cur) + '</div>' +
       '<div><h3>Since Dec 7: replies received</h3>' + kvList({ Rejected: oc.Rejected, Interview: oc.Interview, Assessment: oc.Assessment, Offer: oc.Offer }) + '</div>' +
       '<div><h3>Since Dec 7: by platform (all submitted)</h3>' + kvList(tally(subs.filter(r => r.applied !== false), "source")) + '</div>' +
-      '<div><h3>Since Dec 7: GROK vs Sai</h3>' + kvList(tally(subs, "who")) + '</div>' +
+      '<div><h3>Since Dec 7: GROK vs Sai (all submitted)</h3>' + kvList(tally(subs.filter(r => r.applied !== false), "who")) + '</div>' +
       '<div><h3>Since Dec 7: submitted</h3><div class="kv"><span>Full-time, non-Dice</span><b>' + (at.counted != null ? at.counted : subs.length) + '</b></div>' +
         '<div class="kv"><span>Dice (not counted)</span><b>' + (at.dice || 0) + '</b></div>' +
         '<div class="kv"><span>Contract, non-Dice (not counted)</span><b>' + (at.contract || 0) + '</b></div>' +
