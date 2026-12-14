@@ -134,6 +134,7 @@ td.jidcell{white-space:nowrap}
 .goal .gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
 .goal .big{font-size:44px;font-weight:750;letter-spacing:-.02em;color:var(--blue)}
 .goal .big small{font-size:22px;color:var(--muted);font-weight:500}
+.goal .dice-line{color:var(--muted);font-size:13px;margin:-6px 0 12px}
 .goal .gt{font-size:16px;font-weight:600}
 .goal .bar{height:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:12px 0 14px}
 .goal .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--green))}
@@ -556,32 +557,39 @@ td.jidcell{white-space:nowrap}
     const subs = RECS.filter(r => r.kind === "submission");
     const tally = (rows, key) => { const c = {}; rows.forEach(r => { const k = r[key] || "Other"; c[k] = (c[k] || 0) + 1; }); return Object.fromEntries(Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))); };
     const cur = { Submitted: 0, Rejected: 0, Assessment: 0, Interview: 0, Offer: 0 };
-    subs.forEach(r => { cur[r.status] = (cur[r.status] || 0) + 1; });
+    subs.forEach(r => { if (r.applied === false) return; cur[r.status] = (cur[r.status] || 0) + 1; });
+    const at = g.allTime || {};
     const oc = counts(RECS);
     const pct = Math.min(100, Math.round(100 * g.submitted / g.target));
     const today = subs.filter(r => r.date === g.date).sort((a, b) => a.company.localeCompare(b.company));
     const link = r => safeUrl(r.url) ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.company) + '</a>' : esc(r.company);
-    const todayRows = today.length ? today.map(r => '<tr><td>' + link(r) + '</td><td>' + esc(r.role) + '</td><td>' + esc(shortId(r.jobId)) + '</td><td>' + esc(r.source) + '</td><td>' + esc(r.who || "") + '</td><td>' + esc(r.status) + '</td><td>' + esc(r.confirmed || (r.src === "Gmail" ? "Gmail only" : "")) + '</td></tr>').join("")
-      : '<tr><td colspan="7" class="muted">No submissions recorded yet today.</td></tr>';
+    const todayRows = today.length ? today.map(r => '<tr><td>' + link(r) + '</td><td>' + esc(r.role) + '</td><td>' + esc(shortId(r.jobId)) + '</td><td>' + esc(r.source) + '</td><td>' + esc(r.who || "") + '</td><td>' + esc(r.status) + '</td><td>' + esc(r.confirmed || (r.src === "Gmail" ? "Gmail only" : "")) + '</td><td>' + (r.applied === false ? "Not submitted" : r.dice ? "Dice, not counted" : r.contract ? "Contract, not counted" : "Counted") + '</td></tr>').join("")
+      : '<tr><td colspan="8" class="muted">No submissions recorded yet today.</td></tr>';
     const pend = (EXTRA.pending || []);
     const pendRows = pend.length ? pend.map(p => '<tr><td>' + link(p) + '</td><td>' + esc(p.role) + '</td><td>' + esc(p.source) + '</td><td>' + esc(p.list) + '</td><td>' + (p.submitted ? "Submitted since" : "Not submitted") + '</td><td class="muted">' + esc(p.reason) + '</td></tr>').join("") : '<tr><td colspan="6" class="muted">None</td></tr>';
     const gm = EXTRA.gmail || {};
     const li = EXTRA.linkedinLeads || {};
     el.innerHTML =
       '<div class="gh"><div class="big">' + g.submitted + '<small> / ' + g.target + '</small></div>' +
-      '<div><div class="gt">Submitted today (' + esc(fmtLong(g.date)) + ', ET) vs goal of ' + g.target + '</div>' +
+      '<div><div class="gt">Full-time, non-Dice applications submitted today (' + esc(fmtLong(g.date)) + ', ET) vs goal of ' + g.target + '</div>' +
       '<div class="muted">' + Math.max(0, g.target - g.submitted) + ' more to reach the goal</div></div></div>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="dice-line">Dice today: ' + (g.diceToday || 0) + ', not counted' +
+        (g.contractToday ? ' &middot; Contract roles today: ' + g.contractToday + ', not counted' : '') +
+        (g.notSubmittedToday ? ' &middot; ' + g.notSubmittedToday + ' Dice rows marked Manual/Skipped, not submitted' : '') + '</div>' +
       '<div class="cols">' +
-      '<div><h3>Today by platform</h3>' + kvList(g.bySource) + '</div>' +
+      '<div><h3>Today by platform (all submitted)</h3>' + kvList(g.bySourceAll || g.bySource) + '</div>' +
       '<div><h3>Today: GROK vs Sai</h3>' + kvList(g.byWho) + '</div>' +
       '<div><h3>Since Dec 7: current status</h3>' + kvList(cur) + '</div>' +
       '<div><h3>Since Dec 7: replies received</h3>' + kvList({ Rejected: oc.Rejected, Interview: oc.Interview, Assessment: oc.Assessment, Offer: oc.Offer }) + '</div>' +
-      '<div><h3>Since Dec 7: by platform</h3>' + kvList(tally(subs, "source")) + '</div>' +
+      '<div><h3>Since Dec 7: by platform (all submitted)</h3>' + kvList(tally(subs.filter(r => r.applied !== false), "source")) + '</div>' +
       '<div><h3>Since Dec 7: GROK vs Sai</h3>' + kvList(tally(subs, "who")) + '</div>' +
-      '<div><h3>Since Dec 7: submitted</h3><div class="kv"><span>All submissions</span><b>' + subs.length + '</b></div></div>' +
+      '<div><h3>Since Dec 7: submitted</h3><div class="kv"><span>Full-time, non-Dice</span><b>' + (at.counted != null ? at.counted : subs.length) + '</b></div>' +
+        '<div class="kv"><span>Dice (not counted)</span><b>' + (at.dice || 0) + '</b></div>' +
+        '<div class="kv"><span>Contract, non-Dice (not counted)</span><b>' + (at.contract || 0) + '</b></div>' +
+        '<div class="kv"><span>All submitted rows</span><b>' + (at.applied != null ? at.applied : subs.length) + '</b></div></div>' +
       '<div><h3>Other sources</h3><div class="muted">LinkedIn post leads: ' + (li.total || 0) + ' found, ' + (li.submitted || 0) + ' submitted.<br>Gmail checked ' + esc(gm.checkedAt || "n/a") + ': ' + (gm.confirmations || 0) + ' confirmations today, ' + (gm.added || 0) + ' not already in the ledger.</div></div>' +
-      '<div class="full"><h3>Today\'s applications</h3><table><thead><tr><th>Company</th><th>Role</th><th>Job ID</th><th>Platform</th><th>Applied by</th><th>Status</th><th>Confirmation</th></tr></thead><tbody>' + todayRows + '</tbody></table></div>' +
+      '<div class="full"><h3>Today\'s applications</h3><table><thead><tr><th>Company</th><th>Role</th><th>Job ID</th><th>Platform</th><th>Applied by</th><th>Status</th><th>Confirmation</th><th>Counts?</th></tr></thead><tbody>' + todayRows + '</tbody></table></div>' +
       '<div class="full"><h3>Pending manual applications (not counted as submitted)</h3><table><thead><tr><th>Company</th><th>Role</th><th>Platform</th><th>List</th><th>State</th><th>Reason</th></tr></thead><tbody>' + pendRows + '</tbody></table></div>' +
       '</div>';
   }
