@@ -2,1638 +2,2071 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Application Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Search OS · Sai Nithin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0d080e;
-  --bg-glow1:rgba(138,48,112,.42);
-  --bg-glow2:rgba(92,28,84,.28);
-  --card:rgba(24,15,24,.84);
-  --card2:rgba(32,20,32,.78);
-  --subcard:rgba(255,255,255,.035);
-  --line:rgba(255,215,238,.085);
-  --line2:rgba(255,215,238,.16);
-  --text:#f7f1f6;
-  --muted:#b8a7b6;
-  --dim:#8f7d8e;
-  --pink:#f08bc6;
-  --pink2:#d95ca8;
-  --pink-soft:rgba(240,139,198,.16);
-  --amber:#f5b553;
-  --green:#34d399;
-  --red:#fb7185;
-  --violet:#c084fc;
-  --cyan:#38bdf8;
-  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --side-w:268px;
-  --radius:22px;
-}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font:13.5px/1.5 var(--sans);
-  background-image:
-    radial-gradient(900px 460px at 50% -6%, var(--bg-glow1), transparent 65%),
-    radial-gradient(640px 420px at 88% 24%, var(--bg-glow2), transparent 60%),
-    radial-gradient(520px 380px at 10% 90%, rgba(120,38,94,.20), transparent 60%),
-    linear-gradient(180deg, #160c16 0%, #0d080e 42%, #0a060b 100%);
-  background-attachment:fixed;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:var(--pink);text-decoration:none}
-a:hover{color:#fbcfe8;text-decoration:underline}
-button,input,select{font:inherit;color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+  :root {
+    --bg-0: #080f15;
+    --bg-1: #0e1821;
+    --bg-2: #16242f;
+    --glass: rgba(16, 25, 33, 0.66);
+    --glass-strong: rgba(18, 29, 39, 0.78);
+    --glass-soft: rgba(255, 255, 255, 0.045);
+    --border: rgba(255, 255, 255, 0.095);
+    --border-hi: rgba(255, 255, 255, 0.16);
+    --specular: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    --ice: #b8e3ff;
+    --ice-hi: #d6f0ff;
+    --ice-mid: #9bd6ff;
+    --ice-deep: #5cb8f5;
+    --ice-glow: rgba(155, 214, 255, 0.34);
+    --text: #f0f6fb;
+    --text-2: #8ba0b2;
+    --text-3: #5d7386;
+    --sage: #9ad8c0;
+    --rose: #e6a8ad;
+    --amber: #e6cfa0;
+    --radius: 22px;
+    --radius-sm: 14px;
+    --pill: 999px;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
 
-/* ---------- App Shell ---------- */
-.wrap{display:flex;min-height:100vh}
-.wrap.locked{display:none}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ---------- V40 Signature Floating Sidebar + White Right Rail ---------- */
-.side{
-  position:fixed;top:14px;left:14px;bottom:14px;width:var(--side-w);z-index:50;
-  border-radius:26px;overflow:hidden;display:flex;
-  box-shadow:0 24px 64px rgba(0,0,0,.6), 0 0 0 1px rgba(255,215,238,.11);
-}
-.side-dark{
-  flex:1;min-width:0;display:flex;flex-direction:column;
-  background:linear-gradient(180deg, rgba(68,28,60,.92) 0%, rgba(28,15,28,.96) 44%, rgba(18,10,19,.98) 100%);
-  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  padding:18px 0 14px 12px;
-}
-.brand{display:flex;align-items:center;gap:10px;padding:0 12px 14px 4px}
-.brand-ic{
-  width:36px;height:36px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
-  background:radial-gradient(circle at 30% 30%, rgba(240,139,198,.55), rgba(110,44,96,.55));
-  border:1px solid rgba(255,220,240,.22);color:#fff;font-weight:700;font-size:13px;
-}
-.brand-t{font-weight:650;font-size:14.5px;line-height:1.2;color:#fff}
-.brand-s{font-size:11.5px;color:var(--muted)}
+  html, body {
+    min-height: 100%;
+    background: var(--bg-0);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
 
-.side-search{
-  margin:0 12px 14px 2px;display:flex;align-items:center;gap:7px;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);
-  border-radius:999px;padding:6px 11px;font-size:12px;color:var(--muted);cursor:pointer;
-  transition:border-color .15s,background .15s;
-}
-.side-search:hover{background:rgba(255,255,255,.11);border-color:rgba(255,215,238,.2)}
-.side-search .sk{margin-left:auto;font:10px ui-monospace,monospace;background:rgba(0,0,0,.3);padding:1px 6px;border-radius:6px;color:var(--muted)}
+  .num { font-variant-numeric: tabular-nums; }
 
-.nav-list{display:flex;flex-direction:column;gap:7px;position:relative}
-.nav-item{
-  position:relative;display:flex;align-items:center;gap:10px;height:40px;
-  padding:0 12px 0 13px;margin-right:12px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.07);
-  background:rgba(255,255,255,.055);color:#dfd2de;
-  cursor:pointer;text-align:left;font-size:13px;font-weight:500;
-  transition:background .22s ease,color .22s ease,margin .22s cubic-bezier(.22,1,.36,1),border-radius .22s ease;
-}
-.nav-item:hover:not(.active){background:rgba(255,255,255,.11);color:#fff}
-.nav-item .nic{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.88}
-.nav-item .nbadge{
-  margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;
-  display:inline-flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:700;background:var(--amber);color:#1d1106;
-  transition:background .22s,color .22s;
-}
-.nav-item.active{
-  margin-right:0;border-radius:999px 0 0 999px;
-  background:#ffffff;color:#170f17;border-color:#ffffff;font-weight:650;
-  box-shadow:-4px 6px 18px rgba(0,0,0,.22);z-index:2;
-}
-.nav-item.active .nic{opacity:1;color:#170f17}
-.nav-item.active .nbadge{background:#170f17;color:#ffffff}
-.nav-item.active::before{
-  content:"";position:absolute;right:0;top:-14px;width:14px;height:14px;pointer-events:none;
-  background:radial-gradient(circle at 0 0, transparent 13.8px, #ffffff 14.3px);
-}
-.nav-item.active::after{
-  content:"";position:absolute;right:0;bottom:-14px;width:14px;height:14px;pointer-events:none;
-  background:radial-gradient(circle at 0 14px, transparent 13.8px, #ffffff 14.3px);
-}
+  /* ---------- Atmospheric Nordic Canopy / Topographic Backdrop ---------- */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 68% 58% at 24% 18%, rgba(86, 152, 198, 0.22) 0%, rgba(28, 52, 70, 0.14) 42%, transparent 74%),
+      radial-gradient(ellipse 56% 52% at 80% 14%, rgba(145, 206, 245, 0.14) 0%, transparent 64%),
+      radial-gradient(ellipse 75% 65% at 50% 95%, rgba(24, 52, 68, 0.34) 0%, transparent 72%),
+      linear-gradient(155deg, #091118 0%, #0f1b24 44%, #15232e 78%, #0b141c 100%);
+  }
+  .backdrop svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.55;
+  }
 
-.side-bottom{margin-top:auto;padding:12px 12px 0 2px;display:flex;flex-direction:column;gap:10px}
-.plan-card{
-  display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:16px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
-}
-.plan-ic{
-  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
-  background:rgba(245,181,83,.16);color:var(--amber);font-size:13px;border:1px solid rgba(245,181,83,.35);
-}
-.plan-t{font-size:12px;font-weight:600;color:#fff;line-height:1.2}
-.plan-s{font-size:10.5px;color:var(--muted)}
-.plan-pill{
-  margin-left:auto;background:var(--amber);color:#1d1106;font-size:10.5px;font-weight:700;
-  padding:3px 8px;border-radius:999px;white-space:nowrap;
-}
-.profile-row{display:flex;align-items:center;gap:9px;padding:4px 4px 2px}
-.avatar{
-  position:relative;width:30px;height:30px;border-radius:50%;flex-shrink:0;
-  background:linear-gradient(135deg,#f5b553,#f08bc6);color:#1d1106;
-  font-weight:750;font-size:11.5px;display:grid;place-items:center;
-}
-.avatar::after{
-  content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;
-  background:var(--green);border:2px solid #180f18;
-}
-.prof-n{font-size:12px;font-weight:600;color:#fff;line-height:1.2}
-.prof-e{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+  /* ---------- Frosted Glass Surface ---------- */
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(135%);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    border: 1px solid var(--border);
+    box-shadow: var(--specular), var(--shadow);
+    border-radius: var(--radius);
+  }
 
-.side-rail{
-  width:42px;flex-shrink:0;background:#ffffff;color:#1a111a;
-  display:flex;flex-direction:column;align-items:center;padding:15px 0 18px;gap:9px;
-}
-.rail-logo{
-  width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;
-  background:linear-gradient(135deg,#d946a8,#a855f7);
-  box-shadow:0 4px 12px rgba(217,70,168,.35);margin-bottom:6px;
-}
-.rail-btn{
-  width:28px;height:28px;border-radius:50%;border:0;background:#f4eff4;color:#4a3d4a;
-  display:grid;place-items:center;cursor:pointer;font-size:13px;transition:background .15s,color .15s;
-}
-.rail-btn:hover{background:#e9dce9;color:#170f17}
-.rail-label{
-  margin-top:auto;writing-mode:vertical-rl;transform:rotate(180deg);
-  font-size:9.5px;font-weight:700;letter-spacing:.2em;color:#a090a0;text-transform:uppercase;
-}
-.backdrop{display:none}
+  /* ---------- Passcode Gate ---------- */
+  #lock {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .lock-card {
+    width: 100%;
+    max-width: 392px;
+    padding: 34px 30px 30px;
+    text-align: center;
+  }
+  .lock-emblem {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(184, 227, 255, 0.22), rgba(92, 184, 245, 0.08));
+    border: 1px solid rgba(184, 227, 255, 0.28);
+    box-shadow: 0 0 28px rgba(155, 214, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ice-hi);
+  }
+  .lock-title {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .lock-sub {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .lock-form {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lock-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(8, 15, 21, 0.65);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .lock-input:focus {
+    border-color: rgba(155, 214, 255, 0.55);
+    box-shadow: 0 0 0 3px rgba(155, 214, 255, 0.14);
+  }
+  .lock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--text-2);
+    padding: 2px 2px 4px;
+  }
+  .lock-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .lock-check input {
+    accent-color: var(--ice-mid);
+    width: 15px;
+    height: 15px;
+  }
+  .btn-ice {
+    height: 44px;
+    border: none;
+    border-radius: var(--pill);
+    background: linear-gradient(135deg, #d6f0ff 0%, #9bd6ff 100%);
+    color: #08131d;
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(155, 214, 255, 0.28);
+    transition: transform 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
+  }
+  .btn-ice:hover { filter: brightness(1.05); transform: translateY(-1px); }
+  .btn-ice:disabled { opacity: 0.6; cursor: wait; transform: none; }
+  .lock-msg {
+    min-height: 18px;
+    font-size: 12.5px;
+    color: var(--text-2);
+    margin-top: 2px;
+  }
+  .lock-msg.bad { color: var(--rose); }
 
-/* ---------- Main Area & Topbar ---------- */
-.main{flex:1;min-width:0;margin-left:calc(var(--side-w) + 28px);display:flex;flex-direction:column;padding:14px 28px 44px 14px}
-.topbar{
-  display:flex;align-items:center;gap:14px;padding:4px 0 18px;
-}
-.menu-btn{
-  display:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);
-  background:var(--card);color:#fff;font-size:17px;cursor:pointer;flex-shrink:0;
-}
-.crumb{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);white-space:nowrap}
-.crumb b{color:#fff;font-weight:600}
-.gsearch{
-  flex:1;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:9px;
-  background:rgba(255,255,255,.065);border:1px solid rgba(255,215,238,.12);
-  border-radius:999px;padding:4px 8px 4px 14px;transition:border-color .15s,box-shadow .15s,background .15s;
-}
-.gsearch:focus-within{border-color:rgba(240,139,198,.55);background:rgba(255,255,255,.09);box-shadow:0 0 0 3px rgba(240,139,198,.14)}
-.gsearch .icon{color:var(--muted);font-size:14px;line-height:1}
-.gsearch input{flex:1;background:transparent;border:0;outline:none;font-size:13px;padding:5px 0;color:#fff;min-width:0}
-.gsearch input::placeholder{color:var(--dim)}
-.gsearch input::-webkit-search-cancel-button{display:none}
-.gsearch .hint kbd{font:10.5px ui-monospace,monospace;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:2px 6px;color:var(--muted)}
-.gsearch .clear{display:none;background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:3px 9px;font-size:11.5px;cursor:pointer;color:#fff}
-.gsearch.has .clear{display:inline-flex}
-.gsearch.has{border-color:rgba(240,139,198,.55)}
+  /* ---------- App Shell ---------- */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 14px 20px 18px 86px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .wrap.locked { display: none; }
 
-.top-right{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.updated-pill{
-  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
-  background:rgba(255,255,255,.055);border:1px solid var(--line);font-size:12px;color:var(--muted);
-}
-.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(52,211,153,.7);animation:pulse 2.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 6px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-.top-av{
-  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:11.5px;
-  background:linear-gradient(135deg,#f08bc6,#c084fc);color:#1a0f1a;
-}
+  /* ---------- Left Floating Icon Rail ---------- */
+  .rail {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+    width: 54px;
+    padding: 8px 6px;
+    border-radius: var(--pill);
+    background: rgba(16, 25, 33, 0.72);
+    backdrop-filter: blur(22px) saturate(135%);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    border: 1px solid var(--border);
+    box-shadow: var(--specular), 0 18px 42px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .rail-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.18s ease;
+  }
+  .rail-btn:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .rail-btn.active {
+    background: linear-gradient(145deg, #d6f0ff 0%, #9bd6ff 100%);
+    color: #08131d;
+    box-shadow: 0 0 20px rgba(155, 214, 255, 0.42);
+  }
+  .rail-btn svg { width: 18px; height: 18px; stroke-width: 1.8; }
 
-/* ---------- Page Header (V40 Editorial Serif) ---------- */
-.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}
-.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:600}
-.page-title{font-family:var(--serif);font-size:38px;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em;color:#fff}
-.page-sub{color:var(--muted);font-size:13px;margin-top:4px}
-.head-actions{display:flex;align-items:center;gap:10px}
-.btn{
-  display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;
-  border:1px solid var(--line2);background:rgba(255,255,255,.06);color:#f3e9f2;
-  font-size:12.5px;font-weight:550;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;
-}
-.btn:hover{background:rgba(255,255,255,.11);border-color:rgba(255,215,238,.28)}
-.btn.pink{
-  background:linear-gradient(135deg,#f39ad0,#e26fb6);border-color:transparent;color:#1b0c19;font-weight:650;
-  box-shadow:0 6px 20px rgba(232,121,185,.32);
-}
-.btn.pink:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.btn.small{padding:5px 11px;font-size:12px}
-.btn.active{background:linear-gradient(135deg,#f39ad0,#e26fb6);border-color:transparent;color:#1b0c19;font-weight:650}
-.btn:disabled{opacity:.35;cursor:default;transform:none}
+  /* ---------- Top Floating Bar ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 44px;
+  }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 15px 7px 9px;
+    border-radius: var(--pill);
+    background: rgba(16, 25, 33, 0.66);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    box-shadow: var(--specular);
+    flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba(184, 227, 255, 0.22), rgba(92, 184, 245, 0.08));
+    border: 1px solid rgba(184, 227, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ice-hi);
+  }
+  .brand-name {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .brand-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text-2);
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ice-mid);
+    box-shadow: 0 0 10px var(--ice-mid);
+    display: inline-block;
+    flex-shrink: 0;
+  }
 
-/* ---------- Views & Stagger Motion ---------- */
-.view{display:none}
-.view.active{display:block}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.view.active > *{animation:rise .42s cubic-bezier(.22,1,.36,1) both}
-.view.active > *:nth-child(2){animation-delay:.05s}
-.view.active > *:nth-child(3){animation-delay:.10s}
-.view.active > *:nth-child(4){animation-delay:.15s}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .search-wrap {
+    flex: 1;
+    max-width: 440px;
+    position: relative;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: #9bb4c9;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 36px 0 40px;
+    border-radius: var(--pill);
+    border: 1px solid var(--border);
+    background: rgba(16, 25, 33, 0.62);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--specular);
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .search-input::placeholder { color: var(--text-3); }
+  .search-input:focus {
+    border-color: rgba(155, 214, 255, 0.42);
+    background: rgba(16, 25, 33, 0.82);
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
 
-/* ---------- Cards ---------- */
-.card{
-  background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;
-  box-shadow:0 16px 40px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.04);
-  min-width:0;
-}
-.card-h{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
-.card-t{font-size:15px;font-weight:600;color:#fff;margin:0}
-.card-sub{font-size:12px;color:var(--muted);margin-top:2px}
-.card-kicker{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .icon-pill {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(16, 25, 33, 0.66);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--specular);
+    color: var(--text-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .icon-pill:hover { color: var(--text); border-color: var(--border-hi); }
+  .icon-pill svg { width: 16px; height: 16px; }
+  .profile-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 14px 5px 6px;
+    border-radius: var(--pill);
+    border: 1px solid var(--border);
+    background: rgba(16, 25, 33, 0.66);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--specular);
+  }
+  .avatar-light {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #e7f4ff, #bddcf2);
+    color: #0b1620;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+  .profile-text { line-height: 1.18; }
+  .profile-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
+  .profile-role { font-size: 11px; color: var(--text-2); }
 
-/* ---------- Overview Hero Row ---------- */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:16px;margin-bottom:16px}
-.hero-num-row{display:flex;align-items:baseline;gap:10px;margin-top:2px}
-.hero-num{font-family:var(--serif);font-size:44px;line-height:1;color:#fff;letter-spacing:-.01em}
-.trend-pill{
-  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
-  font-size:11.5px;font-weight:600;background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.28);
-}
-.trend-pill.pink{background:var(--pink-soft);color:#f9b8df;border-color:rgba(240,139,198,.32)}
-.seg{display:inline-flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-.seg button{
-  border:0;background:transparent;color:var(--muted);padding:4px 11px;border-radius:999px;
-  font-size:12px;font-weight:550;cursor:pointer;transition:background .15s,color .15s;
-}
-.seg button.on{background:linear-gradient(135deg,#f39ad0,#e26fb6);color:#1b0c19;font-weight:650}
-.pill-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
-.pill-tabs button{
-  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
-  padding:4px 11px;border-radius:999px;font-size:11.5px;cursor:pointer;transition:all .15s;
-}
-.pill-tabs button:hover{color:#fff;border-color:var(--line2)}
-.pill-tabs button.on{background:linear-gradient(135deg,#f39ad0,#e26fb6);border-color:transparent;color:#1b0c19;font-weight:650}
+  /* ---------- Views ---------- */
+  .view { display: none; }
+  .view.active { display: block; }
 
-/* Area Chart & Tooltip */
-.chart-box{position:relative;width:100%}
-.chart-box svg{display:block;width:100%;height:auto;overflow:visible}
-.chart-tip{
-  position:absolute;pointer-events:none;opacity:0;z-index:10;
-  background:rgba(20,11,20,.95);border:1px solid rgba(240,139,198,.4);border-radius:12px;
-  padding:7px 11px;font-size:12px;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.5);
-  transition:opacity .12s;white-space:nowrap;
-}
-.chart-tip.show{opacity:1}
+  /* ---------- OVERVIEW GRID (63% left / 37% right) ---------- */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 63fr) minmax(330px, 37fr);
+    gap: 13px;
+    align-items: stretch;
+  }
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+  }
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+  }
 
-/* Gauge Card */
-.gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0 8px}
-.gauge-wrap svg{width:100%;max-width:260px;height:auto;display:block}
-.gauge-badge{
-  margin-top:-6px;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px;
-  padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:600;
-  background:rgba(52,211,153,.13);color:#6ee7b7;border:1px solid rgba(52,211,153,.26);
-}
-.sub-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
-.sub-tile{
-  background:var(--subcard);border:1px solid var(--line);border-radius:14px;
-  padding:11px 10px;text-align:center;
-}
-.sub-tile .sv{font-size:16px;font-weight:700;color:#fff}
-.sub-tile .sl{font-size:11px;color:var(--muted);margin-top:2px}
+  /* ---------- Hero Live Pipeline Canvas ---------- */
+  .hero-canvas {
+    position: relative;
+    min-height: 300px;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background:
+      radial-gradient(ellipse 64% 66% at 38% 54%, rgba(114, 184, 232, 0.16) 0%, rgba(19, 36, 48, 0.34) 55%, rgba(10, 18, 25, 0.56) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 55px rgba(0, 0, 0, 0.38);
+    overflow: hidden;
+    padding: 18px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hero-topo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .hero-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ice-mid);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .hero-title {
+    margin-top: 4px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text);
+  }
+  .hero-sub {
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
 
-/* ---------- KPI Sparkline Row ---------- */
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:16px}
-.kpi{
-  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;
-  position:relative;overflow:hidden;cursor:pointer;text-align:left;
-  transition:transform .18s,border-color .18s,box-shadow .18s;
-}
-.kpi:hover{transform:translateY(-2px);border-color:rgba(240,139,198,.35);box-shadow:0 14px 32px rgba(0,0,0,.4)}
-.kpi::after{
-  content:"";position:absolute;right:-24px;top:-24px;width:96px;height:96px;border-radius:50%;
-  background:var(--c,var(--pink));opacity:.13;filter:blur(14px);pointer-events:none;
-}
-.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.kpi-lbl{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:500}
-.kpi-dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--pink));box-shadow:0 0 8px var(--c,var(--pink))}
-.kpi .v{font-family:var(--serif);font-size:34px;line-height:1.05;color:#fff;margin-bottom:6px}
-.kpi .spark{display:block;width:100%;height:26px}
-.kpi .kfoot{font-size:11px;color:var(--dim);margin-top:4px}
+  .hero-body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .hero-markers {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 72%;
+  }
+  .callout-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border-radius: 16px;
+    background: rgba(14, 23, 31, 0.74);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 28px rgba(0, 0, 0, 0.32);
+    width: fit-content;
+    max-width: 100%;
+    cursor: pointer;
+    transition: border-color 0.16s ease, transform 0.16s ease;
+  }
+  .callout-pill:hover {
+    border-color: rgba(155, 214, 255, 0.36);
+    transform: translateY(-1px);
+  }
+  .callout-pill.indent-1 { margin-left: 28px; }
+  .callout-pill.indent-2 { margin-left: 8px; }
+  .callout-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(155, 214, 255, 0.16);
+    border: 1px solid rgba(155, 214, 255, 0.36);
+    color: var(--ice-hi);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .callout-dot.sage {
+    background: rgba(154, 216, 192, 0.16);
+    border-color: rgba(154, 216, 192, 0.38);
+    color: var(--sage);
+  }
+  .callout-text {
+    font-size: 12.5px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .callout-text span { color: var(--text-2); font-weight: 400; }
+  .callout-text strong { font-weight: 600; color: var(--text); }
 
-/* ---------- Analytics View (V40 Finance) ---------- */
-.fin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.fin-card{
-  background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;
-  position:relative;overflow:hidden;
-}
-.fin-card::before{
-  content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;
-  background:var(--c,var(--pink));opacity:.09;filter:blur(22px);pointer-events:none;
-}
-.fin-ic{
-  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;
-  background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--c,var(--pink));margin-bottom:14px;
-}
-.fin-val{font-size:30px;font-weight:700;letter-spacing:-.02em;color:#fff}
-.fin-lbl{font-size:13px;color:#e6d9e5;margin-top:3px;font-weight:500}
-.fin-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
-.an-bottom{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:16px}
-.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
-.donut-wrap svg{width:190px;height:190px;display:block}
+  /* Right-edge Pinea filter pills */
+  .hero-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+  .filter-pill {
+    min-width: 118px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: var(--pill);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(15, 24, 32, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: var(--text-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.16s ease;
+  }
+  .filter-pill:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.2); }
+  .filter-pill.active {
+    background: linear-gradient(135deg, #d6f0ff 0%, #a5dafc 100%);
+    color: #08131d;
+    border-color: transparent;
+    font-weight: 600;
+    box-shadow: 0 0 22px rgba(155, 214, 255, 0.36);
+  }
+  .filter-pill .fp-ct {
+    font-size: 11px;
+    opacity: 0.78;
+    font-variant-numeric: tabular-nums;
+  }
 
-/* ---------- Applications View (Filters + Table) ---------- */
-.filter-card{margin-bottom:16px}
-.fgroup{margin-bottom:12px}
-.fgroup:last-child{margin-bottom:0}
-.fgroup .t{color:var(--muted);font-size:11px;margin-bottom:7px;text-transform:uppercase;letter-spacing:.09em;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-#chips-source{max-height:76px;overflow-y:auto;padding-right:4px}
-.chip{
-  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);
-  border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;
-  font-size:12.5px;color:#e5d8e4;transition:all .15s;
-}
-.chip:hover{border-color:rgba(240,139,198,.45);color:#fff}
-.chip.on{background:linear-gradient(135deg,#f39ad0,#e26fb6);border-color:transparent;color:#1b0c19;font-weight:650}
-.chip .n{font-size:11px;background:rgba(255,255,255,.09);border-radius:999px;padding:0 6px;color:var(--muted)}
-.chip.on .n{background:rgba(27,12,25,.16);color:#1b0c19}
-.date-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-input[type=date]{
-  background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:999px;
-  padding:5px 11px;color:#fff;font-size:12px;color-scheme:dark;
-}
-.pill{
-  display:inline-flex;align-items:center;gap:6px;background:var(--pink-soft);
-  border:1px solid rgba(240,139,198,.38);color:#fce7f3;border-radius:999px;padding:3px 10px;font-size:12px;
-}
-.pill button{background:transparent;border:0;color:inherit;cursor:pointer;padding:0 0 0 2px;font-size:14px;line-height:1}
-.pill.global{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.38);color:#a7f3d0}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  /* ---------- Bottom Row (42% Source Mix / 58% Application Velocity) ---------- */
+  .bottom-row {
+    display: grid;
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+    gap: 13px;
+    flex: 1;
+  }
+  .card {
+    padding: 16px 18px 15px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--text-2);
+    margin-top: 2px;
+  }
+  .select-pill {
+    appearance: none;
+    height: 30px;
+    padding: 0 28px 0 12px;
+    border-radius: var(--pill);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238ba0b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 10px center;
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+  }
+  .select-pill option { background: #101921; color: var(--text); }
 
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:16px;max-height:680px;background:rgba(13,8,14,.55)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-thead th{
-  position:sticky;top:0;background:#1c111d;color:var(--muted);font-weight:600;text-align:left;
-  padding:11px 13px;border-bottom:1px solid var(--line2);cursor:pointer;white-space:nowrap;user-select:none;font-size:12px;
-}
-thead th .ar{color:var(--pink);margin-left:4px;font-size:10px}
-tbody td{padding:10px 13px;border-bottom:1px solid rgba(255,215,238,.065);vertical-align:top}
-tbody tr:hover td{background:rgba(240,139,198,.055)}
-td.date{white-space:nowrap;color:var(--muted)}
-td.role{min-width:220px}
-.status{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600;border:1px solid transparent;white-space:nowrap}
-.st-Submitted{background:rgba(240,139,198,.16);color:#f9b8df;border-color:rgba(240,139,198,.35)}
-.st-Rejected{background:rgba(251,113,133,.15);color:#fda4af;border-color:rgba(251,113,133,.35)}
-.st-Interview{background:rgba(52,211,153,.15);color:#6ee7b7;border-color:rgba(52,211,153,.35)}
-.st-Assessment{background:rgba(245,181,83,.16);color:#fcd34d;border-color:rgba(245,181,83,.38)}
-.st-Offer{background:rgba(192,132,252,.18);color:#e9d5ff;border-color:rgba(192,132,252,.4)}
-.note{color:var(--dim);font-size:12px}
-.jid{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.jid code{font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:#f1e6f0;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-.copy{background:transparent;border:1px solid var(--line2);border-radius:6px;color:var(--muted);cursor:pointer;font-size:11px;padding:1px 6px;line-height:16px}
-.copy:hover{border-color:var(--pink);color:#fff}
-.copy.done{border-color:var(--green);color:var(--green)}
-td.jidcell{white-space:nowrap}
+  /* Source Mix Donut */
+  .mix-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex: 1;
+  }
+  .mix-ring {
+    width: 156px;
+    height: 156px;
+    flex-shrink: 0;
+  }
+  .mix-legend {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+  }
+  .mix-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .mix-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .mix-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .mix-name {
+    color: var(--text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mix-pct {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
 
-/* ---------- Calendar View (V40 Calendar) ---------- */
-.cal-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:16px;align-items:start}
-.cal-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.cal-month{display:flex;align-items:center;gap:12px}
-.cal-month .m{font-family:var(--serif);font-size:26px;color:#fff;min-width:170px;text-align:center}
-.cal-nav{width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;display:grid;place-items:center}
-.cal-nav:hover:not(:disabled){border-color:var(--pink);color:var(--pink)}
-.cal-nav:disabled{opacity:.3;cursor:default}
-.cal-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted);margin-bottom:12px}
-.cal-legend span{display:inline-flex;align-items:center;gap:5px}
-.cal-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.cal-wd{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 6px 4px;font-weight:600}
-.cal-cell{
-  min-height:84px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);
-  padding:7px 7px 6px;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left;
-  transition:border-color .15s,background .15s,transform .12s;min-width:0;
-}
-.cal-cell:hover:not(.blank):not(.before){border-color:rgba(240,139,198,.4);background:rgba(255,255,255,.05)}
-.cal-cell.blank{background:transparent;border-color:transparent;cursor:default}
-.cal-cell.before{opacity:.35;cursor:default}
-.cal-cell.sel{border-color:var(--pink);background:rgba(240,139,198,.12);box-shadow:0 0 0 1px rgba(240,139,198,.35)}
-.cal-dnum{font-size:12px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%}
-.cal-cell.today .cal-dnum{background:var(--amber);color:#1d1106;font-weight:750}
-.cal-cell.sel .cal-dnum{color:#fff}
-.cal-ev{
-  font-size:10px;padding:2px 5px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  font-weight:550;line-height:1.35;
-}
-.cal-ev.sub{background:rgba(240,139,198,.18);color:#fbcfe8}
-.cal-ev.int{background:rgba(52,211,153,.18);color:#6ee7b7}
-.cal-ev.ass{background:rgba(245,181,83,.2);color:#fde68a}
-.cal-ev.rej{background:rgba(251,113,133,.18);color:#fda4af}
+  /* Velocity Pill Bar Chart */
+  .vel-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 208px;
+  }
+  .vel-svg { width: 100%; height: 208px; display: block; overflow: visible; }
 
-.day-list{display:flex;flex-direction:column;gap:8px;max-height:370px;overflow-y:auto;padding-right:2px}
-.day-item{
-  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;
-  background:var(--subcard);border:1px solid var(--line);transition:border-color .15s;
-}
-.day-item:hover{border-color:rgba(240,139,198,.35)}
-.day-ic{
-  width:28px;height:28px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
-  font-size:11px;font-weight:700;background:rgba(240,139,198,.18);color:#f9b8df;
-}
-.day-info{min-width:0;flex:1}
-.day-co{font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.day-role{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.bar-row{display:grid;grid-template-columns:86px 1fr 34px;align-items:center;gap:10px;font-size:12px}
-.bar-track{height:6px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
-.bar-fill{height:100%;border-radius:999px}
+  /* ---------- Right Column: 2x2 Search Overview ---------- */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .kpi-tile {
+    padding: 11px 12px 10px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.036);
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 112px;
+  }
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .kpi-label {
+    font-size: 11.5px;
+    color: var(--text-2);
+    font-weight: 500;
+  }
+  .tag-pill {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--pill);
+    background: rgba(155, 214, 255, 0.14);
+    color: var(--ice-hi);
+    border: 1px solid rgba(155, 214, 255, 0.24);
+    white-space: nowrap;
+  }
+  .tag-pill.sage {
+    background: rgba(154, 216, 192, 0.14);
+    color: var(--sage);
+    border-color: rgba(154, 216, 192, 0.26);
+  }
+  .kpi-val {
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1.1;
+    margin-top: 6px;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 2px;
+  }
+  .kpi-viz {
+    margin-top: 5px;
+    height: 36px;
+    width: 100%;
+  }
+  .kpi-gauge-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
 
-/* ---------- Lock Screen ---------- */
-.lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-.lock-card{
-  width:100%;max-width:390px;background:rgba(26,15,27,.86);
-  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  border:1px solid rgba(255,215,238,.14);border-radius:26px;padding:34px 30px;
-  display:flex;flex-direction:column;gap:12px;
-  box-shadow:0 28px 70px rgba(0,0,0,.6), 0 0 60px rgba(138,48,112,.25);
-  animation:rise .45s cubic-bezier(.22,1,.36,1) both;
-}
-.lock-icon{
-  width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:22px;
-  background:linear-gradient(135deg,#f39ad0,#c084fc);color:#1b0c19;
-  box-shadow:0 8px 24px rgba(232,121,185,.35);
-}
-.lock-title{font-family:var(--serif);font-size:30px;font-weight:400;margin:4px 0 0;color:#fff}
-.lock-sub{margin:0;color:var(--muted);font-size:13px}
-.lock-card input[type=password]{
-  background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:14px;
-  padding:11px 14px;font-size:15px;color:#fff;outline:none;
-}
-.lock-card input[type=password]:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(240,139,198,.18)}
-.remember{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;cursor:pointer}
-.remember input{accent-color:var(--pink)}
-.btn.primary{
-  justify-content:center;background:linear-gradient(135deg,#f39ad0,#e26fb6);
-  border-color:transparent;color:#1b0c19;padding:11px 16px;font-weight:700;font-size:14px;
-  box-shadow:0 8px 24px rgba(232,121,185,.35);
-}
-.btn.primary:hover{filter:brightness(1.06)}
-.lock-msg{min-height:18px;font-size:13px;color:var(--muted)}
-.lock-msg.bad{color:#fda4af}
+  /* ---------- Right Column: Daily Target Card ---------- */
+  .goal-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .goal-pct {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ice-hi);
+    line-height: 1;
+  }
+  .goal-segs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .goal-seg {
+    height: 11px;
+    border-radius: var(--pill);
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    position: relative;
+  }
+  .goal-seg-fill {
+    height: 100%;
+    border-radius: var(--pill);
+    background: linear-gradient(90deg, #5cb8f5 0%, #c8ebff 100%);
+    box-shadow: 0 0 14px rgba(155, 214, 255, 0.55);
+    transition: width 0.35s ease;
+  }
+  .goal-foot {
+    margin-top: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
 
-/* ---------- Responsive ---------- */
-@media (max-width:1200px){
-  .hero-grid,.an-bottom,.cal-layout{grid-template-columns:1fr}
-  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (max-width:960px){
-  .side{top:0;left:0;bottom:0;border-radius:0 24px 24px 0;transform:translateX(-110%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
-  body.nav-open .side{transform:none}
-  .backdrop{display:block;position:fixed;inset:0;background:rgba(8,4,10,.65);z-index:45;opacity:0;pointer-events:none;transition:opacity .25s}
-  body.nav-open .backdrop{opacity:1;pointer-events:auto}
-  .main{margin-left:0;padding:12px 14px 36px}
-  .menu-btn{display:inline-grid;place-items:center}
-  .topbar{flex-wrap:wrap;gap:10px}
-  .crumb{display:none}
-  .gsearch{order:5;flex-basis:100%;max-width:none}
-  .top-right{margin-left:auto}
-  .fin-grid{grid-template-columns:1fr}
-}
-@media (max-width:600px){
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .page-title{font-size:30px}
-  .cal-cell{min-height:60px;padding:5px 4px}
-  .cal-ev{font-size:9.5px;padding:1px 4px}
-  .updated-pill{font-size:11px;padding:5px 9px}
-  .top-av{display:none}
-}
+  /* ---------- Right Column: Recent Activity Card ---------- */
+  .ghost-btn {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: var(--pill);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-2);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .ghost-btn:hover { color: var(--text); border-color: rgba(155, 214, 255, 0.35); }
+  .act-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .act-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 9px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .act-row:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(155, 214, 255, 0.22);
+  }
+  .mono-av {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #e5f3ff, #bcd8ee);
+    color: #0b1620;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .act-main {
+    flex: 1;
+    min-width: 0;
+  }
+  .act-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .act-sub {
+    font-size: 11.5px;
+    color: var(--text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .act-time {
+    font-size: 11px;
+    color: var(--text-3);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 
+  /* ---------- Secondary Views ---------- */
+  .view-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .view-title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .pill-tab {
+    height: 32px;
+    padding: 0 13px;
+    border-radius: var(--pill);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(16, 25, 33, 0.6);
+    color: var(--text-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pill-tab:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.2); }
+  .pill-tab.active {
+    background: linear-gradient(135deg, #d6f0ff 0%, #9bd6ff 100%);
+    color: #08131d;
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  /* Table */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.app-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+  }
+  table.app-table th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-3);
+    font-weight: 600;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    user-select: none;
+  }
+  table.app-table th:hover { color: var(--text-2); }
+  table.app-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 13px;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  table.app-table tr:hover td { background: rgba(255, 255, 255, 0.03); }
+  .co-cell { font-weight: 600; color: var(--text); }
+  .role-cell { color: var(--text-2); max-width: 300px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: var(--pill);
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+  .badge.st-Submitted { background: rgba(155, 214, 255, 0.13); border-color: rgba(155, 214, 255, 0.28); color: var(--ice-hi); }
+  .badge.st-Interview, .badge.st-Offer { background: rgba(154, 216, 192, 0.15); border-color: rgba(154, 216, 192, 0.34); color: var(--sage); }
+  .badge.st-Assessment { background: rgba(230, 207, 160, 0.15); border-color: rgba(230, 207, 160, 0.32); color: var(--amber); }
+  .badge.st-Rejected { background: rgba(230, 168, 173, 0.12); border-color: rgba(230, 168, 173, 0.26); color: var(--rose); }
+  .ext-link {
+    color: var(--ice-mid);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  .ext-link:hover { text-decoration: underline; }
+
+  /* Two-column cards for Replies / Sources / Analytics */
+  .split-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .bar-row-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+  }
+  .bar-track {
+    height: 8px;
+    border-radius: var(--pill);
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: var(--pill);
+    background: linear-gradient(90deg, #5cb8f5, #c8ebff);
+  }
+
+  /* Tooltip */
+  #tip {
+    position: fixed;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: rgba(11, 19, 27, 0.94);
+    border: 1px solid rgba(155, 214, 255, 0.28);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    color: var(--text);
+    transition: opacity 0.12s ease;
+    white-space: nowrap;
+  }
+
+  /* ---------- Responsive Mobile ---------- */
+  @media (max-width: 1100px) {
+    .overview-grid { grid-template-columns: 1fr; }
+    .split-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    .wrap {
+      padding: 14px 14px 86px 14px;
+      gap: 14px;
+    }
+    .rail {
+      left: 50%;
+      top: auto;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: auto;
+      flex-direction: row;
+      padding: 6px 10px;
+      gap: 10px;
+    }
+    .topbar {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand-pill { order: 1; }
+    .brand-meta { display: none; }
+    .top-actions { order: 2; }
+    .profile-text { display: none; }
+    .profile-pill { padding: 4px; }
+    .search-wrap { order: 3; flex: 1 0 100%; max-width: 100%; }
+    .hero-canvas { min-height: 290px; padding: 18px 16px; }
+    .hero-title { font-size: 20px; }
+    .hero-body { flex-direction: column; align-items: stretch; gap: 14px; }
+    .hero-markers { max-width: 100%; }
+    .callout-pill.indent-1, .callout-pill.indent-2 { margin-left: 0; }
+    .hero-filters {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .filter-pill { min-width: auto; height: 32px; padding: 0 12px; }
+    .bottom-row { grid-template-columns: 1fr; }
+    .mix-body { flex-direction: column; align-items: center; }
+    .mix-legend { width: 100%; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .kpi-val { font-size: 22px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap locked">
-  <aside class="side" id="side" aria-label="Dashboard navigation">
-    <div class="side-dark">
-      <div class="brand">
-        <div class="brand-ic" aria-hidden="true">JT</div>
-        <div>
-          <div class="brand-t">Job Tracker</div>
-          <div class="brand-s">Career control centre</div>
-        </div>
-      </div>
 
-      <button class="side-search" id="side-search-btn" type="button">
-        <span aria-hidden="true">⌕</span>
-        <span>Search everything…</span>
-        <span class="sk">/</span>
+<div class="backdrop" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="mist1" cx="30%" cy="30%" r="50%">
+        <stop offset="0%" stop-color="#9bd6ff" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#0b151e" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="mist2" cx="78%" cy="62%" r="48%">
+        <stop offset="0%" stop-color="#5cb8f5" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#0b151e" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#mist1)"/>
+    <rect width="1440" height="900" fill="url(#mist2)"/>
+    <g fill="none" stroke="rgba(184,227,255,0.08)" stroke-width="1">
+      <path d="M-80 210 C 180 120, 420 310, 740 220 C 1020 140, 1240 260, 1520 170"/>
+      <path d="M-80 270 C 200 180, 440 370, 760 280 C 1040 200, 1260 320, 1520 230"/>
+      <path d="M-80 340 C 220 250, 470 430, 790 340 C 1070 260, 1280 390, 1520 300"/>
+      <path d="M-80 420 C 240 330, 500 500, 820 410 C 1100 330, 1300 460, 1520 380"/>
+      <path d="M-80 510 C 260 430, 520 580, 850 490 C 1120 420, 1320 540, 1520 470"/>
+      <path d="M-80 610 C 280 540, 540 670, 880 580 C 1150 510, 1340 630, 1520 570"/>
+      <path d="M-80 720 C 310 660, 580 770, 920 680 C 1180 610, 1360 720, 1520 670"/>
+      <ellipse cx="420" cy="310" rx="280" ry="155" stroke-opacity="0.65"/>
+      <ellipse cx="420" cy="310" rx="200" ry="108" stroke-opacity="0.5"/>
+      <ellipse cx="420" cy="310" rx="122" ry="64" stroke-opacity="0.4"/>
+      <ellipse cx="1090" cy="560" rx="240" ry="130" stroke-opacity="0.5"/>
+      <ellipse cx="1090" cy="560" rx="155" ry="82" stroke-opacity="0.35"/>
+    </g>
+  </svg>
+</div>
+
+<div id="lock">
+  <div class="glass lock-card">
+    <div class="lock-emblem">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3L5 12h4l-3 7h12l-3-7h4L12 3z"/>
+        <path d="M12 19v3"/>
+      </svg>
+    </div>
+    <h1 class="lock-title">Job Search OS</h1>
+    <p class="lock-sub">Encrypted telemetry · Enter your passcode to unlock</p>
+    <div class="lock-form">
+      <input class="lock-input" id="passcode" type="password" placeholder="Passcode" autocomplete="current-password" aria-label="Passcode">
+      <div class="lock-row">
+        <label class="lock-check"><input type="checkbox" id="remember" checked> Remember on this device</label>
+        <span>AES-256-GCM</span>
+      </div>
+      <button class="btn-ice" id="unlock" type="button">Unlock Dashboard</button>
+      <div class="lock-msg" id="lock-msg"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap locked" id="app-wrap">
+
+  <nav class="rail" id="rail" aria-label="Dashboard navigation">
+    <button class="rail-btn active" data-view="overview" title="Overview" aria-label="Overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+    </button>
+    <button class="rail-btn" data-view="applications" title="Applications" aria-label="Applications">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 12h20"/></svg>
+    </button>
+    <button class="rail-btn" data-view="replies" title="Replies & Assessments" aria-label="Replies & Assessments">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <button class="rail-btn" data-view="sources" title="Sources & Bots" aria-label="Sources & Bots">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+    </button>
+    <button class="rail-btn" data-view="analytics" title="Analytics" aria-label="Analytics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-7"/></svg>
+    </button>
+  </nav>
+
+  <header class="topbar">
+    <div class="brand-pill">
+      <div class="brand-mark">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3L5 12h4l-3 7h12l-3-7h4L12 3z"/>
+        </svg>
+      </div>
+      <span class="brand-name">Job Search OS</span>
+      <span class="brand-meta" id="updated"><span class="live-dot"></span>Live</span>
+    </div>
+
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-input" id="global-search" type="search" placeholder="Search companies, roles, ATS..." aria-label="Search applications">
+      <button class="search-clear" id="search-clear" type="button" aria-label="Clear search">&times;</button>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-pill" id="btn-refresh" type="button" title="Refresh live data" aria-label="Refresh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
       </button>
-
-      <nav class="nav-list" id="nav" aria-label="Views">
-        <button class="nav-item active" type="button" data-view="overview" aria-current="page">
-          <span class="nic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
-          <span>Overview</span>
-        </button>
-        <button class="nav-item" type="button" data-view="analytics">
-          <span class="nic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg></span>
-          <span>Analytics</span>
-          <span class="nbadge" id="badge-analytics">0</span>
-        </button>
-        <button class="nav-item" type="button" data-view="applications">
-          <span class="nic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg></span>
-          <span>Applications</span>
-          <span class="nbadge" id="badge-apps">0</span>
-        </button>
-        <button class="nav-item" type="button" data-view="calendar">
-          <span class="nic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-          <span>Calendar</span>
-          <span class="nbadge" id="badge-today">0</span>
-        </button>
-      </nav>
-
-      <div class="side-bottom">
-        <div class="plan-card">
-          <div class="plan-ic" aria-hidden="true">★</div>
-          <div>
-            <div class="plan-t">Active Pipeline</div>
-            <div class="plan-s" id="side-pipeline">0 interviews · 0 tests</div>
-          </div>
-          <span class="plan-pill" id="side-today-pill">0 today</span>
-        </div>
-        <div class="profile-row">
-          <div class="avatar" aria-hidden="true">SN</div>
-          <div>
-            <div class="prof-n">Sai Nithin P</div>
-            <div class="prof-e" id="tracking">Tracking since Dec 7, 2026</div>
-          </div>
+      <button class="icon-pill" id="btn-lock" type="button" title="Lock dashboard" aria-label="Lock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
+      <div class="profile-pill">
+        <div class="avatar-light">SN</div>
+        <div class="profile-text">
+          <div class="profile-name">Sai Nithin</div>
+          <div class="profile-role">SWE III · US FT</div>
         </div>
       </div>
     </div>
+  </header>
 
-    <div class="side-rail" aria-label="Quick actions">
-      <div class="rail-logo" aria-hidden="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-      </div>
-      <button class="rail-btn" id="rail-today" type="button" title="Jump to Today in Calendar" aria-label="Today">◷</button>
-      <button class="rail-btn" id="rail-export" type="button" title="Export CSV" aria-label="Export CSV">↓</button>
-      <button class="rail-btn" id="rail-search" type="button" title="Search (/)" aria-label="Search">⌕</button>
-      <div class="rail-label" id="rail-label">OVERVIEW</div>
-    </div>
-  </aside>
-  <div class="backdrop" id="backdrop"></div>
+  <section class="view active" id="view-overview">
+    <div class="overview-grid">
+      <div class="left-col">
+        <div class="hero-canvas">
+          <svg class="hero-topo" viewBox="0 0 840 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="flowLine" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d6f0ff" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#5cb8f5" stop-opacity="0.06"/>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="rgba(184,227,255,0.11)" stroke-width="1">
+              <ellipse cx="360" cy="185" rx="260" ry="125"/>
+              <ellipse cx="360" cy="185" rx="195" ry="90"/>
+              <ellipse cx="360" cy="185" rx="132" ry="58"/>
+              <ellipse cx="360" cy="185" rx="68" ry="30"/>
+              <path d="M-20 290 Q 210 175, 430 225 T 860 110" stroke="url(#flowLine)" stroke-width="1.4"/>
+              <path d="M-20 120 Q 250 230, 480 140 T 860 240" stroke="rgba(184,227,255,0.08)" stroke-width="1"/>
+            </g>
+            <circle cx="430" cy="225" r="3.5" fill="#d6f0ff" opacity="0.8"/>
+            <circle cx="290" cy="150" r="2.5" fill="#9bd6ff" opacity="0.6"/>
+            <circle cx="570" cy="168" r="2.5" fill="#9bd6ff" opacity="0.5"/>
+          </svg>
 
-  <div class="main">
-    <header class="topbar">
-      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
-      <div class="crumb"><span>Job Tracker</span><span>›</span><b id="crumb-view">Overview</b></div>
-      <div class="gsearch" id="gsearch">
-        <span class="icon" aria-hidden="true">⌕</span>
-        <input type="search" id="search" placeholder="Search companies, roles, job IDs, sources, statuses…" aria-label="Search all dates" autocomplete="off">
-        <span class="hint"><kbd>/</kbd></span>
-        <button class="clear" id="search-clear" type="button">Clear</button>
-      </div>
-      <div class="top-right">
-        <div class="updated-pill" id="updated"><span class="live-dot"></span>Live</div>
-        <div class="top-av" aria-hidden="true">SN</div>
-      </div>
-    </header>
-
-    <!-- ============ OVERVIEW VIEW ============ -->
-    <section class="view active" id="view-overview" aria-label="Overview">
-      <div class="page-head">
-        <div>
-          <div class="eyebrow" id="ov-eyebrow">TODAY</div>
-          <h1 class="page-title" id="ov-greeting">Good afternoon, Sai</h1>
-          <div class="page-sub" id="ov-sub">Loading your job search activity…</div>
-        </div>
-        <div class="head-actions">
-          <button class="btn" type="button" data-goto="calendar">Calendar</button>
-          <button class="btn pink" type="button" data-goto="applications">View Applications</button>
-        </div>
-      </div>
-
-      <div class="hero-grid">
-        <div class="card">
-          <div class="card-h">
+          <div class="hero-header">
             <div>
-              <div class="card-kicker" id="area-kicker">APPLICATIONS SUBMITTED</div>
-              <div class="hero-num-row">
-                <div class="hero-num" id="area-total">0</div>
-                <span class="trend-pill" id="area-trend">+0 today</span>
+              <div class="hero-eyebrow"><span class="live-dot"></span>Live Pipeline Telemetry</div>
+              <h1 class="hero-title" id="hero-title">Full-Time SWE Search</h1>
+              <div class="hero-sub" id="tracking">Tracking since Dec 7, 2026</div>
+            </div>
+          </div>
+
+          <div class="hero-body">
+            <div class="hero-markers" id="hero-markers"></div>
+            <div class="hero-filters" id="hero-filters"></div>
+          </div>
+        </div>
+
+        <div class="bottom-row">
+          <div class="glass card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Source Mix</div>
+                <div class="card-sub">Full-time ATS distribution</div>
               </div>
-              <div class="card-sub" id="area-sub">Across all tracked days</div>
             </div>
-            <div class="seg" id="area-mode">
-              <button type="button" class="on" data-amode="submissions">Submissions</button>
-              <button type="button" data-amode="replies">Replies</button>
+            <div class="mix-body">
+              <div class="mix-ring" id="mix-ring"></div>
+              <div class="mix-legend" id="mix-legend"></div>
             </div>
           </div>
-          <div class="pill-tabs" id="area-range">
-            <button type="button" class="on" data-arange="all">All days</button>
-            <button type="button" data-arange="14">Last 14D</button>
-            <button type="button" data-arange="7">Last 7D</button>
-          </div>
-          <div class="chart-box" id="area-chart-box">
-            <div id="area-chart"></div>
-            <div class="chart-tip" id="area-tip"></div>
+
+          <div class="glass card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Application Velocity</div>
+                <div class="card-sub" id="vel-sub">Daily counted full-time submissions</div>
+              </div>
+              <select class="select-pill" id="vel-range" aria-label="Velocity timeframe">
+                <option value="14">Last 14d</option>
+                <option value="30">Last 30d</option>
+                <option value="all">All Days</option>
+              </select>
+            </div>
+            <div class="vel-wrap" id="vel-chart"></div>
           </div>
         </div>
+      </div>
 
-        <div class="card">
-          <div class="card-h" style="margin-bottom:6px">
+      <div class="right-col">
+        <div class="glass card">
+          <div class="card-head">
             <div>
-              <h2 class="card-t">Response Rate</h2>
-              <div class="card-sub" id="gauge-sub">Replies across all submissions</div>
+              <div class="card-title">Search Overview</div>
+              <div class="card-sub">Live full-time performance</div>
             </div>
           </div>
-          <div class="gauge-wrap">
-            <div id="gauge-svg"></div>
-            <div class="gauge-badge" id="gauge-badge">↗ 0 active in pipeline</div>
-            <div class="sub-tiles" id="gauge-tiles"></div>
+          <div class="kpi-grid" id="kpi-grid"></div>
+        </div>
+
+        <div class="glass card" id="goal-card"></div>
+
+        <div class="glass card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Recent Activity</div>
+              <div class="card-sub">Latest replies &amp; submissions</div>
+            </div>
+            <button class="ghost-btn" id="btn-view-all-act" type="button">View all</button>
           </div>
+          <div class="act-list" id="act-list"></div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <section class="kpis" id="kpis" aria-label="Key figures"></section>
-
-      <div class="card" id="today-card">
-        <div class="card-h">
-          <div>
-            <h2 class="card-t" id="today-card-title">Today's Applications</h2>
-            <div class="card-sub" id="today-card-sub">Submissions recorded today (ET)</div>
-          </div>
-          <div class="seg" id="today-tabs">
-            <button type="button" class="on" data-ttab="today">Today</button>
-            <button type="button" data-ttab="pending">Pending Manual</button>
-          </div>
-        </div>
-        <div class="tablewrap" style="max-height:360px">
-          <table>
-            <thead id="today-thead"></thead>
-            <tbody id="today-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ANALYTICS VIEW ============ -->
-    <section class="view" id="view-analytics" aria-label="Analytics">
-      <div class="page-head">
+  <section class="view" id="view-applications">
+    <div class="glass card">
+      <div class="view-head">
         <div>
-          <div class="eyebrow">PERFORMANCE &amp; PIPELINE</div>
-          <h1 class="page-title">Analytics</h1>
-          <div class="page-sub" id="an-sub">Submission velocity, reply rates, and source breakdown</div>
+          <h2 class="view-title">Applications Ledger</h2>
+          <div class="card-sub" id="apps-count">Loading applications...</div>
         </div>
-        <div class="head-actions">
-          <button class="btn" type="button" id="an-export">↓ Export CSV</button>
-          <button class="btn pink" type="button" data-goto="applications">Explore Ledger</button>
-        </div>
-      </div>
-
-      <div class="fin-grid" id="fin-cards"></div>
-
-      <div class="an-bottom">
-        <div class="card">
-          <div class="card-h">
-            <div>
-              <h2 class="card-t" id="bar-title">Submissions by day</h2>
-              <div class="card-sub" id="bar-sub">Daily volume since Dec 7</div>
-            </div>
-            <div class="seg" id="bar-mode">
-              <button type="button" class="on" data-bmode="day">By Day</button>
-              <button type="button" data-bmode="source">Top Sources</button>
-            </div>
-          </div>
-          <div class="chart-box" id="bar-chart-box">
-            <div id="bar-chart"></div>
-            <div class="chart-tip" id="bar-tip"></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-h">
-            <div>
-              <h2 class="card-t">Outcome Split</h2>
-              <div class="card-sub">Replies &amp; pipeline share</div>
-            </div>
-          </div>
-          <div class="donut-wrap">
-            <div id="donut-svg"></div>
-            <div class="sub-tiles" id="donut-tiles"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ APPLICATIONS VIEW ============ -->
-    <section class="view" id="view-applications" aria-label="Applications">
-      <div class="page-head">
-        <div>
-          <div class="eyebrow">FULL LEDGER</div>
-          <h1 class="page-title">Applications</h1>
-          <div class="page-sub" id="apps-sub">Search, filter, sort, and export every tracked record</div>
-        </div>
-        <div class="head-actions">
-          <button class="btn" type="button" id="reset">Reset filters</button>
-          <button class="btn pink" type="button" id="export">↓ Export CSV</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select class="select-pill" id="f-source" aria-label="Filter by source"><option value="">All Sources</option></select>
+          <select class="select-pill" id="f-bot" aria-label="Filter by bot"><option value="">All Bots</option></select>
+          <select class="select-pill" id="f-scope" aria-label="Filter scope">
+            <option value="ft">Full-Time Only</option>
+            <option value="all">All (incl. Dice/Contract)</option>
+          </select>
         </div>
       </div>
 
-      <div class="card filter-card" id="filters-panel">
-        <div class="date-bar">
-          <div class="row" id="quick">
-            <button class="btn small" type="button" data-quick="all">All</button>
-            <button class="btn small" type="button" data-quick="today">Today</button>
-            <button class="btn small" type="button" data-quick="yesterday">Yesterday</button>
-            <button class="btn small" type="button" data-quick="last7">Last 7 days</button>
-          </div>
-          <div class="row" style="margin-left:auto">
-            <label class="note">From <input type="date" id="from"></label>
-            <label class="note">To <input type="date" id="to"></label>
-          </div>
-        </div>
-        <div class="fgroup"><div class="t">Status</div><div class="chips" id="chips-status"></div></div>
-        <div class="fgroup"><div class="t">Source</div><div class="chips" id="chips-source"></div></div>
-        <div class="fgroup"><div class="t">Applied by</div><div class="chips" id="chips-by"></div></div>
-      </div>
+      <div class="toolbar" id="apps-status-tabs"></div>
 
-      <div class="card" id="results-panel">
-        <div class="card-h" style="margin-bottom:10px">
-          <div>
-            <h2 class="card-t">Results</h2>
-            <div class="card-sub" id="results-count">0 rows</div>
-          </div>
-          <div class="row" id="active-filters"></div>
-        </div>
-        <div class="note" id="no-rows" style="display:none;padding:12px 0">Nothing matches the current filters.</div>
-        <div class="tablewrap">
-          <table id="table">
-            <thead><tr>
-              <th data-sort="date">Date</th>
+      <div class="table-scroll">
+        <table class="app-table">
+          <thead>
+            <tr>
               <th data-sort="company">Company</th>
               <th data-sort="role">Role</th>
-              <th data-sort="jobId">Job ID</th>
-              <th data-sort="source">Source</th>
-              <th data-sort="by">Applied by</th>
+              <th data-sort="source">ATS / Source</th>
               <th data-sort="status">Status</th>
-            </tr></thead>
-            <tbody id="tbody"></tbody>
-          </table>
-        </div>
+              <th data-sort="by">Applied By</th>
+              <th data-sort="date">Date</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody id="apps-tbody"></tbody>
+        </table>
       </div>
-    </section>
+      <div style="display:flex;justify-content:center;margin-top:14px;">
+        <button class="ghost-btn" id="apps-more" type="button" style="display:none;height:34px;padding:0 18px;">Load more</button>
+      </div>
+    </div>
+  </section>
 
-    <!-- ============ CALENDAR VIEW ============ -->
-    <section class="view" id="view-calendar" aria-label="Calendar">
-      <div class="page-head">
+  <section class="view" id="view-replies">
+    <div class="split-2">
+      <div class="glass card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Active Interviews &amp; Assessments</div>
+            <div class="card-sub">Priority responses requiring prep or follow-up</div>
+          </div>
+        </div>
+        <div class="act-list" id="replies-priority"></div>
+      </div>
+      <div class="glass card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">All Outcomes Timeline</div>
+            <div class="card-sub" id="replies-summary">Replies received since Dec 7</div>
+          </div>
+          <select class="select-pill" id="f-outcome" aria-label="Filter outcomes">
+            <option value="all">All Outcomes</option>
+            <option value="Interview">Interviews</option>
+            <option value="Assessment">Assessments</option>
+            <option value="Offer">Offers</option>
+            <option value="Rejected">Rejections</option>
+          </select>
+        </div>
+        <div class="act-list" id="replies-timeline"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-sources">
+    <div class="split-2">
+      <div class="glass card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">ATS Platform Breakdown</div>
+            <div class="card-sub">Full-time counted submissions by source</div>
+          </div>
+        </div>
+        <div id="sources-ats"></div>
+      </div>
+      <div class="glass card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Bot &amp; Channel Leaderboard</div>
+            <div class="card-sub">Submissions by autonomous agent &amp; channel</div>
+          </div>
+        </div>
+        <div id="sources-bots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-analytics">
+    <div class="glass card">
+      <div class="view-head">
         <div>
-          <div class="eyebrow">DAILY TIMELINE</div>
-          <h1 class="page-title">Calendar</h1>
-          <div class="page-sub" id="cal-sub">Click any day to inspect applications and replies</div>
-        </div>
-        <div class="head-actions">
-          <button class="btn" type="button" id="cal-today-btn">Today</button>
-          <button class="btn pink" type="button" id="cal-open-apps">Open Day in Ledger</button>
+          <h2 class="view-title">Daily Ledger Breakdown</h2>
+          <div class="card-sub">Full-time counted vs Dice/Contract &amp; daily outcomes</div>
         </div>
       </div>
-
-      <div class="cal-layout">
-        <div class="card">
-          <div class="cal-top">
-            <div class="cal-month">
-              <button class="cal-nav" id="prev-month" type="button" aria-label="Previous month">‹</button>
-              <div class="m" id="month-label">December 2026</div>
-              <button class="cal-nav" id="next-month" type="button" aria-label="Next month">›</button>
-            </div>
-            <div class="cal-legend">
-              <span><i style="background:var(--pink)"></i>Submitted</span>
-              <span><i style="background:var(--green)"></i>Interview</span>
-              <span><i style="background:var(--amber)"></i>Assessment</span>
-              <span><i style="background:var(--red)"></i>Rejected</span>
-            </div>
-          </div>
-          <div class="cal-grid" id="cal"></div>
-        </div>
-
-        <div style="display:flex;flex-direction:column;gap:16px">
-          <div class="card">
-            <div class="card-h" style="margin-bottom:10px">
-              <div>
-                <h2 class="card-t" id="cal-day-title">Selected Day</h2>
-                <div class="card-sub" id="cal-day-sub">0 records</div>
-              </div>
-            </div>
-            <div class="day-list" id="cal-day-list"></div>
-          </div>
-
-          <div class="card">
-            <h2 class="card-t" style="margin:0 0 2px">Activity Breakdown</h2>
-            <div class="card-sub" id="cal-bars-sub">All tracked days</div>
-            <div class="bar-list" id="cal-bars"></div>
-          </div>
-        </div>
+      <div class="table-scroll">
+        <table class="app-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Day</th>
+              <th>Target</th>
+              <th>Counted FT</th>
+              <th>Dice / Contract</th>
+              <th>Interviews</th>
+              <th>Assessments</th>
+              <th>Rejections</th>
+            </tr>
+          </thead>
+          <tbody id="analytics-tbody"></tbody>
+        </table>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
+
 </div>
 
-<div class="lock" id="lock">
-  <div class="lock-card">
-    <div class="lock-icon" aria-hidden="true">🔒</div>
-    <h1 class="lock-title">Job Dashboard</h1>
-    <p class="lock-sub">Enter your passcode to unlock the dashboard.</p>
-    <input type="password" id="passcode" placeholder="Passcode" autocomplete="current-password" aria-label="Passcode">
-    <label class="remember"><input type="checkbox" id="remember" checked> Remember on this device</label>
-    <button class="btn primary" id="unlock" type="button">Unlock</button>
-    <div class="lock-msg" id="lock-msg" role="alert"></div>
-  </div>
-</div>
+<div id="tip"></div>
 
 <script>
-(function () {
-  "use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
   let START = "2026-12-07";
+  let END = "";
   let RECS = [];
-  let EXTRA = null;
   let DATA_UPDATED = "";
   let DATA_ASOF = "";
-  let END = START;
-
-  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  const WDFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  const SOURCE_ORDER = ["Greenhouse", "Lever", "Ashby", "Dice", "Workday", "LinkedIn"];
-  const STATUS_ORDER = ["Submitted", "Rejected", "Interview", "Assessment", "Offer"];
-
-  const $ = (id) => document.getElementById(id);
-  function p2(n) { return String(n).padStart(2, "0"); }
-  function ymd(y, m, d) { const t = new Date(Date.UTC(y, m, d)); return t.getUTCFullYear() + "-" + p2(t.getUTCMonth() + 1) + "-" + p2(t.getUTCDate()); }
-  function parse(d) { return d.split("-").map(Number); }
-  function shift(d, n) { const [y, m, dd] = parse(d); return ymd(y, m - 1, dd + n); }
-  function etToday() {
-    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  }
-  function etHour() {
-    return Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false }).format(new Date()));
-  }
-  function fmtLong(d) { const [y, m, dd] = parse(d); const wd = new Date(Date.UTC(y, m - 1, dd)).getUTCDay(); return WD[wd] + ", " + MON[m - 1] + " " + dd + ", " + y; }
-  function fmtEyebrow(d) { const [y, m, dd] = parse(d); const wd = new Date(Date.UTC(y, m - 1, dd)).getUTCDay(); return (WDFULL[wd] + ", " + MONTHS[m - 1] + " " + dd).toUpperCase(); }
-  function fmtMed(d) { const [y, m, dd] = parse(d); return MON[m - 1] + " " + dd + ", " + y; }
-  function fmtShort(d) { const [, m, dd] = parse(d); return MON[m - 1] + " " + dd; }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
-  function shortId(id) {
-    if (!id) return "";
-    if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(id)) return id.slice(0, 8) + "…";
-    if (id.length > 16) return id.slice(0, 14) + "…";
-    return id;
-  }
-
-  const TODAY = etToday();
-  function computeEnd() {
-    const lastData = RECS.reduce((a, r) => r.date > a ? r.date : a, START);
-    END = [DATA_ASOF || TODAY, lastData, START].sort().pop();
-  }
+  let EXTRA = null;
 
   const state = {
     view: "overview",
-    areaMode: "submissions",
-    areaRange: "all",
-    todayTab: "today",
-    barMode: "day",
-    dateSel: { kind: "all" },
-    source: new Set(),
-    by: new Set(),
-    status: new Set(),
-    q: "",
-    sort: { key: "date", dir: "desc" },
-    month: TODAY.slice(0, 7),
-    calDay: TODAY,
+    heroFilter: "All",
+    velRange: "14",
+    search: "",
+    appStatus: "All",
+    appSource: "",
+    appBot: "",
+    appScope: "ft",
+    appSort: { key: "date", dir: -1 },
+    appLimit: 60,
+    outcomeFilter: "all",
   };
 
-  function dateBounds() {
-    const s = state.dateSel;
-    if (s.kind === "day") return [s.day, s.day];
-    if (s.kind === "range") {
-      let a = s.from || START, b = s.to || "9999-12-31";
-      if (a > b) { const t = a; a = b; b = t; }
-      return [a, b];
-    }
-    return [START, "9999-12-31"];
+  function parseYMD(ymd) {
+    const parts = (ymd || "2026-12-07").split("-").map(Number);
+    return new Date(parts[0] || 2026, (parts[1] || 1) - 1, parts[2] || 1);
   }
-  function globalSearch() { return state.q.length > 0; }
-  function inDates(r) { if (globalSearch()) return true; const [a, b] = dateBounds(); return r.date >= a && r.date <= b; }
-  function matchText(r) {
-    if (!state.q) return true;
-    const hay = [r.company, r.role, r.jobId, r.source, r.by, r.status, r.url].join(" ").toLowerCase();
-    return state.q.toLowerCase().split(/\s+/).every(t => hay.includes(t));
+  function fmtShort(ymd) {
+    if (!ymd) return "";
+    return parseYMD(ymd).toLocaleDateString("en-US", { month: "short", day: "numeric" });
   }
-  function passFacets(r, skip) {
-    if (skip !== "source" && state.source.size && !state.source.has(r.source)) return false;
-    if (skip !== "by" && state.by.size && !state.by.has(r.by)) return false;
-    if (skip !== "status" && state.status.size && !state.status.has(r.status)) return false;
-    return true;
+  function fmtMed(ymd) {
+    if (!ymd) return "";
+    return parseYMD(ymd).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
-  function filtered(opts) {
-    opts = opts || {};
-    return RECS.filter(r => (opts.ignoreDates || inDates(r)) && matchText(r) && passFacets(r, opts.skip));
+  function dayName(ymd) {
+    return parseYMD(ymd).toLocaleDateString("en-US", { weekday: "short" });
   }
-  function counts(rows) {
-    const c = { submitted: 0, Rejected: 0, Interview: 0, Assessment: 0, Offer: 0 };
-    rows.forEach(r => {
-      if (r.kind === "submission") c.submitted++;
-      if (r.kind === "outcome") c[r.status] = (c[r.status] || 0) + 1;
-    });
-    return c;
+  function dailyTargetFor(ymd) {
+    const dow = parseYMD(ymd).getDay();
+    return (dow === 0 || dow === 6) ? 20 : 60;
   }
-  function allDays() {
-    const out = [];
-    for (let d = START; d <= END; d = shift(d, 1)) out.push(d);
-    return out;
+  function relDate(ymd) {
+    if (!ymd) return "";
+    if (ymd === END) return "Today";
+    const diff = Math.round((parseYMD(END) - parseYMD(ymd)) / 86400000);
+    if (diff === 1) return "Yesterday";
+    if (diff > 1 && diff < 7) return diff + "d ago";
+    return fmtShort(ymd);
   }
-  function periodLabelRaw() {
-    const s = state.dateSel;
-    if (s.kind === "all") return "All days since " + fmtMed(START);
-    if (s.kind === "day") return fmtLong(s.day);
-    const [a, b] = dateBounds();
-    return a === b ? fmtLong(a) : fmtMed(a) + " – " + fmtMed(b);
+  function initials(name) {
+    const parts = (name || "?").replace(/[^a-zA-Z0-9 ]/g, " ").trim().split(/s+/).filter(Boolean);
+    if (!parts.length) return "??";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
   }
-  function periodLabel() { return globalSearch() ? "All dates (search)" : periodLabelRaw(); }
+  function bucketSource(src) {
+    const s = (src || "").toLowerCase();
+    if (s.includes("greenhouse")) return "Greenhouse";
+    if (s.includes("ashby")) return "Ashby";
+    if (s.includes("workday")) return "Workday";
+    if (s.includes("lever")) return "Lever";
+    if (s.includes("workable")) return "Workable";
+    if (s.includes("linkedin")) return "LinkedIn";
+    if (s.includes("dice")) return "Dice";
+    return "Direct Careers";
+  }
 
-  // ---------- View Switching ----------
-  const VIEW_NAMES = { overview: "Overview", analytics: "Analytics", applications: "Applications", calendar: "Calendar" };
-  function setView(v) {
-    if (!VIEW_NAMES[v]) return;
+  function computeEnd() {
+    let maxD = DATA_ASOF || START;
+    for (const r of RECS) { if (r.date && r.date > maxD) maxD = r.date; }
+    END = maxD;
+  }
+
+  function getCountedSubs() { return RECS.filter(r => r.kind === "submission" && r.counted !== false && r.applied !== false); }
+  function getAppliedSubs() { return RECS.filter(r => r.kind === "submission" && r.applied !== false); }
+  function getOuts() { return RECS.filter(r => r.kind === "outcome"); }
+
+  function allDates(rangeVal) {
+    const dates = [];
+    const cur = parseYMD(START);
+    const endDt = parseYMD(END || START);
+    while (cur <= endDt) {
+      const y = cur.getFullYear();
+      const m = String(cur.getMonth() + 1).padStart(2, "0");
+      const d = String(cur.getDate()).padStart(2, "0");
+      dates.push(y + "-" + m + "-" + d);
+      cur.setDate(cur.getDate() + 1);
+    }
+    if (rangeVal === "14") return dates.slice(-14);
+    if (rangeVal === "30") return dates.slice(-30);
+    return dates;
+  }
+
+  const tip = $("tip");
+  function showTip(e, htmlStr) {
+    tip.innerHTML = htmlStr;
+    tip.style.opacity = "1";
+    const x = Math.min(window.innerWidth - tip.offsetWidth - 14, e.clientX + 12);
+    const y = Math.max(12, e.clientY - tip.offsetHeight - 10);
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  }
+  function hideTip() { tip.style.opacity = "0"; }
+
+  function switchView(v) {
     state.view = v;
     document.querySelectorAll(".view").forEach(el => el.classList.toggle("active", el.id === "view-" + v));
-    document.querySelectorAll("#nav .nav-item").forEach(b => {
-      const on = b.dataset.view === v;
-      b.classList.toggle("active", on);
-      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
-    });
-    $("crumb-view").textContent = VIEW_NAMES[v];
-    $("rail-label").textContent = VIEW_NAMES[v].toUpperCase();
-    closeDrawer();
+    document.querySelectorAll(".rail-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+    if (v === "applications") renderApplications();
+    if (v === "replies") renderReplies();
+    if (v === "sources") renderSources();
+    if (v === "analytics") renderAnalytics();
     window.scrollTo({ top: 0, behavior: "instant" });
   }
-  function closeDrawer() {
-    document.body.classList.remove("nav-open");
-    $("menu-btn").setAttribute("aria-expanded", "false");
-  }
 
-  // ---------- Sidebar Badges & Overview Header ----------
-  function renderChrome() {
-    const allC = counts(RECS);
+  function renderOverview() {
+    const subs = getCountedSubs();
+    const appliedAll = getAppliedSubs();
+    const outs = getOuts();
     const todayDate = (EXTRA && EXTRA.goal && EXTRA.goal.date) || END;
-    const todaySubs = RECS.filter(r => r.kind === "submission" && r.date === todayDate).length;
-    const replies = allC.Rejected + allC.Interview + allC.Assessment + allC.Offer;
-    const active = allC.Interview + allC.Assessment + allC.Offer;
+    const todayTarget = dailyTargetFor(todayDate);
+    const todaySubs = subs.filter(r => r.date === todayDate);
+    const todayCount = todaySubs.length;
+    const goalMet = todayCount >= todayTarget;
+    const interviews = outs.filter(r => r.status === "Interview");
+    const assessments = outs.filter(r => r.status === "Assessment");
+    const offers = outs.filter(r => r.status === "Offer");
 
-    $("badge-analytics").textContent = replies;
-    $("badge-apps").textContent = RECS.length;
-    $("badge-today").textContent = todaySubs;
-    $("side-pipeline").textContent = allC.Interview + " interviews · " + allC.Assessment + " tests";
-    $("side-today-pill").textContent = todaySubs + " today";
+    const latestPriority = [...assessments, ...interviews, ...offers].sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0];
+    const latestSub = subs[0];
 
-    const hr = etHour();
-    const greet = hr < 12 ? "Good morning, Sai" : hr < 18 ? "Good afternoon, Sai" : "Good evening, Sai";
-    $("ov-eyebrow").textContent = fmtEyebrow(todayDate);
-    $("ov-greeting").textContent = greet;
-    $("ov-sub").textContent = allC.submitted + " applications submitted since " + fmtMed(START) + " · " + todaySubs + " today · " + active + " active in pipeline.";
-  }
-
-  // ---------- Smooth Cubic Bezier Area Chart ----------
-  function smoothPath(pts) {
-    if (pts.length < 2) return pts.length ? "M" + pts[0][0] + "," + pts[0][1] : "";
-    let d = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-      const c1x = p1[0] + (p2[0] - p0[0]) / 6;
-      const c1y = Math.min(pts.maxY, Math.max(pts.minY, p1[1] + (p2[1] - p0[1]) / 6));
-      const c2x = p2[0] - (p3[0] - p1[0]) / 6;
-      const c2y = Math.min(pts.maxY, Math.max(pts.minY, p2[1] - (p3[1] - p1[1]) / 6));
-      d += " C" + c1x.toFixed(1) + "," + c1y.toFixed(1) + " " + c2x.toFixed(1) + "," + c2y.toFixed(1) + " " + p2[0].toFixed(1) + "," + p2[1].toFixed(1);
-    }
-    return d;
-  }
-
-  function renderAreaChart() {
-    let days = allDays();
-    if (state.areaRange === "7") days = days.slice(-7);
-    else if (state.areaRange === "14") days = days.slice(-14);
-    const byDay = {};
-    RECS.forEach(r => {
-      if (state.areaMode === "submissions" && r.kind === "submission") byDay[r.date] = (byDay[r.date] || 0) + 1;
-      if (state.areaMode === "replies" && r.kind === "outcome") byDay[r.date] = (byDay[r.date] || 0) + 1;
+    const markers = [];
+    markers.push({
+      cls: "",
+      dotCls: goalMet ? "sage" : "",
+      icon: goalMet ? "&#10003;" : "&#8593;",
+      html: "<strong>Today &middot; " + todayCount + "/" + todayTarget + "</strong> <span>" + (goalMet ? "Target Met" : "In Progress") + " (" + (todayTarget === 20 ? "Weekend" : "Weekday") + ")</span>",
+      action: () => switchView("applications")
     });
-    const vals = days.map(d => byDay[d] || 0);
-    const total = vals.reduce((a, b) => a + b, 0);
-    const latest = vals.length ? vals[vals.length - 1] : 0;
-    const avg = days.length ? (total / days.length).toFixed(1) : "0";
-
-    $("area-kicker").textContent = state.areaMode === "submissions" ? "APPLICATIONS SUBMITTED" : "REPLIES RECEIVED";
-    $("area-total").textContent = total.toLocaleString();
-    $("area-trend").textContent = "+" + latest + " on " + fmtShort(days[days.length - 1] || END);
-    $("area-sub").textContent = avg + "/day avg across " + days.length + " days (" + fmtShort(days[0] || START) + " – " + fmtShort(days[days.length - 1] || END) + ")";
-
-    const W = 680, H = 225, padL = 38, padR = 16, padT = 18, padB = 30;
-    const plotW = W - padL - padR, plotH = H - padT - padB;
-    const maxV = Math.max(4, ...vals);
-    const stepX = days.length > 1 ? plotW / (days.length - 1) : 0;
-    const pts = days.map((d, i) => [padL + (days.length > 1 ? i * stepX : plotW / 2), padT + plotH * (1 - vals[i] / maxV)]);
-    pts.minY = padT; pts.maxY = padT + plotH;
-
-    const lineD = smoothPath(pts);
-    const areaD = pts.length >= 2
-      ? lineD + " L" + pts[pts.length - 1][0].toFixed(1) + "," + (padT + plotH) + " L" + pts[0][0].toFixed(1) + "," + (padT + plotH) + " Z"
-      : "";
-
-    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Daily trend">';
-    svg += '<defs><linearGradient id="v40area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f08bc6" stop-opacity="0.45"/><stop offset="75%" stop-color="#a855f7" stop-opacity="0.08"/><stop offset="100%" stop-color="#160c16" stop-opacity="0"/></linearGradient></defs>';
-    for (let i = 0; i <= 4; i++) {
-      const v = Math.round(maxV * i / 4);
-      const y = padT + plotH * (1 - v / maxV);
-      svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,215,238,0.08)" stroke-width="1"/>';
-      svg += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#9a8899" font-size="11">' + v + '</text>';
-    }
-    if (areaD) svg += '<path d="' + areaD + '" fill="url(#v40area)"/>';
-    if (lineD) svg += '<path d="' + lineD + '" fill="none" stroke="#f08bc6" stroke-width="2.5" stroke-linecap="round"/>';
-
-    const labelEvery = Math.max(1, Math.ceil(days.length / 8));
-    days.forEach((d, i) => {
-      const [x, y] = pts[i];
-      if (i % labelEvery === 0 || i === days.length - 1) {
-        svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#9a8899" font-size="11">' + fmtShort(d) + '</text>';
-      }
-      svg += '<circle class="area-pt" data-i="' + i + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.5" fill="#f08bc6" stroke="#180f18" stroke-width="1.5" opacity="0.85"/>';
-    });
-    svg += '<line id="area-cross" x1="0" x2="0" y1="' + padT + '" y2="' + (padT + plotH) + '" stroke="rgba(240,139,198,0.45)" stroke-dasharray="3 3" opacity="0"/>';
-    svg += '<rect id="area-hit" x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair"/>';
-    svg += '</svg>';
-    $("area-chart").innerHTML = svg;
-
-    const hit = $("area-hit"), cross = $("area-cross"), tip = $("area-tip"), box = $("area-chart-box");
-    if (hit && days.length) {
-      hit.addEventListener("mousemove", (e) => {
-        const rect = hit.getBoundingClientRect();
-        const rel = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        const idx = Math.round(rel * (days.length - 1));
-        const [px, py] = pts[idx];
-        cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("opacity", "1");
-        tip.innerHTML = '<b>' + esc(fmtLong(days[idx])) + '</b><br>' + vals[idx] + ' ' + (state.areaMode === "submissions" ? "submitted" : "replies");
-        const boxRect = box.getBoundingClientRect();
-        const tx = Math.min(boxRect.width - 150, Math.max(8, e.clientX - boxRect.left + 12));
-        const ty = Math.max(6, e.clientY - boxRect.top - 42);
-        tip.style.left = tx + "px"; tip.style.top = ty + "px";
-        tip.classList.add("show");
-      });
-      hit.addEventListener("mouseleave", () => {
-        cross.setAttribute("opacity", "0");
-        tip.classList.remove("show");
+    if (latestPriority) {
+      markers.push({
+        cls: "indent-1",
+        dotCls: "",
+        icon: "&#9733;",
+        html: "<strong>" + esc(latestPriority.company) + "</strong> <span>&middot; " + esc(latestPriority.status) + " (" + fmtShort(latestPriority.date) + ")</span>",
+        action: () => switchView("replies")
       });
     }
-  }
-
-  // ---------- Semicircular Dial Gauge (V40 Monthly Target Style) ----------
-  function renderGauge() {
-    const c = counts(RECS);
-    const replies = c.Rejected + c.Interview + c.Assessment + c.Offer;
-    const active = c.Interview + c.Assessment + c.Offer;
-    const rate = c.submitted ? Math.min(100, Math.round((replies / c.submitted) * 100)) : 0;
-
-    const cx = 140, cy = 126, r = 92;
-    const startAng = Math.PI, endAng = 0;
-    const valAng = Math.PI - (rate / 100) * Math.PI;
-    const arcPt = (a, rad) => [cx + rad * Math.cos(a), cy - rad * Math.sin(a)];
-    const [sx, sy] = arcPt(Math.PI, r);
-    const [ex, ey] = arcPt(0, r);
-    const [vx, vy] = arcPt(valAng, r);
-    const [nx, ny] = arcPt(valAng, 34);
-
-    let ticks = "";
-    for (let i = 0; i <= 16; i++) {
-      const a = Math.PI - (i / 16) * Math.PI;
-      const [x1, y1] = arcPt(a, r + 10);
-      const [x2, y2] = arcPt(a, r + (i % 4 === 0 ? 18 : 14));
-      ticks += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(255,215,238,' + (i % 4 === 0 ? '0.32' : '0.14') + ')" stroke-width="1.5" stroke-linecap="round"/>';
+    if (latestSub) {
+      markers.push({
+        cls: "indent-2",
+        dotCls: "",
+        icon: "&#9679;",
+        html: "<strong>" + subs.length + " Full-Time</strong> <span>&middot; Latest: " + esc(latestSub.company) + " via " + esc(bucketSource(latestSub.source)) + "</span>",
+        action: () => { state.appStatus = "Submitted"; switchView("applications"); }
+      });
     }
 
-    const svg = '<svg viewBox="0 0 280 156" role="img" aria-label="Response rate ' + rate + '%">' +
-      '<defs><linearGradient id="v40gauge" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#f08bc6"/></linearGradient></defs>' +
-      ticks +
-      '<path d="M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14" stroke-linecap="round"/>' +
-      (rate > 0 ? '<path d="M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + vx.toFixed(1) + ' ' + vy.toFixed(1) + '" fill="none" stroke="url(#v40gauge)" stroke-width="14" stroke-linecap="round"/>' : '') +
-      '<text x="' + cx + '" y="' + (cy - 42) + '" text-anchor="middle" fill="#fff" font-family="var(--serif)" font-size="34">' + rate + '%</text>' +
-      '<line x1="' + cx + '" y1="' + cy + '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#fff"/>' +
-      '</svg>';
+    const hm = $("hero-markers");
+    hm.innerHTML = markers.map((m, i) =>
+      '<div class="callout-pill ' + m.cls + '" data-m="' + i + '">' +
+        '<span class="callout-dot ' + m.dotCls + '">' + m.icon + '</span>' +
+        '<span class="callout-text">' + m.html + '</span>' +
+      '</div>'
+    ).join("");
+    hm.querySelectorAll(".callout-pill").forEach((el, i) => el.addEventListener("click", markers[i].action));
 
-    $("gauge-svg").innerHTML = svg;
-    $("gauge-sub").textContent = replies + " replies out of " + c.submitted + " submissions";
-    $("gauge-badge").textContent = "↗ " + c.Interview + " interviews · " + c.Assessment + " assessments" + (c.Offer ? " · " + c.Offer + " offers" : "");
-    $("gauge-tiles").innerHTML =
-      '<div class="sub-tile"><div class="sv">' + c.submitted + '</div><div class="sl">Submitted</div></div>' +
-      '<div class="sub-tile"><div class="sv">' + replies + '</div><div class="sl">Replies</div></div>' +
-      '<div class="sub-tile"><div class="sv">' + active + '</div><div class="sl">Active</div></div>';
-  }
-
-  // ---------- KPI Sparkline Cards ----------
-  function sparkSvg(vals, col) {
-    const W = 160, H = 26, max = Math.max(1, ...vals);
-    if (vals.length < 2) return "";
-    const step = W / (vals.length - 1);
-    const pts = vals.map((v, i) => [i * step, H - 3 - (H - 6) * (v / max)]);
-    pts.minY = 2; pts.maxY = H - 2;
-    const d = smoothPath(pts);
-    const area = d + " L" + W + "," + H + " L0," + H + " Z";
-    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
-      '<path d="' + area + '" fill="' + col + '" fill-opacity="0.14"/>' +
-      '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linecap="round"/>' +
-      '</svg>';
-  }
-
-  function renderKpis() {
-    const c = counts(RECS);
-    const days = allDays().slice(-14);
-    const series = (fn) => days.map(d => RECS.filter(r => r.date === d && fn(r)).length);
-    const items = [
-      { key: "Submitted", v: c.submitted, col: "#f08bc6", s: series(r => r.kind === "submission"), foot: "Click to filter submitted" },
-      { key: "Rejected", v: c.Rejected, col: "#fb7185", s: series(r => r.kind === "outcome" && r.status === "Rejected"), foot: "Click to view rejections" },
-      { key: "Interview", label: "Interviews", v: c.Interview, col: "#34d399", s: series(r => r.kind === "outcome" && r.status === "Interview"), foot: "Active interviews" },
-      { key: "Assessment", label: "Assessments", v: c.Assessment, col: "#f5b553", s: series(r => r.kind === "outcome" && r.status === "Assessment"), foot: "Coding & tests" },
-      { key: "Offer", label: "Offers", v: c.Offer, col: "#c084fc", s: series(r => r.kind === "outcome" && r.status === "Offer"), foot: "Offers received" },
+    const filterOpts = [
+      { key: "All", ct: subs.length },
+      { key: "Submitted", ct: subs.filter(r => r.status === "Submitted").length },
+      { key: "Replies", ct: outs.length },
+      { key: "Interviews", ct: interviews.length },
+      { key: "Assessments", ct: assessments.length },
     ];
-    $("kpis").innerHTML = items.map(it =>
-      '<button type="button" class="kpi" style="--c:' + it.col + '" data-kpi="' + (it.label || it.key) + '" data-status="' + it.key + '">' +
-      '<div class="kpi-top"><span class="kpi-lbl"><span class="kpi-dot"></span>' + esc(it.label || it.key) + '</span></div>' +
-      '<div class="v">' + it.v + '</div>' +
-      sparkSvg(it.s, it.col) +
-      '<div class="kfoot">' + esc(it.foot) + '</div>' +
+    const hf = $("hero-filters");
+    hf.innerHTML = filterOpts.map(f =>
+      '<button class="filter-pill ' + (state.heroFilter === f.key ? "active" : "") + '" data-hf="' + f.key + '" type="button">' +
+        '<span>' + f.key + '</span><span class="fp-ct">' + f.ct + '</span>' +
       '</button>'
     ).join("");
-  }
-
-  // ---------- Today / Pending Card on Overview ----------
-  function renderTodayCard() {
-    const gDate = (EXTRA && EXTRA.goal && EXTRA.goal.date) || END;
-    const todaySubs = RECS.filter(r => r.kind === "submission" && r.date === gDate).sort((a, b) => a.company.localeCompare(b.company));
-    const pend = (EXTRA && EXTRA.pending) || [];
-    const link = r => safeUrl(r.url) ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.company) + '</a>' : esc(r.company);
-
-    document.querySelectorAll("#today-tabs button").forEach(b => b.classList.toggle("on", b.dataset.ttab === state.todayTab));
-    if (state.todayTab === "today") {
-      $("today-card-title").textContent = "Today's Applications (" + fmtShort(gDate) + ")";
-      $("today-card-sub").textContent = todaySubs.length + " recorded on " + fmtLong(gDate) + " (ET)";
-      $("today-thead").innerHTML = '<tr><th>Company</th><th>Role</th><th>Job ID</th><th>Platform</th><th>Applied by</th><th>Status</th><th>Counts?</th></tr>';
-      $("today-tbody").innerHTML = todaySubs.length ? todaySubs.map(r =>
-        '<tr><td>' + link(r) + '</td><td>' + esc(r.role) + '</td><td class="jidcell">' + (r.jobId ? '<code>' + esc(shortId(r.jobId)) + '</code>' : '<span class="note">—</span>') + '</td><td>' + esc(r.source) + '</td><td>' + esc(r.who || r.by || "") + '</td><td><span class="status st-' + esc(r.status) + '">' + esc(r.status) + '</span></td><td class="note">' + (r.applied === false ? "Not submitted" : r.dice ? "Dice (excluded)" : r.contract ? "Contract (excluded)" : "Counted") + '</td></tr>'
-      ).join("") : '<tr><td colspan="7" class="note">No submissions recorded yet today.</td></tr>';
-    } else {
-      $("today-card-title").textContent = "Pending Manual Applications (" + pend.length + ")";
-      $("today-card-sub").textContent = "Not counted as submitted until completed";
-      $("today-thead").innerHTML = '<tr><th>Company</th><th>Role</th><th>Platform</th><th>State</th><th>Reason</th></tr>';
-      $("today-tbody").innerHTML = pend.length ? pend.map(p =>
-        '<tr><td>' + link(p) + '</td><td>' + esc(p.role) + '</td><td>' + esc(p.source) + '</td><td>' + (p.submitted ? "Submitted since" : "Not submitted") + '</td><td class="note">' + esc(p.reason) + '</td></tr>'
-      ).join("") : '<tr><td colspan="5" class="note">No pending manual items.</td></tr>';
-    }
-  }
-
-  // ---------- Analytics View (V40 Finance Style) ----------
-  function renderAnalytics() {
-    const c = counts(RECS);
-    const replies = c.Rejected + c.Interview + c.Assessment + c.Offer;
-    const active = c.Interview + c.Assessment + c.Offer;
-    const rate = c.submitted ? ((replies / c.submitted) * 100).toFixed(1) : "0.0";
-    const days = allDays();
-    const byDay = {};
-    RECS.forEach(r => { if (r.kind === "submission") byDay[r.date] = (byDay[r.date] || 0) + 1; });
-    const avg = days.length ? (c.submitted / days.length).toFixed(1) : "0";
-    let peakDay = START, peakVal = 0;
-    days.forEach(d => { if ((byDay[d] || 0) > peakVal) { peakVal = byDay[d]; peakDay = d; } });
-
-    $("an-sub").textContent = "Tracking " + c.submitted + " submissions and " + replies + " replies across " + days.length + " days";
-    $("fin-cards").innerHTML = [
-      { ic: "✦", val: c.submitted.toLocaleString(), lbl: "Total Submitted", sub: "Since " + fmtMed(START), col: "#f08bc6" },
-      { ic: "↩", val: rate + "%", lbl: "Reply Rate (" + replies + " replies)", sub: c.Rejected + " rejected · " + active + " positive/active", col: "#38bdf8" },
-      { ic: "★", val: String(active), lbl: "Active Pipeline", sub: c.Interview + " interviews · " + c.Assessment + " assessments · " + c.Offer + " offers", col: "#34d399" },
-      { ic: "⚡", val: avg + "/day", lbl: "Daily Velocity", sub: "Peak: " + peakVal + " on " + fmtShort(peakDay), col: "#f5b553" },
-    ].map(x =>
-      '<div class="fin-card" style="--c:' + x.col + '"><div class="fin-ic">' + x.ic + '</div><div class="fin-val">' + esc(x.val) + '</div><div class="fin-lbl">' + esc(x.lbl) + '</div><div class="fin-sub">' + esc(x.sub) + '</div></div>'
-    ).join("");
-
-    // Bar chart (By Day or Top Sources)
-    document.querySelectorAll("#bar-mode button").forEach(b => b.classList.toggle("on", b.dataset.bmode === state.barMode));
-    let entries = [];
-    if (state.barMode === "day") {
-      $("bar-title").textContent = "Submissions by day";
-      $("bar-sub").textContent = "Daily volume since " + fmtMed(START);
-      entries = days.map(d => ({ label: fmtShort(d), full: fmtLong(d), v: byDay[d] || 0 }));
-    } else {
-      $("bar-title").textContent = "Top application sources";
-      $("bar-sub").textContent = "Top 8 platforms by submitted volume";
-      const smap = {};
-      RECS.forEach(r => { if (r.kind === "submission") smap[r.source] = (smap[r.source] || 0) + 1; });
-      entries = Object.entries(smap).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => ({ label: k.length > 12 ? k.slice(0, 11) + "…" : k, full: k, v }));
-    }
-
-    const W = 680, H = 230, padL = 38, padR = 14, padT = 26, padB = 34;
-    const plotW = W - padL - padR, plotH = H - padT - padB;
-    const maxV = Math.max(1, ...entries.map(e => e.v));
-    const step = plotW / Math.max(1, entries.length);
-    const bw = Math.min(36, step * 0.56);
-    const highlightIdx = entries.reduce((bi, e, i) => e.v >= (entries[bi] ? entries[bi].v : 0) ? i : bi, 0);
-
-    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Bar chart">';
-    for (let i = 0; i <= 4; i++) {
-      const v = Math.round(maxV * i / 4);
-      const y = padT + plotH * (1 - v / maxV);
-      svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,215,238,0.08)" stroke-width="1"/>';
-      svg += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#9a8899" font-size="11">' + v + '</text>';
-    }
-    const labelEvery = state.barMode === "day" ? Math.max(1, Math.ceil(entries.length / 8)) : 1;
-    entries.forEach((e, i) => {
-      const h = Math.max(2, plotH * (e.v / maxV));
-      const x = padL + step * i + (step - bw) / 2;
-      const y = padT + plotH - h;
-      const hi = i === highlightIdx || (state.barMode === "day" && i === entries.length - 1);
-      const fill = i === highlightIdx ? "#f08bc6" : "rgba(186,104,158,0.48)";
-      svg += '<rect class="an-bar" data-idx="' + i + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="7" fill="' + fill + '" style="cursor:pointer"><title>' + esc(e.full) + ': ' + e.v + '</title></rect>';
-      if (hi || state.barMode === "source" || entries.length <= 15) {
-        svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" fill="' + (i === highlightIdx ? '#fff' : '#cbb9c9') + '" font-size="11" font-weight="' + (i === highlightIdx ? '700' : '500') + '">' + e.v + '</text>';
-      }
-      if (i % labelEvery === 0 || i === entries.length - 1) {
-        svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#9a8899" font-size="10.5">' + esc(e.label) + '</text>';
-      }
-    });
-    svg += '</svg>';
-    $("bar-chart").innerHTML = svg;
-
-    // Donut chart (Outcome Split)
-    const totalOut = Math.max(1, c.submitted);
-    const rejPct = Math.round((c.Rejected / totalOut) * 100);
-    const actPct = Math.round((active / totalOut) * 100);
-    const waitPct = Math.max(0, 100 - rejPct - actPct);
-    const R = 70, C = 2 * Math.PI * R;
-    const segs = [
-      { pct: rejPct, col: "#f08bc6" },
-      { pct: actPct, col: "#34d399" },
-      { pct: waitPct, col: "rgba(255,255,255,0.12)" },
-    ];
-    let offset = 0;
-    const rings = segs.map(s => {
-      const len = (s.pct / 100) * C;
-      const el = '<circle cx="95" cy="95" r="' + R + '" fill="none" stroke="' + s.col + '" stroke-width="18" stroke-dasharray="' + len.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-offset).toFixed(1) + '" transform="rotate(-90 95 95)"/>';
-      offset += len;
-      return el;
-    }).join("");
-    $("donut-svg").innerHTML = '<svg viewBox="0 0 190 190" role="img" aria-label="Outcome split">' + rings +
-      '<text x="95" y="92" text-anchor="middle" fill="#fff" font-family="var(--serif)" font-size="34">' + rate + '%</text>' +
-      '<text x="95" y="112" text-anchor="middle" fill="#b8a7b6" font-size="11">reply rate</text></svg>';
-    $("donut-tiles").innerHTML =
-      '<div class="sub-tile"><div class="sv">' + c.Rejected + '</div><div class="sl">Rejected</div></div>' +
-      '<div class="sub-tile"><div class="sv">' + active + '</div><div class="sl">Active</div></div>' +
-      '<div class="sub-tile"><div class="sv">' + Math.max(0, c.submitted - replies) + '</div><div class="sl">Pending</div></div>';
-  }
-
-  // ---------- Applications View (Full Filter + Sort + Table) ----------
-  function chipCounts(field) {
-    const rows = filtered({ skip: field });
-    const map = new Map();
-    RECS.forEach(r => { if (!map.has(r[field])) map.set(r[field], 0); });
-    rows.forEach(r => map.set(r[field], (map.get(r[field]) || 0) + 1));
-    return map;
-  }
-  function renderChips(id, field, order) {
-    const map = chipCounts(field);
-    let keys = Array.from(map.keys());
-    if (order) {
-      keys.sort((x, y) => {
-        const ix = order.indexOf(x), iy = order.indexOf(y);
-        if (ix >= 0 && iy >= 0) return ix - iy;
-        if (ix >= 0) return -1;
-        if (iy >= 0) return 1;
-        return x.localeCompare(y);
+    hf.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.hf;
+        state.heroFilter = k;
+        renderOverview();
+        if (k === "Submitted") { state.appStatus = "Submitted"; switchView("applications"); }
+        else if (k === "Replies") { state.outcomeFilter = "all"; switchView("replies"); }
+        else if (k === "Interviews") { state.outcomeFilter = "Interview"; switchView("replies"); }
+        else if (k === "Assessments") { state.outcomeFilter = "Assessment"; switchView("replies"); }
       });
-    } else {
-      keys.sort((x, y) => (map.get(y) - map.get(x)) || x.localeCompare(y));
+    });
+
+    // Source Mix Concentric Ring Chart
+    const srcMap = {};
+    for (const r of subs) {
+      const b = bucketSource(r.source);
+      srcMap[b] = (srcMap[b] || 0) + 1;
     }
-    $(id).innerHTML = keys.map(k =>
-      '<button type="button" class="chip' + (state[field].has(k) ? " on" : "") + '" data-field="' + field + '" data-value="' + esc(k) + '" aria-pressed="' + state[field].has(k) + '">' +
-      esc(k) + '<span class="n">' + map.get(k) + '</span></button>'
-    ).join("");
-  }
-  function sortedRows() {
-    const rows = filtered().slice();
-    const { key, dir } = state.sort;
-    const mul = dir === "asc" ? 1 : -1;
-    rows.sort((x, y) => {
-      const bx = !String(x[key] || ""), by = !String(y[key] || "");
-      if (bx !== by) return bx ? 1 : -1;
-      let c = String(x[key] || "").localeCompare(String(y[key] || ""), undefined, { numeric: true, sensitivity: "base" });
-      if (c !== 0) return c * mul;
-      c = x.company.localeCompare(y.company, undefined, { sensitivity: "base" });
-      return c === 0 ? x.role.localeCompare(y.role) : c;
+    const srcEntries = Object.entries(srcMap).sort((a, b) => b[1] - a[1]);
+    const topSrc = srcEntries.slice(0, 4);
+    const otherCt = srcEntries.slice(4).reduce((s, x) => s + x[1], 0);
+    if (otherCt > 0) topSrc.push(["Lever & More", otherCt]);
+    const totalSrc = subs.length || 1;
+    const ringColors = ["#c8ebff", "#79c4f7", "#5394c4", "#3b6587", "#2b4961"];
+
+    const cx = 78, cy = 78, rOuter = 62, strokeW = 13;
+    const circ = 2 * Math.PI * rOuter;
+    let offset = 0;
+    let arcs = "";
+    topSrc.forEach((entry, idx) => {
+      const ct = entry[1];
+      const frac = ct / totalSrc;
+      const len = Math.max(0, frac * circ - 3);
+      const col = ringColors[idx % ringColors.length];
+      arcs += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rOuter + '" fill="none" stroke="' + col + '" stroke-width="' + strokeW + '"' +
+        ' stroke-dasharray="' + len.toFixed(2) + ' ' + (circ - len).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '"' +
+        ' stroke-linecap="round" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>';
+      offset += frac * circ;
     });
-    return rows;
-  }
-  function renderQuick() {
-    const s = state.dateSel, g = globalSearch();
-    document.querySelectorAll("#quick .btn").forEach(b => {
-      const k = b.dataset.quick;
-      let on = false;
-      if (k === "all") on = s.kind === "all";
-      if (k === "today") on = s.kind === "day" && s.day === TODAY;
-      if (k === "yesterday") on = s.kind === "day" && s.day === shift(TODAY, -1);
-      if (k === "last7") on = s.kind === "range" && s.quick === "last7";
-      if (g) on = false;
-      b.classList.toggle("active", on);
-    });
-    const hide = s.kind === "all" || g;
-    $("from").value = hide ? "" : (s.kind === "day" ? s.day : s.from || "");
-    $("to").value = hide ? "" : (s.kind === "day" ? s.day : s.to || "");
-    $("from").min = START; $("to").min = START;
-  }
-  function renderTable() {
-    const rows = sortedRows();
-    $("results-count").textContent = rows.length + (rows.length === 1 ? " row" : " rows") + " · " + periodLabel();
-    $("no-rows").style.display = rows.length ? "none" : "";
-    document.querySelector("#results-panel .tablewrap").style.display = rows.length ? "" : "none";
-    document.querySelectorAll("#table thead th").forEach(th => {
-      const k = th.dataset.sort;
-      const base = th.textContent.replace(/[▲▼]/g, "").trim();
-      th.innerHTML = esc(base) + (state.sort.key === k ? '<span class="ar">' + (state.sort.dir === "asc" ? "▲" : "▼") + "</span>" : "");
-    });
-    $("tbody").innerHTML = rows.map(r => {
-      const u = safeUrl(r.url);
-      const role = u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.role) + "</a>" : esc(r.role);
-      const note = r.kind === "outcome" ? ' <span class="note">(reply)</span>' : "";
-      return "<tr>" +
-        '<td class="date">' + esc(fmtShort(r.date)) + "</td>" +
-        "<td><b>" + esc(r.company) + "</b></td>" +
-        '<td class="role">' + role + note + "</td>" +
-        '<td class="jidcell">' + (r.jobId ? '<span class="jid"><code title="' + esc(r.jobId) + '">' + esc(shortId(r.jobId)) + '</code><button class="copy" type="button" data-copy="' + esc(r.jobId) + '" title="Copy job ID">Copy</button></span>' : '<span class="note">—</span>') + "</td>" +
-        "<td>" + esc(r.source) + "</td>" +
-        "<td>" + esc(r.by) + "</td>" +
-        '<td><span class="status st-' + esc(r.status) + '">' + esc(r.status) + "</span></td>" +
-        "</tr>";
+    arcs += '<circle cx="' + cx + '" cy="' + cy + '" r="45" fill="none" stroke="rgba(184,227,255,0.14)" stroke-width="2" stroke-dasharray="3 5"/>';
+
+    $("mix-ring").innerHTML =
+      '<svg viewBox="0 0 156 156" width="156" height="156" aria-label="Source mix chart">' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + rOuter + '" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="' + strokeW + '"/>' +
+        arcs +
+        '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" fill="#f0f6fb" font-size="26" font-weight="600" letter-spacing="-0.8" class="num">' + subs.length + '</text>' +
+        '<text x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" fill="#8ba0b2" font-size="9.5" font-weight="600" letter-spacing="1.1">SUBMITTED</text>' +
+      '</svg>';
+
+    $("mix-legend").innerHTML = topSrc.map((entry, idx) => {
+      const name = entry[0], ct = entry[1];
+      const pct = Math.round((ct / totalSrc) * 100);
+      return '<div class="mix-item">' +
+        '<span class="mix-left"><span class="mix-dot" style="background:' + ringColors[idx % ringColors.length] + '"></span><span class="mix-name">' + esc(name) + '</span></span>' +
+        '<span class="mix-pct">' + pct + '%</span>' +
+      '</div>';
     }).join("");
 
-    const pills = [];
-    const s = state.dateSel;
-    if (globalSearch()) {
-      pills.push('<span class="pill global">Search: "' + esc(state.q) + '"<button type="button" data-clear-search aria-label="Clear search">×</button></span>');
-    } else if (s.kind !== "all") {
-      pills.push('<span class="pill">' + esc(periodLabel()) + "</span>");
-    }
-    state.status.forEach(v => pills.push('<span class="pill">Status: ' + esc(v) + "</span>"));
-    state.source.forEach(v => pills.push('<span class="pill">Source: ' + esc(v) + "</span>"));
-    state.by.forEach(v => pills.push('<span class="pill">By: ' + esc(v) + "</span>"));
-    $("active-filters").innerHTML = pills.join("");
-  }
-
-  // ---------- Calendar View (V40 Calendar + Right Day Panel) ----------
-  function renderCalendar() {
-    const [y, m] = state.month.split("-").map(Number);
-    $("month-label").textContent = MONTHS[m - 1] + " " + y;
-    const [sy, sm] = parse(START);
-    $("prev-month").disabled = (y < sy) || (y === sy && m <= sm);
-    const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
-    const ndays = new Date(Date.UTC(y, m, 0)).getUTCDate();
-
+    // Application Velocity Vertical Pill Bars
+    const days = allDates(state.velRange);
     const byDay = {};
-    RECS.forEach(r => {
-      if (!byDay[r.date]) byDay[r.date] = { sub: 0, int: 0, ass: 0, rej: 0, off: 0, rows: [] };
-      const b = byDay[r.date];
-      b.rows.push(r);
-      if (r.kind === "submission") b.sub++;
-      else if (r.status === "Interview") b.int++;
-      else if (r.status === "Assessment") b.ass++;
-      else if (r.status === "Rejected") b.rej++;
-      else if (r.status === "Offer") b.off++;
+    for (const r of subs) byDay[r.date] = (byDay[r.date] || 0) + 1;
+    const vals = days.map(d => byDay[d] || 0);
+    const maxVal = Math.max(10, ...vals);
+    const peakIdx = vals.indexOf(Math.max(...vals));
+    const W = 460, H = 204, padL = 6, padR = 6, padT = 12, padB = 26;
+    const plotH = H - padT - padB;
+    const step = (W - padL - padR) / Math.max(1, days.length);
+    const barW = Math.min(20, Math.max(8, step * 0.56));
+
+    let barsSvg = '<defs>' +
+      '<linearGradient id="iceBar" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#e3f5ff"/>' +
+        '<stop offset="55%" stop-color="#9bd6ff"/>' +
+        '<stop offset="100%" stop-color="#5cb8f5"/>' +
+      '</linearGradient>' +
+      '<filter id="barGlow" x="-30%" y="-20%" width="160%" height="140%">' +
+        '<feGaussianBlur stdDeviation="4" result="b"/>' +
+        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+      '</filter>' +
+    '</defs>';
+
+    days.forEach((d, i) => {
+      const v = vals[i];
+      const x = padL + i * step + (step - barW) / 2;
+      const h = v > 0 ? Math.max(10, (v / maxVal) * plotH) : 0;
+      const y = padT + plotH - h;
+      const isHighlight = (d === todayDate) || (i === peakIdx && v > 0);
+      const rx = barW / 2;
+      barsSvg += '<rect x="' + x.toFixed(1) + '" y="' + padT + '" width="' + barW.toFixed(1) + '" height="' + plotH + '" rx="' + rx.toFixed(1) + '" fill="rgba(255,255,255,0.055)"/>';
+      if (h > 0) {
+        barsSvg += '<rect class="vel-bar" data-d="' + d + '" data-v="' + v + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + rx.toFixed(1) + '"' +
+          ' fill="' + (isHighlight ? "url(#iceBar)" : "rgba(222,236,248,0.82)") + '"' + (isHighlight ? ' filter="url(#barGlow)"' : '') + '/>';
+      }
+      const showLbl = days.length <= 14 ? ((i % 2 === 0 && i !== days.length - 2) || i === days.length - 1) : ((i % 4 === 0 && i < days.length - 2) || i === days.length - 1);
+      if (showLbl) {
+        const lbl = parseYMD(d).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        barsSvg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" fill="' + (d === todayDate ? "#b8e3ff" : "#6f8699") + '" font-size="9.5" font-weight="' + (d === todayDate ? "600" : "500") + '">' + lbl + '</text>';
+      }
+    });
+    $("vel-chart").innerHTML = '<svg class="vel-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' + barsSvg + '</svg>';
+    $("vel-chart").querySelectorAll(".vel-bar").forEach(el => {
+      el.style.cursor = "pointer";
+      el.addEventListener("mousemove", (e) => showTip(e, "<strong>" + fmtShort(el.dataset.d) + "</strong> &middot; " + el.dataset.v + " full-time"));
+      el.addEventListener("mouseleave", hideTip);
     });
 
-    let html = WD.map(w => '<div class="cal-wd">' + w + '</div>').join("");
-    for (let i = 0; i < first; i++) html += '<div class="cal-cell blank"></div>';
-    for (let d = 1; d <= ndays; d++) {
-      const key = ymd(y, m - 1, d);
-      const before = key < START;
-      const b = byDay[key];
-      const cls = ["cal-cell"];
-      if (before) cls.push("before");
-      if (key === TODAY) cls.push("today");
-      if (key === state.calDay) cls.push("sel");
-      let evs = "";
-      if (b) {
-        if (b.sub) evs += '<span class="cal-ev sub">' + b.sub + ' applied</span>';
-        if (b.int) evs += '<span class="cal-ev int">' + b.int + ' interview</span>';
-        if (b.ass) evs += '<span class="cal-ev ass">' + b.ass + ' test</span>';
-        if (b.rej) evs += '<span class="cal-ev rej">' + b.rej + ' rejected</span>';
-      }
-      html += '<button type="button" class="' + cls.join(" ") + '" data-day="' + key + '"' + (before ? " disabled" : "") + '>' +
-        '<span class="cal-dnum">' + d + '</span>' + evs + '</button>';
-    }
-    $("cal").innerHTML = html;
+    // Right Column: Search Overview 2x2 KPIs
+    const activeSources = new Set(subs.map(r => bucketSource(r.source))).size;
+    const activeBots = new Set(appliedAll.map(r => r.by).filter(b => b && b !== "Unknown" && !b.startsWith("Email"))).size;
+    const replyRate = subs.length ? Math.min(100, Math.round((outs.length / subs.length) * 100)) : 0;
 
-    // Right panel: selected day details
-    const sel = byDay[state.calDay];
-    const rows = sel ? sel.rows : [];
-    $("cal-day-title").textContent = fmtLong(state.calDay);
-    $("cal-day-sub").textContent = rows.length ? (sel.sub + " submitted · " + (rows.length - sel.sub) + " replies") : "No activity recorded on this day";
-    $("cal-day-list").innerHTML = rows.length ? rows.map(r => {
-      const u = safeUrl(r.url);
-      const co = u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.company) + '</a>' : esc(r.company);
-      const init = (r.company || "?").slice(0, 2).toUpperCase();
-      return '<div class="day-item">' +
-        '<div class="day-ic">' + esc(init) + '</div>' +
-        '<div class="day-info"><div class="day-co">' + co + '</div><div class="day-role">' + esc(r.role) + ' · ' + esc(r.source) + '</div></div>' +
-        '<span class="status st-' + esc(r.status) + '">' + esc(r.status) + '</span>' +
-        '</div>';
-    }).join("") : '<div class="note" style="padding:12px 0">Select a highlighted day on the calendar to inspect its applications.</div>';
+    const cumDays = allDates("14");
+    let runSum = subs.filter(r => r.date < cumDays[0]).length;
+    const cumPts = cumDays.map(d => { runSum += (byDay[d] || 0); return runSum; });
+    const sparkArea = buildAreaSpark(cumPts, 148, 42);
+    const topLollis = srcEntries.slice(0, 6).map(x => x[1]);
+    const lollipopSvg = buildLollipop(topLollis, 148, 42);
+    const d7 = allDates("14").slice(-7).map(d => byDay[d] || 0);
+    const sparkLine = buildDotLine(d7, 148, 42);
+    const gaugeSvg = buildTickGauge(replyRate, "ALL FULL-TIME");
 
-    // Bottom right card: horizontal status bars
-    const allC = counts(RECS);
-    const maxC = Math.max(1, allC.submitted, allC.Rejected, allC.Interview, allC.Assessment, allC.Offer);
-    const bars = [
-      ["Submitted", allC.submitted, "#f08bc6"],
-      ["Rejected", allC.Rejected, "#fb7185"],
-      ["Interview", allC.Interview, "#34d399"],
-      ["Assessment", allC.Assessment, "#f5b553"],
-      ["Offer", allC.Offer, "#c084fc"],
-    ];
-    $("cal-bars").innerHTML = bars.map(([lbl, v, col]) =>
-      '<div class="bar-row"><span class="note">' + lbl + '</span><div class="bar-track"><div class="bar-fill" style="width:' + Math.max(v ? 4 : 0, Math.round((v / maxC) * 100)) + '%;background:' + col + '"></div></div><b style="text-align:right">' + v + '</b></div>'
+    $("kpi-grid").innerHTML =
+      '<div class="kpi-tile">' +
+        '<div>' +
+          '<div class="kpi-top"><span class="kpi-label">Total Submitted</span><span class="tag-pill">On track</span></div>' +
+          '<div class="kpi-val num">' + subs.length + '</div>' +
+          '<div class="kpi-sub">' + appliedAll.length + ' total incl. Dice</div>' +
+        '</div>' +
+        '<div class="kpi-viz">' + sparkArea + '</div>' +
+      '</div>' +
+      '<div class="kpi-tile">' +
+        '<div>' +
+          '<div class="kpi-top"><span class="kpi-label">Active Sources</span><span class="tag-pill">+' + activeBots + ' bots</span></div>' +
+          '<div class="kpi-val num">' + activeSources + '</div>' +
+          '<div class="kpi-sub">ATS &amp; direct feeds</div>' +
+        '</div>' +
+        '<div class="kpi-viz">' + lollipopSvg + '</div>' +
+      '</div>' +
+      '<div class="kpi-tile">' +
+        '<div>' +
+          '<div class="kpi-top"><span class="kpi-label">Applied Today</span><span class="tag-pill ' + (goalMet ? "sage" : "") + '">' + (goalMet ? "Goal met" : "Rising") + '</span></div>' +
+          '<div class="kpi-val num">' + todayCount + '</div>' +
+          '<div class="kpi-sub">' + fmtShort(todayDate) + ' &middot; non-Dice FT</div>' +
+        '</div>' +
+        '<div class="kpi-viz">' + sparkLine + '</div>' +
+      '</div>' +
+      '<div class="kpi-tile">' +
+        '<div class="kpi-top"><span class="kpi-label">Reply Rate</span><span class="tag-pill">' + outs.length + ' replies</span></div>' +
+        '<div class="kpi-gauge-wrap">' + gaugeSvg + '</div>' +
+      '</div>';
+
+    // Daily Target Card
+    const pctRaw = Math.round((todayCount / todayTarget) * 100);
+    const pctClamped = Math.min(100, pctRaw);
+    const segsHtml = [0, 1, 2, 3].map(i => {
+      const segStart = i * 25;
+      const fill = Math.max(0, Math.min(100, ((pctClamped - segStart) / 25) * 100));
+      return '<div class="goal-seg"><div class="goal-seg-fill" style="width:' + fill.toFixed(1) + '%"></div></div>';
+    }).join("");
+
+    $("goal-card").innerHTML =
+      '<div class="goal-head">' +
+        '<div>' +
+          '<div class="card-title">Daily Target</div>' +
+          '<div class="card-sub">' + (todayTarget === 20 ? "Weekend target (20/day)" : "Weekday target (60/day)") + ' &middot; <strong style="color:var(--text)">' + todayCount + ' / ' + todayTarget + '</strong></div>' +
+        '</div>' +
+        '<div class="goal-pct num">' + pctRaw + '%</div>' +
+      '</div>' +
+      '<div class="goal-segs">' + segsHtml + '</div>' +
+      '<div class="goal-foot">' +
+        '<span>Full-time non-Dice &middot; ' + dayName(todayDate) + ' ' + fmtShort(todayDate) + '</span>' +
+        '<span style="color:' + (goalMet ? "var(--sage)" : "var(--ice-mid)") + ';font-weight:600">' + (goalMet ? "Target achieved" : (todayTarget - todayCount) + " remaining") + '</span>' +
+      '</div>';
+
+    // Recent Activity Card
+    const recentItems = [
+      ...outs.filter(r => r.status !== "Rejected").slice(0, 2),
+      ...outs.filter(r => r.status === "Rejected").slice(0, 1),
+      ...subs.slice(0, 2)
+    ].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 3);
+
+    $("act-list").innerHTML = recentItems.map(r =>
+      '<div class="act-row" data-co="' + esc(r.company) + '">' +
+        '<div class="mono-av">' + esc(initials(r.company)) + '</div>' +
+        '<div class="act-main">' +
+          '<div class="act-title">' + esc(r.company) + ' &middot; ' + esc(r.status) + '</div>' +
+          '<div class="act-sub">' + esc(r.role) + ' &middot; ' + esc(bucketSource(r.source)) + '</div>' +
+        '</div>' +
+        '<div class="act-time">' + esc(relDate(r.date)) + '</div>' +
+      '</div>'
     ).join("");
+    $("act-list").querySelectorAll(".act-row").forEach(row => {
+      row.addEventListener("click", () => {
+        $("global-search").value = row.dataset.co;
+        state.search = row.dataset.co;
+        $("search-clear").classList.add("show");
+        switchView("applications");
+      });
+    });
+  }
+
+  function buildAreaSpark(pts, w, h) {
+    if (!pts.length) return "";
+    const min = Math.min(...pts), max = Math.max(...pts);
+    const span = (max - min) || 1;
+    const coords = pts.map((v, i) => [
+      (i / Math.max(1, pts.length - 1)) * w,
+      h - 5 - ((v - min) / span) * (h - 12)
+    ]);
+    const line = coords.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+    const area = line + " L" + w + "," + h + " L0," + h + " Z";
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" preserveAspectRatio="none">' +
+      '<defs><linearGradient id="spArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9bd6ff" stop-opacity="0.34"/><stop offset="100%" stop-color="#9bd6ff" stop-opacity="0"/></linearGradient></defs>' +
+      '<path d="' + area + '" fill="url(#spArea)"/>' +
+      '<path d="' + line + '" fill="none" stroke="#b8e3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
+  }
+
+  function buildLollipop(vals, w, h) {
+    if (!vals.length) return "";
+    const max = Math.max(1, ...vals);
+    const step = w / vals.length;
+    let out = "";
+    vals.forEach((v, i) => {
+      const x = step * i + step / 2;
+      const top = h - 6 - (v / max) * (h - 14);
+      const isLead = i === 0;
+      out += '<line x1="' + x.toFixed(1) + '" y1="' + (h - 3) + '" x2="' + x.toFixed(1) + '" y2="' + top.toFixed(1) + '" stroke="' + (isLead ? "#9bd6ff" : "rgba(255,255,255,0.22)") + '" stroke-width="1.6" stroke-linecap="round"/>';
+      out += '<circle cx="' + x.toFixed(1) + '" cy="' + top.toFixed(1) + '" r="' + (isLead ? "3.6" : "2.8") + '" fill="' + (isLead ? "#d6f0ff" : "#a8c6dc") + '"/>';
+    });
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '">' + out + '</svg>';
+  }
+
+  function buildDotLine(pts, w, h) {
+    if (!pts.length) return "";
+    const max = Math.max(1, ...pts);
+    const coords = pts.map((v, i) => [
+      8 + (i / Math.max(1, pts.length - 1)) * (w - 16),
+      h - 6 - (v / max) * (h - 14)
+    ]);
+    const line = coords.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+    const dots = coords.map((p, i) => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i === coords.length - 1 ? "3.4" : "2.2") + '" fill="' + (i === coords.length - 1 ? "#d6f0ff" : "#8fc8f0") + '"/>').join("");
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '">' +
+      '<path d="' + line + '" fill="none" stroke="#8fc8f0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+      dots +
+    '</svg>';
+  }
+
+  function buildTickGauge(pct, caption) {
+    const cx = 66, cy = 62, rIn = 40, rOut = 51, ticks = 22;
+    const lit = Math.round((pct / 100) * ticks);
+    let lines = "";
+    for (let i = 0; i < ticks; i++) {
+      const ang = Math.PI + (i / (ticks - 1)) * Math.PI;
+      const x1 = cx + Math.cos(ang) * rIn;
+      const y1 = cy + Math.sin(ang) * rIn;
+      const x2 = cx + Math.cos(ang) * rOut;
+      const y2 = cy + Math.sin(ang) * rOut;
+      const on = i < Math.max(1, lit);
+      lines += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"' +
+        ' stroke="' + (on ? "#b8e3ff" : "rgba(255,255,255,0.14)") + '" stroke-width="' + (on ? "2.4" : "1.8") + '" stroke-linecap="round"/>';
+    }
+    return '<svg viewBox="0 0 132 80" width="120" height="72" aria-label="Reply rate gauge">' +
+      lines +
+      '<text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" fill="#f0f6fb" font-size="22" font-weight="600" letter-spacing="-0.5" class="num">' + pct + '%</text>' +
+      '<text x="' + cx + '" y="' + (cy + 12) + '" text-anchor="middle" fill="#7c93a6" font-size="8.5" font-weight="600" letter-spacing="0.9">' + esc(caption) + '</text>' +
+    '</svg>';
+  }
+
+  function renderApplications() {
+    let rows = state.appScope === "ft" ? getCountedSubs() : getAppliedSubs();
+    const srcSel = $("f-source");
+    if (srcSel.options.length <= 1) {
+      const srcs = [...new Set(getAppliedSubs().map(r => bucketSource(r.source)))].sort();
+      srcs.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; srcSel.appendChild(o); });
+    }
+    const botSel = $("f-bot");
+    if (botSel.options.length <= 1) {
+      const bots = [...new Set(getAppliedSubs().map(r => r.by).filter(Boolean))].sort();
+      bots.forEach(b => { const o = document.createElement("option"); o.value = b; o.textContent = b; botSel.appendChild(o); });
+    }
+
+    const q = state.search.trim().toLowerCase();
+    if (q) {
+      rows = rows.filter(r =>
+        (r.company || "").toLowerCase().includes(q) ||
+        (r.role || "").toLowerCase().includes(q) ||
+        (r.source || "").toLowerCase().includes(q) ||
+        (r.by || "").toLowerCase().includes(q)
+      );
+    }
+    if (state.appSource) rows = rows.filter(r => bucketSource(r.source) === state.appSource);
+    if (state.appBot) rows = rows.filter(r => r.by === state.appBot);
+
+    const statuses = ["All", "Submitted", "Interview", "Assessment", "Rejected"];
+    $("apps-status-tabs").innerHTML = statuses.map(st => {
+      const ct = st === "All" ? rows.length : rows.filter(r => r.status === st).length;
+      return '<button class="pill-tab ' + (state.appStatus === st ? "active" : "") + '" data-st="' + st + '" type="button">' + st + ' (' + ct + ')</button>';
+    }).join("");
+    $("apps-status-tabs").querySelectorAll(".pill-tab").forEach(b => {
+      b.addEventListener("click", () => { state.appStatus = b.dataset.st; state.appLimit = 60; renderApplications(); });
+    });
+
+    if (state.appStatus !== "All") rows = rows.filter(r => r.status === state.appStatus);
+
+    const key = state.appSort.key, dir = state.appSort.dir;
+    rows = [...rows].sort((a, b) => String(a[key] || "").localeCompare(String(b[key] || "")) * dir);
+
+    $("apps-count").textContent = rows.length + " matching applications";
+    const slice = rows.slice(0, state.appLimit);
+    $("apps-tbody").innerHTML = slice.map(r =>
+      '<tr>' +
+        '<td class="co-cell">' + esc(r.company) + '</td>' +
+        '<td class="role-cell">' + esc(r.role) + '</td>' +
+        '<td><span class="badge">' + esc(bucketSource(r.source)) + '</span></td>' +
+        '<td><span class="badge st-' + esc(r.status) + '">' + esc(r.status) + '</span></td>' +
+        '<td style="color:var(--text-2);font-size:12.5px;">' + esc(r.by) + '</td>' +
+        '<td class="num" style="color:var(--text-2);white-space:nowrap;">' + esc(fmtShort(r.date)) + '</td>' +
+        '<td>' + (r.url ? '<a class="ext-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open &#8599;</a>' : '<span style="color:var(--text-3)">&mdash;</span>') + '</td>' +
+      '</tr>'
+    ).join("") || '<tr><td colspan="7" style="text-align:center;color:var(--text-2);padding:28px;">No matching applications found.</td></tr>';
+
+    const moreBtn = $("apps-more");
+    if (rows.length > state.appLimit) {
+      moreBtn.style.display = "inline-flex";
+      moreBtn.textContent = "Load more (" + (rows.length - state.appLimit) + " remaining)";
+    } else {
+      moreBtn.style.display = "none";
+    }
+  }
+
+  function renderReplies() {
+    const outs = getOuts();
+    const prio = outs.filter(r => r.status !== "Rejected");
+    $("replies-priority").innerHTML = prio.map(r =>
+      '<div class="act-row">' +
+        '<div class="mono-av">' + esc(initials(r.company)) + '</div>' +
+        '<div class="act-main">' +
+          '<div class="act-title">' + esc(r.company) + ' &middot; <span class="badge st-' + esc(r.status) + '" style="margin-left:4px">' + esc(r.status) + '</span></div>' +
+          '<div class="act-sub">' + esc(r.role) + ' &middot; ' + esc(r.source) + '</div>' +
+        '</div>' +
+        '<div class="act-time">' + esc(fmtShort(r.date)) + '</div>' +
+      '</div>'
+    ).join("") || '<div style="color:var(--text-2);padding:12px 0;">No active interviews or assessments yet.</div>';
+
+    const filt = state.outcomeFilter === "all" ? outs : outs.filter(r => r.status === state.outcomeFilter);
+    $("replies-summary").textContent = filt.length + " outcomes shown (" + outs.length + " total)";
+    $("replies-timeline").innerHTML = filt.slice(0, 40).map(r =>
+      '<div class="act-row">' +
+        '<div class="mono-av">' + esc(initials(r.company)) + '</div>' +
+        '<div class="act-main">' +
+          '<div class="act-title">' + esc(r.company) + ' &middot; ' + esc(r.status) + '</div>' +
+          '<div class="act-sub">' + esc(r.role) + ' &middot; ' + esc(bucketSource(r.source)) + '</div>' +
+        '</div>' +
+        '<div class="act-time">' + esc(fmtShort(r.date)) + '</div>' +
+      '</div>'
+    ).join("");
+  }
+
+  function renderSources() {
+    const subs = getCountedSubs();
+    const srcMap = {};
+    for (const r of subs) { const b = bucketSource(r.source); srcMap[b] = (srcMap[b] || 0) + 1; }
+    const srcSorted = Object.entries(srcMap).sort((a, b) => b[1] - a[1]);
+    const maxS = Math.max(1, ...srcSorted.map(x => x[1]));
+    $("sources-ats").innerHTML = srcSorted.map(entry =>
+      '<div class="bar-row">' +
+        '<div class="bar-row-top"><span>' + esc(entry[0]) + '</span><strong class="num">' + entry[1] + '</strong></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + ((entry[1] / maxS) * 100).toFixed(1) + '%"></div></div>' +
+      '</div>'
+    ).join("");
+
+    const botMap = {};
+    for (const r of getAppliedSubs()) { const b = r.by || "Unknown"; botMap[b] = (botMap[b] || 0) + 1; }
+    const botSorted = Object.entries(botMap).sort((a, b) => b[1] - a[1]);
+    const maxB = Math.max(1, ...botSorted.map(x => x[1]));
+    $("sources-bots").innerHTML = botSorted.map(entry =>
+      '<div class="bar-row">' +
+        '<div class="bar-row-top"><span>' + esc(entry[0]) + '</span><strong class="num">' + entry[1] + '</strong></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + ((entry[1] / maxB) * 100).toFixed(1) + '%"></div></div>' +
+      '</div>'
+    ).join("");
+  }
+
+  function renderAnalytics() {
+    const days = allDates("all").reverse();
+    const subs = getAppliedSubs();
+    const outs = getOuts();
+    $("analytics-tbody").innerHTML = days.map(d => {
+      const ft = subs.filter(r => r.date === d && r.counted).length;
+      const nonFt = subs.filter(r => r.date === d && !r.counted).length;
+      const intv = outs.filter(r => r.date === d && r.status === "Interview").length;
+      const asm = outs.filter(r => r.date === d && r.status === "Assessment").length;
+      const rej = outs.filter(r => r.date === d && r.status === "Rejected").length;
+      const tgt = dailyTargetFor(d);
+      return '<tr>' +
+        '<td class="num" style="font-weight:600">' + esc(fmtShort(d)) + '</td>' +
+        '<td style="color:var(--text-2)">' + esc(dayName(d)) + '</td>' +
+        '<td class="num" style="color:var(--text-2)">' + tgt + '/day</td>' +
+        '<td class="num" style="color:' + (ft >= tgt ? "var(--sage)" : "var(--ice-hi)") + ';font-weight:600">' + ft + '</td>' +
+        '<td class="num" style="color:var(--text-2)">' + nonFt + '</td>' +
+        '<td class="num">' + (intv || "&mdash;") + '</td>' +
+        '<td class="num">' + (asm || "&mdash;") + '</td>' +
+        '<td class="num" style="color:var(--text-2)">' + (rej || "&mdash;") + '</td>' +
+      '</tr>';
+    }).join("");
   }
 
   function renderAll() {
-    renderChrome();
-    renderAreaChart();
-    renderGauge();
-    renderKpis();
-    renderTodayCard();
-    renderAnalytics();
-    renderQuick();
-    renderChips("chips-status", "status", STATUS_ORDER);
-    renderChips("chips-source", "source", SOURCE_ORDER);
-    renderChips("chips-by", "by", null);
-    renderTable();
-    renderCalendar();
+    renderOverview();
+    if (state.view === "applications") renderApplications();
+    if (state.view === "replies") renderReplies();
+    if (state.view === "sources") renderSources();
+    if (state.view === "analytics") renderAnalytics();
   }
 
-  // ---------- Events ----------
-  function clearSearch() { state.q = ""; $("search").value = ""; $("gsearch").classList.remove("has"); }
-  function exportCsv() {
-    const csvCell = (v) => { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    const rows = sortedRows();
-    const lines = [["Date", "Company", "Role", "Job ID", "Job URL", "Source", "Applied by", "Status"].join(",")];
-    rows.forEach(r => lines.push([r.date, r.company, r.role, r.jobId || "", r.url, r.source, r.by, r.status].map(csvCell).join(",")));
-    const blob = new Blob(["\ufeff" + lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    const s = state.dateSel;
-    a.download = globalSearch() ? "applications_search_" + state.q.replace(/[^a-z0-9]+/gi, "_") + ".csv" :
-      "applications_" + (s.kind === "all" ? "since_" + START : dateBounds().join("_to_")) + ".csv";
-    document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  }
+  document.querySelectorAll(".rail-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+  $("vel-range").addEventListener("change", (e) => { state.velRange = e.target.value; renderOverview(); });
+  $("btn-view-all-act").addEventListener("click", () => switchView("replies"));
+  $("f-source").addEventListener("change", (e) => { state.appSource = e.target.value; state.appLimit = 60; renderApplications(); });
+  $("f-bot").addEventListener("change", (e) => { state.appBot = e.target.value; state.appLimit = 60; renderApplications(); });
+  $("f-scope").addEventListener("change", (e) => { state.appScope = e.target.value; state.appLimit = 60; renderApplications(); });
+  $("f-outcome").addEventListener("change", (e) => { state.outcomeFilter = e.target.value; renderReplies(); });
+  $("apps-more").addEventListener("click", () => { state.appLimit += 80; renderApplications(); });
 
-  $("nav").addEventListener("click", (e) => {
-    const b = e.target.closest(".nav-item[data-view]");
-    if (b) setView(b.dataset.view);
-  });
-  document.addEventListener("click", (e) => {
-    const g = e.target.closest("[data-goto]");
-    if (g) setView(g.dataset.goto);
-  });
-  $("menu-btn").addEventListener("click", () => {
-    const open = document.body.classList.toggle("nav-open");
-    $("menu-btn").setAttribute("aria-expanded", String(open));
-  });
-  $("backdrop").addEventListener("click", closeDrawer);
-  $("side-search-btn").addEventListener("click", () => { closeDrawer(); $("search").focus(); });
-  $("rail-search").addEventListener("click", () => $("search").focus());
-  $("rail-export").addEventListener("click", exportCsv);
-  $("export").addEventListener("click", exportCsv);
-  $("an-export").addEventListener("click", exportCsv);
-  $("rail-today").addEventListener("click", () => {
-    state.calDay = END; state.month = END.slice(0, 7); renderCalendar(); setView("calendar");
+  document.querySelectorAll("table.app-table th[data-sort]").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.sort;
+      if (state.appSort.key === k) state.appSort.dir *= -1;
+      else state.appSort = { key: k, dir: k === "date" ? -1 : 1 };
+      renderApplications();
+    });
   });
 
-  $("area-mode").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-amode]"); if (!b) return;
-    state.areaMode = b.dataset.amode;
-    document.querySelectorAll("#area-mode button").forEach(x => x.classList.toggle("on", x === b));
-    renderAreaChart();
+  $("global-search").addEventListener("input", (e) => {
+    state.search = e.target.value;
+    $("search-clear").classList.toggle("show", !!state.search);
+    if (state.view === "applications") renderApplications();
   });
-  $("area-range").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-arange]"); if (!b) return;
-    state.areaRange = b.dataset.arange;
-    document.querySelectorAll("#area-range button").forEach(x => x.classList.toggle("on", x === b));
-    renderAreaChart();
+  $("global-search").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && state.search.trim()) switchView("applications");
   });
-  $("today-tabs").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-ttab]"); if (!b) return;
-    state.todayTab = b.dataset.ttab;
-    renderTodayCard();
+  $("search-clear").addEventListener("click", () => {
+    $("global-search").value = "";
+    state.search = "";
+    $("search-clear").classList.remove("show");
+    if (state.view === "applications") renderApplications();
   });
-  $("bar-mode").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-bmode]"); if (!b) return;
-    state.barMode = b.dataset.bmode;
-    renderAnalytics();
-  });
-  $("kpis").addEventListener("click", (e) => {
-    const k = e.target.closest(".kpi[data-status]"); if (!k) return;
-    state.status.clear();
-    state.status.add(k.dataset.status);
-    state.dateSel = { kind: "all" };
-    clearSearch();
-    renderAll();
-    setView("applications");
-  });
-
-  $("quick").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-quick]"); if (!b) return;
-    clearSearch();
-    const k = b.dataset.quick;
-    if (k === "all") state.dateSel = { kind: "all" };
-    if (k === "today") state.dateSel = { kind: "day", day: TODAY };
-    if (k === "yesterday") state.dateSel = { kind: "day", day: shift(TODAY, -1) };
-    if (k === "last7") state.dateSel = { kind: "range", from: shift(TODAY, -6), to: TODAY, quick: "last7" };
-    renderAll();
-  });
-  function onRange() {
-    clearSearch();
-    const f = $("from").value, t = $("to").value;
-    if (!f && !t) state.dateSel = { kind: "all" };
-    else if (f && t && f === t) state.dateSel = { kind: "day", day: f };
-    else state.dateSel = { kind: "range", from: f, to: t };
-    renderAll();
-  }
-  $("from").addEventListener("change", onRange);
-  $("to").addEventListener("change", onRange);
-
-  $("filters-panel").addEventListener("click", (e) => {
-    const c = e.target.closest(".chip"); if (!c) return;
-    const set = state[c.dataset.field], v = c.dataset.value;
-    if (set.has(v)) set.delete(v); else set.add(v);
-    renderAll();
-  });
-  $("reset").addEventListener("click", () => {
-    state.dateSel = { kind: "all" }; state.source.clear(); state.by.clear(); state.status.clear();
-    clearSearch(); renderAll();
-  });
-  $("search").addEventListener("input", (e) => {
-    state.q = e.target.value.trim();
-    $("gsearch").classList.toggle("has", !!state.q);
-    if (state.q && state.view !== "applications") setView("applications");
-    renderAll();
-  });
-  $("search-clear").addEventListener("click", () => { clearSearch(); renderAll(); $("search").focus(); });
-  $("active-filters").addEventListener("click", (e) => { if (e.target.closest("[data-clear-search]")) { clearSearch(); renderAll(); } });
-  document.addEventListener("keydown", (e) => {
-    const t = e.target;
-    const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
-    if (e.key === "/" && !typing) { e.preventDefault(); $("search").focus(); $("search").select(); }
-    if (e.key === "Escape") {
-      closeDrawer();
-      if (t === $("search")) { clearSearch(); renderAll(); $("search").blur(); }
-    }
-  });
-  document.querySelector("#table thead").addEventListener("click", (e) => {
-    const th = e.target.closest("th[data-sort]"); if (!th) return;
-    const k = th.dataset.sort;
-    if (state.sort.key === k) state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc";
-    else state.sort = { key: k, dir: k === "date" ? "desc" : "asc" };
-    renderTable();
-  });
-  $("tbody").addEventListener("click", (e) => {
-    const b = e.target.closest("button.copy"); if (!b) return;
-    const v = b.dataset.copy;
-    const done = () => { b.textContent = "Copied"; b.classList.add("done"); setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1200); };
-    const fallback = () => {
-      const ta = document.createElement("textarea"); ta.value = v; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); } catch (err) {}
-      ta.remove();
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fallback); else fallback();
-  });
-
-  // Calendar events
-  $("cal").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-day]"); if (!b || b.disabled) return;
-    state.calDay = b.dataset.day;
-    renderCalendar();
-  });
-  $("prev-month").addEventListener("click", () => { const [y, m] = state.month.split("-").map(Number); state.month = ymd(y, m - 2, 1).slice(0, 7); renderCalendar(); });
-  $("next-month").addEventListener("click", () => { const [y, m] = state.month.split("-").map(Number); state.month = ymd(y, m, 1).slice(0, 7); renderCalendar(); });
-  $("cal-today-btn").addEventListener("click", () => { state.calDay = END; state.month = END.slice(0, 7); renderCalendar(); });
-  $("cal-open-apps").addEventListener("click", () => {
-    state.dateSel = { kind: "day", day: state.calDay };
-    clearSearch(); renderAll(); setView("applications");
+  $("btn-refresh").addEventListener("click", () => poll());
+  $("btn-lock").addEventListener("click", () => {
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    aesKey = null;
+    $("app-wrap").classList.add("locked");
+    $("lock").style.display = "flex";
+    setTimeout(() => $("passcode").focus(), 40);
   });
 
   function setUpdated() {
     $("updated").innerHTML = '<span class="live-dot" title="Checks for new data every minute"></span>' + esc(DATA_UPDATED || "Live");
   }
 
-  // ---------- encryption / passcode (preserved verbatim) ----------
+  // ---------- Encryption / Passcode (100% compatible with publish_dashboard.py) ----------
   const DATA_URL = "data.enc.json";
   const STORE_KEY = "jobdash_key_v1";
   const b64d = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -1664,14 +2097,12 @@ td.jidcell{white-space:nowrap}
     DATA_ASOF = d.asof || "";
     EXTRA = d.extra || null;
     computeEnd();
-    state.calDay = END;
-    state.month = END.slice(0, 7);
     setUpdated();
-    $("tracking").textContent = "Tracking since " + fmtMed(START);
+    $("tracking").textContent = "Tracking since " + fmtMed(START) + " · Updated " + (DATA_UPDATED || "live");
   }
   function showApp() {
     $("lock").style.display = "none";
-    document.querySelector(".wrap").classList.remove("locked");
+    $("app-wrap").classList.remove("locked");
     renderAll();
   }
   function lockMsg(t, bad) { const m = $("lock-msg"); m.textContent = t; m.classList.toggle("bad", !!bad); }
@@ -1680,7 +2111,7 @@ td.jidcell{white-space:nowrap}
     const input = $("passcode");
     const pass = input.value;
     if (!pass) { lockMsg("Enter the passcode.", true); return; }
-    const btn = $("unlock"); btn.disabled = true; lockMsg("Unlocking\u2026", false);
+    const btn = $("unlock"); btn.disabled = true; lockMsg("Unlocking…", false);
     try {
       if (!encFile) { const f = await fetchEnc(); encFile = f.json; encRaw = f.text; }
       const key = await deriveKey(pass, b64d(encFile.salt), encFile.iter || 250000);
@@ -1749,7 +2180,6 @@ td.jidcell{white-space:nowrap}
 
   tryRemembered().then((ok) => { if (!ok) setTimeout(() => $("passcode").focus(), 50); });
 })();
-
 </script>
 </body>
 </html>
