@@ -4,335 +4,763 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job Application Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#090612; --bg2:#120c22;
-  --glass:rgba(28,18,52,.62); --glass2:rgba(40,26,72,.55); --solid:#140d26;
-  --line:rgba(168,85,247,.22); --line2:rgba(196,140,255,.38);
-  --text:#f4f0ff; --muted:#c9bfe3; --dim:#b3a8cf;
-  --purple:#8b5cf6; --purple2:#a855f7; --pink:#ec4899; --pink2:#f472b6;
-  --blue:#a855f7; --blue2:#7c3aed; --red:#fb7185; --green:#34d399; --amber:#fbbf24; --violet:#f472b6;
-  --radius:16px; --side:248px;
+  --bg:#0d080e;
+  --bg-glow1:rgba(138,48,112,.42);
+  --bg-glow2:rgba(92,28,84,.28);
+  --card:rgba(24,15,24,.84);
+  --card2:rgba(32,20,32,.78);
+  --subcard:rgba(255,255,255,.035);
+  --line:rgba(255,215,238,.085);
+  --line2:rgba(255,215,238,.16);
+  --text:#f7f1f6;
+  --muted:#b8a7b6;
+  --dim:#8f7d8e;
+  --pink:#f08bc6;
+  --pink2:#d95ca8;
+  --pink-soft:rgba(240,139,198,.16);
+  --amber:#f5b553;
+  --green:#34d399;
+  --red:#fb7185;
+  --violet:#c084fc;
+  --cyan:#38bdf8;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --side-w:268px;
+  --radius:22px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-  background-image:radial-gradient(900px 520px at 78% -8%,rgba(139,92,246,.26),transparent 62%),radial-gradient(700px 480px at 8% 105%,rgba(236,72,153,.14),transparent 60%),linear-gradient(180deg,#090612,#120c22 60%,#090612);
-  background-attachment:fixed}
-a{color:var(--pink2);text-decoration:none}
-a:hover{text-decoration:underline;color:#fbcfe8}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font:13.5px/1.5 var(--sans);
+  background-image:
+    radial-gradient(900px 460px at 50% -6%, var(--bg-glow1), transparent 65%),
+    radial-gradient(640px 420px at 88% 24%, var(--bg-glow2), transparent 60%),
+    radial-gradient(520px 380px at 10% 90%, rgba(120,38,94,.20), transparent 60%),
+    linear-gradient(180deg, #160c16 0%, #0d080e 42%, #0a060b 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--pink);text-decoration:none}
+a:hover{color:#fbcfe8;text-decoration:underline}
 button,input,select{font:inherit;color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--pink2);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 
-/* ---------- shell: sidebar + main ---------- */
+/* ---------- App Shell ---------- */
 .wrap{display:flex;min-height:100vh}
 .wrap.locked{display:none}
-.side{position:fixed;top:0;left:0;bottom:0;width:var(--side);z-index:40;display:flex;flex-direction:column;gap:18px;padding:22px 14px 18px;
-  background:rgba(16,10,32,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;padding:2px 8px 14px;border-bottom:1px solid var(--line)}
-.brand .logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;letter-spacing:-.02em;
-  background:linear-gradient(135deg,var(--purple2),var(--pink));box-shadow:0 0 22px rgba(236,72,153,.45)}
-.brand .bt{font-weight:700;font-size:15px;line-height:1.2}
-.brand .bs{color:var(--muted);font-size:12px}
-.nav{position:relative;display:flex;flex-direction:column;gap:4px}
-.nav .lbl{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:4px 14px 6px}
-.nav-pill{position:absolute;left:0;right:0;top:0;height:42px;border-radius:12px;pointer-events:none;opacity:0;
-  background:linear-gradient(90deg,rgba(139,92,246,.42),rgba(236,72,153,.28));border:1px solid rgba(244,114,182,.45);
-  box-shadow:0 0 18px rgba(168,85,247,.35),inset 0 0 0 1px rgba(255,255,255,.04);
-  transition:transform .38s cubic-bezier(.22,1,.36,1),height .3s ease,opacity .2s}
-.nav-pill::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--pink2),var(--purple2));box-shadow:0 0 10px var(--pink)}
-.nav-item{position:relative;z-index:1;display:flex;align-items:center;gap:12px;height:42px;padding:0 14px;border:0;border-radius:12px;background:transparent;
-  color:var(--muted);cursor:pointer;text-align:left;font-weight:500;transition:color .2s,background .2s}
-.nav-item:hover{color:var(--text);background:rgba(168,85,247,.10)}
-.nav-item.active{color:#fff;font-weight:600}
-.nav-item .ic{width:20px;text-align:center;font-size:15px;color:var(--purple2);transition:color .2s}
-.nav-item.active .ic{color:var(--pink2)}
-.side-foot{margin-top:auto;padding:12px 12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+
+/* ---------- V40 Signature Floating Sidebar + White Right Rail ---------- */
+.side{
+  position:fixed;top:14px;left:14px;bottom:14px;width:var(--side-w);z-index:50;
+  border-radius:26px;overflow:hidden;display:flex;
+  box-shadow:0 24px 64px rgba(0,0,0,.6), 0 0 0 1px rgba(255,215,238,.11);
+}
+.side-dark{
+  flex:1;min-width:0;display:flex;flex-direction:column;
+  background:linear-gradient(180deg, rgba(68,28,60,.92) 0%, rgba(28,15,28,.96) 44%, rgba(18,10,19,.98) 100%);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  padding:18px 0 14px 12px;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:0 12px 14px 4px}
+.brand-ic{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 30%, rgba(240,139,198,.55), rgba(110,44,96,.55));
+  border:1px solid rgba(255,220,240,.22);color:#fff;font-weight:700;font-size:13px;
+}
+.brand-t{font-weight:650;font-size:14.5px;line-height:1.2;color:#fff}
+.brand-s{font-size:11.5px;color:var(--muted)}
+
+.side-search{
+  margin:0 12px 14px 2px;display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);
+  border-radius:999px;padding:6px 11px;font-size:12px;color:var(--muted);cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.side-search:hover{background:rgba(255,255,255,.11);border-color:rgba(255,215,238,.2)}
+.side-search .sk{margin-left:auto;font:10px ui-monospace,monospace;background:rgba(0,0,0,.3);padding:1px 6px;border-radius:6px;color:var(--muted)}
+
+.nav-list{display:flex;flex-direction:column;gap:7px;position:relative}
+.nav-item{
+  position:relative;display:flex;align-items:center;gap:10px;height:40px;
+  padding:0 12px 0 13px;margin-right:12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.055);color:#dfd2de;
+  cursor:pointer;text-align:left;font-size:13px;font-weight:500;
+  transition:background .22s ease,color .22s ease,margin .22s cubic-bezier(.22,1,.36,1),border-radius .22s ease;
+}
+.nav-item:hover:not(.active){background:rgba(255,255,255,.11);color:#fff}
+.nav-item .nic{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.88}
+.nav-item .nbadge{
+  margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;background:var(--amber);color:#1d1106;
+  transition:background .22s,color .22s;
+}
+.nav-item.active{
+  margin-right:0;border-radius:999px 0 0 999px;
+  background:#ffffff;color:#170f17;border-color:#ffffff;font-weight:650;
+  box-shadow:-4px 6px 18px rgba(0,0,0,.22);z-index:2;
+}
+.nav-item.active .nic{opacity:1;color:#170f17}
+.nav-item.active .nbadge{background:#170f17;color:#ffffff}
+.nav-item.active::before{
+  content:"";position:absolute;right:0;top:-14px;width:14px;height:14px;pointer-events:none;
+  background:radial-gradient(circle at 0 0, transparent 13.8px, #ffffff 14.3px);
+}
+.nav-item.active::after{
+  content:"";position:absolute;right:0;bottom:-14px;width:14px;height:14px;pointer-events:none;
+  background:radial-gradient(circle at 0 14px, transparent 13.8px, #ffffff 14.3px);
+}
+
+.side-bottom{margin-top:auto;padding:12px 12px 0 2px;display:flex;flex-direction:column;gap:10px}
+.plan-card{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:16px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+}
+.plan-ic{
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
+  background:rgba(245,181,83,.16);color:var(--amber);font-size:13px;border:1px solid rgba(245,181,83,.35);
+}
+.plan-t{font-size:12px;font-weight:600;color:#fff;line-height:1.2}
+.plan-s{font-size:10.5px;color:var(--muted)}
+.plan-pill{
+  margin-left:auto;background:var(--amber);color:#1d1106;font-size:10.5px;font-weight:700;
+  padding:3px 8px;border-radius:999px;white-space:nowrap;
+}
+.profile-row{display:flex;align-items:center;gap:9px;padding:4px 4px 2px}
+.avatar{
+  position:relative;width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,#f5b553,#f08bc6);color:#1d1106;
+  font-weight:750;font-size:11.5px;display:grid;place-items:center;
+}
+.avatar::after{
+  content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;
+  background:var(--green);border:2px solid #180f18;
+}
+.prof-n{font-size:12px;font-weight:600;color:#fff;line-height:1.2}
+.prof-e{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+
+.side-rail{
+  width:42px;flex-shrink:0;background:#ffffff;color:#1a111a;
+  display:flex;flex-direction:column;align-items:center;padding:15px 0 18px;gap:9px;
+}
+.rail-logo{
+  width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#d946a8,#a855f7);
+  box-shadow:0 4px 12px rgba(217,70,168,.35);margin-bottom:6px;
+}
+.rail-btn{
+  width:28px;height:28px;border-radius:50%;border:0;background:#f4eff4;color:#4a3d4a;
+  display:grid;place-items:center;cursor:pointer;font-size:13px;transition:background .15s,color .15s;
+}
+.rail-btn:hover{background:#e9dce9;color:#170f17}
+.rail-label{
+  margin-top:auto;writing-mode:vertical-rl;transform:rotate(180deg);
+  font-size:9.5px;font-weight:700;letter-spacing:.2em;color:#a090a0;text-transform:uppercase;
+}
 .backdrop{display:none}
 
-.main{flex:1;min-width:0;margin-left:var(--side);display:flex;flex-direction:column}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:14px 28px;
-  background:rgba(9,6,18,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.topbar .tt{min-width:0}
-h1{font-size:20px;margin:0;letter-spacing:-.01em;white-space:nowrap}
-.sub{color:var(--muted);font-size:12.5px}
-.updated{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap;margin-left:auto}
-.menu-btn{display:none;background:var(--glass2);border:1px solid var(--line2);border-radius:10px;width:40px;height:40px;font-size:18px;cursor:pointer}
-.content{padding:24px 28px 48px;max-width:1500px;width:100%}
-
-/* ---------- glass cards ---------- */
-.panel,.kpi,.goal{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04)}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}
-.kpi{padding:18px 20px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
-.kpi:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:0 14px 36px rgba(0,0,0,.35),0 0 22px rgba(168,85,247,.18)}
-.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--purple2));box-shadow:0 0 12px var(--c,var(--purple2))}
-.kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--c,var(--purple2));opacity:.13;filter:blur(6px)}
-.kpi .v{font-size:32px;font-weight:700;letter-spacing:-.02em;color:#fff}
-.kpi .l{color:var(--muted);font-size:13px;margin-top:2px}
-.panel{padding:18px 20px}
-.panel h2{font-size:14px;margin:0 0 12px;font-weight:600;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.panel h2 .hint{color:var(--dim);font-weight:400;font-size:12px}
-.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
-.stack{display:flex;flex-direction:column;gap:18px}
-.sec{scroll-margin-top:96px}
-
-/* ---------- controls ---------- */
-.btn{background:rgba(40,26,72,.6);border:1px solid var(--line2);border-radius:10px;padding:6px 12px;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
-.btn:hover{border-color:var(--pink2);box-shadow:0 0 12px rgba(236,72,153,.25)}
-.btn.active{background:linear-gradient(135deg,var(--purple2),var(--pink));border-color:transparent;color:#fff;box-shadow:0 0 16px rgba(236,72,153,.35)}
-.btn.small{padding:4px 9px;font-size:13px}
-.btn:disabled{opacity:.35;cursor:default;box-shadow:none}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.cal-head .m{font-weight:600}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal .wd{color:var(--muted);font-size:11px;text-align:center;padding:2px 0;font-weight:600}
-.day{position:relative;aspect-ratio:1/1;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;padding:0;transition:background .15s,border-color .15s}
-.day.blank{cursor:default}
-.day.in{color:var(--text);background:rgba(40,26,72,.55)}
-.day.in:hover{border-color:var(--pink2)}
-.day.has{border-color:var(--line2)}
-.day.before{opacity:.35;cursor:default}
-.day.today{outline:1px dashed var(--pink2);outline-offset:-3px}
-.day.sel{background:linear-gradient(135deg,var(--purple2),var(--pink));border-color:transparent;color:#fff;box-shadow:0 0 14px rgba(236,72,153,.4)}
-.day.inrange{background:rgba(168,85,247,.38);color:#fff}
-.day .badge{position:absolute;top:2px;right:3px;font-size:10px;font-weight:700;background:rgba(236,72,153,.28);color:#fbcfe8;border-radius:6px;padding:0 4px;line-height:14px}
-.day.sel .badge,.day.inrange .badge{background:rgba(255,255,255,.24);color:#fff}
-.range{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.range label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
-input[type=date],input[type=search]{background:rgba(20,13,38,.8);border:1px solid var(--line2);border-radius:10px;padding:6px 10px;color:var(--text);color-scheme:dark}
-input[type=search]{flex:1;min-width:180px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(40,26,72,.55);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:13px;transition:background .15s,border-color .15s,box-shadow .15s}
-.chip:hover{border-color:var(--pink2)}
-.chip.on{background:linear-gradient(135deg,rgba(139,92,246,.55),rgba(236,72,153,.45));border-color:var(--pink2);color:#fff;box-shadow:0 0 12px rgba(236,72,153,.3)}
-.chip .n{color:var(--muted);font-size:12px;background:rgba(255,255,255,.08);border-radius:999px;padding:0 6px}
-.chip.on .n{color:#fff;background:rgba(255,255,255,.18)}
-.fgroup{margin-bottom:12px}
-.fgroup:last-child{margin-bottom:0}
-.fgroup .t{color:var(--muted);font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
-.summary .big{font-size:18px;font-weight:600;margin-bottom:8px}
-.summary .lines{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
-.summary .lines .k{color:var(--muted)}
-.summary .lines .v{font-weight:700;text-align:right;color:#fff}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.toolbar .spacer{flex:1}
-kbd{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--muted);background:var(--solid)}
-
-/* search in top bar */
-.gsearch{display:flex;align-items:center;gap:10px;flex:1;max-width:680px;background:rgba(20,13,38,.75);border:1px solid var(--line2);border-radius:12px;padding:3px 6px 3px 14px;transition:border-color .15s,box-shadow .15s}
-.gsearch:focus-within{border-color:var(--pink2);box-shadow:0 0 0 3px rgba(236,72,153,.2),0 0 18px rgba(168,85,247,.25)}
-.gsearch .icon{color:var(--pink2);font-size:18px;line-height:1}
-.gsearch input{flex:1;background:transparent;border:0;outline:none;font-size:14.5px;padding:7px 0;color:var(--text);min-width:0}
+/* ---------- Main Area & Topbar ---------- */
+.main{flex:1;min-width:0;margin-left:calc(var(--side-w) + 28px);display:flex;flex-direction:column;padding:14px 28px 44px 14px}
+.topbar{
+  display:flex;align-items:center;gap:14px;padding:4px 0 18px;
+}
+.menu-btn{
+  display:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--card);color:#fff;font-size:17px;cursor:pointer;flex-shrink:0;
+}
+.crumb{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.crumb b{color:#fff;font-weight:600}
+.gsearch{
+  flex:1;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.065);border:1px solid rgba(255,215,238,.12);
+  border-radius:999px;padding:4px 8px 4px 14px;transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.gsearch:focus-within{border-color:rgba(240,139,198,.55);background:rgba(255,255,255,.09);box-shadow:0 0 0 3px rgba(240,139,198,.14)}
+.gsearch .icon{color:var(--muted);font-size:14px;line-height:1}
+.gsearch input{flex:1;background:transparent;border:0;outline:none;font-size:13px;padding:5px 0;color:#fff;min-width:0}
 .gsearch input::placeholder{color:var(--dim)}
 .gsearch input::-webkit-search-cancel-button{display:none}
-.gsearch .hint{color:var(--dim);font-size:12px;white-space:nowrap}
-.gsearch .clear{display:none}
+.gsearch .hint kbd{font:10.5px ui-monospace,monospace;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:2px 6px;color:var(--muted)}
+.gsearch .clear{display:none;background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:3px 9px;font-size:11.5px;cursor:pointer;color:#fff}
 .gsearch.has .clear{display:inline-flex}
-.gsearch.has{border-color:rgba(244,114,182,.6)}
-.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.45);color:#ede9fe;border-radius:999px;padding:3px 10px;font-size:12px}
-.pill button{background:transparent;border:0;color:inherit;cursor:pointer;padding:0 0 0 2px;font-size:14px;line-height:1}
-.pill.global{background:rgba(236,72,153,.18);border-color:rgba(244,114,182,.5);color:#fce7f3}
+.gsearch.has{border-color:rgba(240,139,198,.55)}
 
-/* ---------- tables ---------- */
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:760px;background:rgba(14,9,28,.45)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-thead th{position:sticky;top:0;background:#1b1133;color:#ddd3f5;font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2);cursor:pointer;white-space:nowrap;user-select:none}
-thead th .ar{color:var(--pink2);margin-left:4px;font-size:11px}
-tbody td{padding:9px 12px;border-bottom:1px solid rgba(168,85,247,.14);vertical-align:top}
-tbody tr:hover td{background:rgba(168,85,247,.09)}
-td.date{white-space:nowrap;color:var(--muted)}
-td.role{min-width:260px}
-.status{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid transparent}
-.st-Submitted{background:rgba(168,85,247,.2);color:#d8b4fe;border-color:rgba(168,85,247,.45)}
-.st-Rejected{background:rgba(251,113,133,.16);color:#fda4af;border-color:rgba(251,113,133,.4)}
-.st-Interview{background:rgba(52,211,153,.16);color:#6ee7b7;border-color:rgba(52,211,153,.4)}
-.st-Assessment{background:rgba(251,191,36,.16);color:#fcd34d;border-color:rgba(251,191,36,.4)}
-.st-Offer{background:rgba(236,72,153,.2);color:#f9a8d4;border-color:rgba(244,114,182,.5)}
-.note{color:var(--dim);font-size:12px}
-.jid{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.jid code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-.copy{background:transparent;border:1px solid var(--line2);border-radius:6px;color:var(--muted);cursor:pointer;font-size:11px;padding:1px 6px;line-height:16px}
-.copy:hover{border-color:var(--pink2);color:var(--text)}
-.copy.done{border-color:var(--green);color:var(--green)}
-td.jidcell{white-space:nowrap}
-.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;color:var(--muted);font-size:13px}
+.top-right{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.updated-pill{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.055);border:1px solid var(--line);font-size:12px;color:var(--muted);
+}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(52,211,153,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 6px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.top-av{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:11.5px;
+  background:linear-gradient(135deg,#f08bc6,#c084fc);color:#1a0f1a;
+}
 
-/* ---------- chart ---------- */
-.chart svg{display:block;width:100%;height:auto}
-.chart text{fill:#cfc4ea;font-size:11px}
-.chart .val{fill:#fff;font-size:11px;font-weight:600}
-.chart .bar{fill:url(#v40bar);transition:filter .15s,opacity .15s}
-.chart .bar:hover{filter:drop-shadow(0 0 6px rgba(244,114,182,.9)) brightness(1.2)}
-.chart .bar.dim{fill:#3b2a5e}
-.chart .bar.dim:hover{filter:brightness(1.3)}
-.chart .grid{stroke:rgba(168,85,247,.2);stroke-width:1}
+/* ---------- Page Header (V40 Editorial Serif) ---------- */
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:600}
+.page-title{font-family:var(--serif);font-size:38px;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em;color:#fff}
+.page-sub{color:var(--muted);font-size:13px;margin-top:4px}
+.head-actions{display:flex;align-items:center;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.06);color:#f3e9f2;
+  font-size:12.5px;font-weight:550;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;
+}
+.btn:hover{background:rgba(255,255,255,.11);border-color:rgba(255,215,238,.28)}
+.btn.pink{
+  background:linear-gradient(135deg,#f39ad0,#e26fb6);border-color:transparent;color:#1b0c19;font-weight:650;
+  box-shadow:0 6px 20px rgba(232,121,185,.32);
+}
+.btn.pink:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.small{padding:5px 11px;font-size:12px}
+.btn.active{background:linear-gradient(135deg,#f39ad0,#e26fb6);border-color:transparent;color:#1b0c19;font-weight:650}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
 
-/* ---------- goal / today's applications ---------- */
-.goal{padding:18px 20px;margin-bottom:18px}
-.goal .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.goal h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--pink2)}
-.goal table{width:100%;border-collapse:collapse;font-size:13px}
-.goal th,.goal td{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(168,85,247,.16);vertical-align:top}
-.goal th{position:static;background:transparent;color:var(--muted);font-weight:600;cursor:default}
-.goal .muted{color:var(--muted);font-size:12.5px}
-.goal .full{grid-column:1/-1;overflow-x:auto;min-width:0}
-.goal .cols>div{min-width:0}
-.grid .stack,.sec,.panel{min-width:0}
-
-/* ---------- motion ---------- */
+/* ---------- Views & Stagger Motion ---------- */
+.view{display:none}
+.view.active{display:block}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.wrap.enter .content > *,.wrap.enter .grid .stack > *{animation:rise .55s cubic-bezier(.22,1,.36,1) both}
-.wrap.enter .content > *:nth-child(2){animation-delay:.06s}
-.wrap.enter .content > *:nth-child(3){animation-delay:.12s}
-.wrap.enter .grid .stack > *:nth-child(2){animation-delay:.16s}
-.wrap.enter .grid .stack > *:nth-child(3){animation-delay:.22s}
-.sec.flash{animation:rise .45s cubic-bezier(.22,1,.36,1) both}
+.view.active > *{animation:rise .42s cubic-bezier(.22,1,.36,1) both}
+.view.active > *:nth-child(2){animation-delay:.05s}
+.view.active > *:nth-child(3){animation-delay:.10s}
+.view.active > *:nth-child(4){animation-delay:.15s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ---------- passcode screen ---------- */
+/* ---------- Cards ---------- */
+.card{
+  background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;
+  box-shadow:0 16px 40px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.04);
+  min-width:0;
+}
+.card-h{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-t{font-size:15px;font-weight:600;color:#fff;margin:0}
+.card-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.card-kicker{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* ---------- Overview Hero Row ---------- */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:16px;margin-bottom:16px}
+.hero-num-row{display:flex;align-items:baseline;gap:10px;margin-top:2px}
+.hero-num{font-family:var(--serif);font-size:44px;line-height:1;color:#fff;letter-spacing:-.01em}
+.trend-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  font-size:11.5px;font-weight:600;background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.28);
+}
+.trend-pill.pink{background:var(--pink-soft);color:#f9b8df;border-color:rgba(240,139,198,.32)}
+.seg{display:inline-flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{
+  border:0;background:transparent;color:var(--muted);padding:4px 11px;border-radius:999px;
+  font-size:12px;font-weight:550;cursor:pointer;transition:background .15s,color .15s;
+}
+.seg button.on{background:linear-gradient(135deg,#f39ad0,#e26fb6);color:#1b0c19;font-weight:650}
+.pill-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.pill-tabs button{
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+  padding:4px 11px;border-radius:999px;font-size:11.5px;cursor:pointer;transition:all .15s;
+}
+.pill-tabs button:hover{color:#fff;border-color:var(--line2)}
+.pill-tabs button.on{background:linear-gradient(135deg,#f39ad0,#e26fb6);border-color:transparent;color:#1b0c19;font-weight:650}
+
+/* Area Chart & Tooltip */
+.chart-box{position:relative;width:100%}
+.chart-box svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-tip{
+  position:absolute;pointer-events:none;opacity:0;z-index:10;
+  background:rgba(20,11,20,.95);border:1px solid rgba(240,139,198,.4);border-radius:12px;
+  padding:7px 11px;font-size:12px;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.5);
+  transition:opacity .12s;white-space:nowrap;
+}
+.chart-tip.show{opacity:1}
+
+/* Gauge Card */
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0 8px}
+.gauge-wrap svg{width:100%;max-width:260px;height:auto;display:block}
+.gauge-badge{
+  margin-top:-6px;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:600;
+  background:rgba(52,211,153,.13);color:#6ee7b7;border:1px solid rgba(52,211,153,.26);
+}
+.sub-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.sub-tile{
+  background:var(--subcard);border:1px solid var(--line);border-radius:14px;
+  padding:11px 10px;text-align:center;
+}
+.sub-tile .sv{font-size:16px;font-weight:700;color:#fff}
+.sub-tile .sl{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ---------- KPI Sparkline Row ---------- */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;
+  position:relative;overflow:hidden;cursor:pointer;text-align:left;
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.kpi:hover{transform:translateY(-2px);border-color:rgba(240,139,198,.35);box-shadow:0 14px 32px rgba(0,0,0,.4)}
+.kpi::after{
+  content:"";position:absolute;right:-24px;top:-24px;width:96px;height:96px;border-radius:50%;
+  background:var(--c,var(--pink));opacity:.13;filter:blur(14px);pointer-events:none;
+}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.kpi-lbl{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:500}
+.kpi-dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--pink));box-shadow:0 0 8px var(--c,var(--pink))}
+.kpi .v{font-family:var(--serif);font-size:34px;line-height:1.05;color:#fff;margin-bottom:6px}
+.kpi .spark{display:block;width:100%;height:26px}
+.kpi .kfoot{font-size:11px;color:var(--dim);margin-top:4px}
+
+/* ---------- Analytics View (V40 Finance) ---------- */
+.fin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.fin-card{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;
+  position:relative;overflow:hidden;
+}
+.fin-card::before{
+  content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;
+  background:var(--c,var(--pink));opacity:.09;filter:blur(22px);pointer-events:none;
+}
+.fin-ic{
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;
+  background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--c,var(--pink));margin-bottom:14px;
+}
+.fin-val{font-size:30px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.fin-lbl{font-size:13px;color:#e6d9e5;margin-top:3px;font-weight:500}
+.fin-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.an-bottom{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:16px}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.donut-wrap svg{width:190px;height:190px;display:block}
+
+/* ---------- Applications View (Filters + Table) ---------- */
+.filter-card{margin-bottom:16px}
+.fgroup{margin-bottom:12px}
+.fgroup:last-child{margin-bottom:0}
+.fgroup .t{color:var(--muted);font-size:11px;margin-bottom:7px;text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+#chips-source{max-height:76px;overflow-y:auto;padding-right:4px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;
+  font-size:12.5px;color:#e5d8e4;transition:all .15s;
+}
+.chip:hover{border-color:rgba(240,139,198,.45);color:#fff}
+.chip.on{background:linear-gradient(135deg,#f39ad0,#e26fb6);border-color:transparent;color:#1b0c19;font-weight:650}
+.chip .n{font-size:11px;background:rgba(255,255,255,.09);border-radius:999px;padding:0 6px;color:var(--muted)}
+.chip.on .n{background:rgba(27,12,25,.16);color:#1b0c19}
+.date-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+input[type=date]{
+  background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:999px;
+  padding:5px 11px;color:#fff;font-size:12px;color-scheme:dark;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;background:var(--pink-soft);
+  border:1px solid rgba(240,139,198,.38);color:#fce7f3;border-radius:999px;padding:3px 10px;font-size:12px;
+}
+.pill button{background:transparent;border:0;color:inherit;cursor:pointer;padding:0 0 0 2px;font-size:14px;line-height:1}
+.pill.global{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.38);color:#a7f3d0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:16px;max-height:680px;background:rgba(13,8,14,.55)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{
+  position:sticky;top:0;background:#1c111d;color:var(--muted);font-weight:600;text-align:left;
+  padding:11px 13px;border-bottom:1px solid var(--line2);cursor:pointer;white-space:nowrap;user-select:none;font-size:12px;
+}
+thead th .ar{color:var(--pink);margin-left:4px;font-size:10px}
+tbody td{padding:10px 13px;border-bottom:1px solid rgba(255,215,238,.065);vertical-align:top}
+tbody tr:hover td{background:rgba(240,139,198,.055)}
+td.date{white-space:nowrap;color:var(--muted)}
+td.role{min-width:220px}
+.status{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.st-Submitted{background:rgba(240,139,198,.16);color:#f9b8df;border-color:rgba(240,139,198,.35)}
+.st-Rejected{background:rgba(251,113,133,.15);color:#fda4af;border-color:rgba(251,113,133,.35)}
+.st-Interview{background:rgba(52,211,153,.15);color:#6ee7b7;border-color:rgba(52,211,153,.35)}
+.st-Assessment{background:rgba(245,181,83,.16);color:#fcd34d;border-color:rgba(245,181,83,.38)}
+.st-Offer{background:rgba(192,132,252,.18);color:#e9d5ff;border-color:rgba(192,132,252,.4)}
+.note{color:var(--dim);font-size:12px}
+.jid{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.jid code{font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:#f1e6f0;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.copy{background:transparent;border:1px solid var(--line2);border-radius:6px;color:var(--muted);cursor:pointer;font-size:11px;padding:1px 6px;line-height:16px}
+.copy:hover{border-color:var(--pink);color:#fff}
+.copy.done{border-color:var(--green);color:var(--green)}
+td.jidcell{white-space:nowrap}
+
+/* ---------- Calendar View (V40 Calendar) ---------- */
+.cal-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:16px;align-items:start}
+.cal-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cal-month{display:flex;align-items:center;gap:12px}
+.cal-month .m{font-family:var(--serif);font-size:26px;color:#fff;min-width:170px;text-align:center}
+.cal-nav{width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;display:grid;place-items:center}
+.cal-nav:hover:not(:disabled){border-color:var(--pink);color:var(--pink)}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.cal-legend span{display:inline-flex;align-items:center;gap:5px}
+.cal-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-wd{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 6px 4px;font-weight:600}
+.cal-cell{
+  min-height:84px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);
+  padding:7px 7px 6px;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left;
+  transition:border-color .15s,background .15s,transform .12s;min-width:0;
+}
+.cal-cell:hover:not(.blank):not(.before){border-color:rgba(240,139,198,.4);background:rgba(255,255,255,.05)}
+.cal-cell.blank{background:transparent;border-color:transparent;cursor:default}
+.cal-cell.before{opacity:.35;cursor:default}
+.cal-cell.sel{border-color:var(--pink);background:rgba(240,139,198,.12);box-shadow:0 0 0 1px rgba(240,139,198,.35)}
+.cal-dnum{font-size:12px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%}
+.cal-cell.today .cal-dnum{background:var(--amber);color:#1d1106;font-weight:750}
+.cal-cell.sel .cal-dnum{color:#fff}
+.cal-ev{
+  font-size:10px;padding:2px 5px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-weight:550;line-height:1.35;
+}
+.cal-ev.sub{background:rgba(240,139,198,.18);color:#fbcfe8}
+.cal-ev.int{background:rgba(52,211,153,.18);color:#6ee7b7}
+.cal-ev.ass{background:rgba(245,181,83,.2);color:#fde68a}
+.cal-ev.rej{background:rgba(251,113,133,.18);color:#fda4af}
+
+.day-list{display:flex;flex-direction:column;gap:8px;max-height:370px;overflow-y:auto;padding-right:2px}
+.day-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;
+  background:var(--subcard);border:1px solid var(--line);transition:border-color .15s;
+}
+.day-item:hover{border-color:rgba(240,139,198,.35)}
+.day-ic{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  font-size:11px;font-weight:700;background:rgba(240,139,198,.18);color:#f9b8df;
+}
+.day-info{min-width:0;flex:1}
+.day-co{font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-role{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.bar-row{display:grid;grid-template-columns:86px 1fr 34px;align-items:center;gap:10px;font-size:12px}
+.bar-track{height:6px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+
+/* ---------- Lock Screen ---------- */
 .lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-.lock-card{width:100%;max-width:390px;background:rgba(24,15,46,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border:1px solid rgba(168,85,247,.35);border-radius:20px;padding:34px 30px;display:flex;flex-direction:column;gap:12px;
-  box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 50px rgba(139,92,246,.22);animation:rise .5s cubic-bezier(.22,1,.36,1) both}
-.lock-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--purple2),var(--pink));box-shadow:0 0 26px rgba(236,72,153,.45)}
-.lock-title{font-size:20px;margin:4px 0 0}
-.lock-sub{margin:0;color:var(--muted)}
-.lock-card input[type=password]{background:rgba(9,6,18,.8);border:1px solid var(--line2);border-radius:11px;padding:11px 12px;font-size:16px;color:var(--text);outline:none}
-.lock-card input[type=password]:focus{border-color:var(--pink2);box-shadow:0 0 0 3px rgba(236,72,153,.22)}
+.lock-card{
+  width:100%;max-width:390px;background:rgba(26,15,27,.86);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid rgba(255,215,238,.14);border-radius:26px;padding:34px 30px;
+  display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 28px 70px rgba(0,0,0,.6), 0 0 60px rgba(138,48,112,.25);
+  animation:rise .45s cubic-bezier(.22,1,.36,1) both;
+}
+.lock-icon{
+  width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(135deg,#f39ad0,#c084fc);color:#1b0c19;
+  box-shadow:0 8px 24px rgba(232,121,185,.35);
+}
+.lock-title{font-family:var(--serif);font-size:30px;font-weight:400;margin:4px 0 0;color:#fff}
+.lock-sub{margin:0;color:var(--muted);font-size:13px}
+.lock-card input[type=password]{
+  background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:14px;
+  padding:11px 14px;font-size:15px;color:#fff;outline:none;
+}
+.lock-card input[type=password]:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(240,139,198,.18)}
 .remember{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;cursor:pointer}
 .remember input{accent-color:var(--pink)}
-.btn.primary{background:linear-gradient(135deg,var(--purple2),var(--pink));border-color:transparent;color:#fff;padding:11px 14px;font-weight:600;box-shadow:0 0 20px rgba(236,72,153,.35)}
-.btn.primary:hover{filter:brightness(1.1)}
-.btn.primary:disabled{opacity:.6}
+.btn.primary{
+  justify-content:center;background:linear-gradient(135deg,#f39ad0,#e26fb6);
+  border-color:transparent;color:#1b0c19;padding:11px 16px;font-weight:700;font-size:14px;
+  box-shadow:0 8px 24px rgba(232,121,185,.35);
+}
+.btn.primary:hover{filter:brightness(1.06)}
 .lock-msg{min-height:18px;font-size:13px;color:var(--muted)}
 .lock-msg.bad{color:#fda4af}
-.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:middle;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 
-/* ---------- responsive ---------- */
-@media (max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:320px minmax(0,1fr)}}
-@media (max-width:1000px){.grid{grid-template-columns:1fr}}
-@media (max-width:900px){
-  :root{--side:260px}
-  .side{transform:translateX(-102%);transition:transform .32s cubic-bezier(.22,1,.36,1);box-shadow:20px 0 60px rgba(0,0,0,.5)}
+/* ---------- Responsive ---------- */
+@media (max-width:1200px){
+  .hero-grid,.an-bottom,.cal-layout{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .side{top:0;left:0;bottom:0;border-radius:0 24px 24px 0;transform:translateX(-110%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
   body.nav-open .side{transform:none}
-  .backdrop{display:block;position:fixed;inset:0;background:rgba(5,3,12,.6);z-index:35;opacity:0;pointer-events:none;transition:opacity .3s}
+  .backdrop{display:block;position:fixed;inset:0;background:rgba(8,4,10,.65);z-index:45;opacity:0;pointer-events:none;transition:opacity .25s}
   body.nav-open .backdrop{opacity:1;pointer-events:auto}
-  .main{margin-left:0}
+  .main{margin-left:0;padding:12px 14px 36px}
   .menu-btn{display:inline-grid;place-items:center}
-  .topbar{padding:12px 16px;flex-wrap:wrap;gap:10px}
-  .content{padding:18px 16px 36px}
-}
-@media (max-width:640px){
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .topbar .tt{flex:1}
+  .topbar{flex-wrap:wrap;gap:10px}
+  .crumb{display:none}
   .gsearch{order:5;flex-basis:100%;max-width:none}
-  .updated{font-size:12px}
-  h1{font-size:17px}
+  .top-right{margin-left:auto}
+  .fin-grid{grid-template-columns:1fr}
 }
+@media (max-width:600px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page-title{font-size:30px}
+  .cal-cell{min-height:60px;padding:5px 4px}
+  .cal-ev{font-size:9.5px;padding:1px 4px}
+  .updated-pill{font-size:11px;padding:5px 9px}
+  .top-av{display:none}
+}
+
 </style>
 </head>
 <body>
 <div class="wrap locked">
   <aside class="side" id="side" aria-label="Dashboard navigation">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">SN</div>
-      <div><div class="bt">Job Tracker</div><div class="bs">Sai Nithin P</div></div>
+    <div class="side-dark">
+      <div class="brand">
+        <div class="brand-ic" aria-hidden="true">JT</div>
+        <div>
+          <div class="brand-t">Job Tracker</div>
+          <div class="brand-s">Career control centre</div>
+        </div>
+      </div>
+
+      <button class="side-search" id="side-search-btn" type="button">
+        <span aria-hidden="true">⌕</span>
+        <span>Search everything…</span>
+        <span class="sk">/</span>
+      </button>
+
+      <nav class="nav-list" id="nav" aria-label="Views">
+        <button class="nav-item active" type="button" data-view="overview" aria-current="page">
+          <span class="nic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" type="button" data-view="analytics">
+          <span class="nic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg></span>
+          <span>Analytics</span>
+          <span class="nbadge" id="badge-analytics">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="applications">
+          <span class="nic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg></span>
+          <span>Applications</span>
+          <span class="nbadge" id="badge-apps">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="calendar">
+          <span class="nic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          <span>Calendar</span>
+          <span class="nbadge" id="badge-today">0</span>
+        </button>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="plan-card">
+          <div class="plan-ic" aria-hidden="true">★</div>
+          <div>
+            <div class="plan-t">Active Pipeline</div>
+            <div class="plan-s" id="side-pipeline">0 interviews · 0 tests</div>
+          </div>
+          <span class="plan-pill" id="side-today-pill">0 today</span>
+        </div>
+        <div class="profile-row">
+          <div class="avatar" aria-hidden="true">SN</div>
+          <div>
+            <div class="prof-n">Sai Nithin P</div>
+            <div class="prof-e" id="tracking">Tracking since Dec 7, 2026</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <nav class="nav" id="nav" aria-label="Sections">
-      <div class="lbl">Menu</div>
-      <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
-      <button class="nav-item active" type="button" data-target="overview"><span class="ic" aria-hidden="true">◉</span>Overview</button>
-      <button class="nav-item" type="button" data-target="today"><span class="ic" aria-hidden="true">☀</span>Today</button>
-      <button class="nav-item" type="button" data-target="calendar"><span class="ic" aria-hidden="true">▦</span>Calendar</button>
-      <button class="nav-item" type="button" data-target="chart"><span class="ic" aria-hidden="true">▮</span>Chart</button>
-      <button class="nav-item" type="button" data-target="filters"><span class="ic" aria-hidden="true">⚑</span>Filters</button>
-      <button class="nav-item" type="button" data-target="results"><span class="ic" aria-hidden="true">☰</span>Applications</button>
-    </nav>
-    <div class="side-foot">Passcode-protected · updates every minute</div>
+
+    <div class="side-rail" aria-label="Quick actions">
+      <div class="rail-logo" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      </div>
+      <button class="rail-btn" id="rail-today" type="button" title="Jump to Today in Calendar" aria-label="Today">◷</button>
+      <button class="rail-btn" id="rail-export" type="button" title="Export CSV" aria-label="Export CSV">↓</button>
+      <button class="rail-btn" id="rail-search" type="button" title="Search (/)" aria-label="Search">⌕</button>
+      <div class="rail-label" id="rail-label">OVERVIEW</div>
+    </div>
   </aside>
   <div class="backdrop" id="backdrop"></div>
 
   <div class="main">
-    <header class="topbar top">
+    <header class="topbar">
       <button class="menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-controls="side" aria-expanded="false">☰</button>
-      <div class="tt">
-        <h1>Job Application Dashboard</h1>
-        <div class="sub" id="tracking">Tracking since Dec 7, 2026</div>
-      </div>
+      <div class="crumb"><span>Job Tracker</span><span>›</span><b id="crumb-view">Overview</b></div>
       <div class="gsearch" id="gsearch">
-    <span class="icon" aria-hidden="true">⌕</span>
-    <input type="search" id="search" placeholder="Search all dates: company, role, job ID, source, bot, status, URL" aria-label="Search all dates" autocomplete="off">
-    <span class="hint"><kbd>/</kbd></span>
-    <button class="btn small clear" id="search-clear" type="button">Clear</button>
-  </div>
-      <div class="updated" id="updated"></div>
+        <span class="icon" aria-hidden="true">⌕</span>
+        <input type="search" id="search" placeholder="Search companies, roles, job IDs, sources, statuses…" aria-label="Search all dates" autocomplete="off">
+        <span class="hint"><kbd>/</kbd></span>
+        <button class="clear" id="search-clear" type="button">Clear</button>
+      </div>
+      <div class="top-right">
+        <div class="updated-pill" id="updated"><span class="live-dot"></span>Live</div>
+        <div class="top-av" aria-hidden="true">SN</div>
+      </div>
     </header>
 
-    <main class="content">
-      <div class="sec" id="overview">
-        <section class="kpis" id="kpis" aria-label="Key figures"></section>
+    <!-- ============ OVERVIEW VIEW ============ -->
+    <section class="view active" id="view-overview" aria-label="Overview">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" id="ov-eyebrow">TODAY</div>
+          <h1 class="page-title" id="ov-greeting">Good afternoon, Sai</h1>
+          <div class="page-sub" id="ov-sub">Loading your job search activity…</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn" type="button" data-goto="calendar">Calendar</button>
+          <button class="btn pink" type="button" data-goto="applications">View Applications</button>
+        </div>
       </div>
 
-      <div class="sec" id="today">
-        <section class="goal" id="goal-panel" aria-label="Today's goal" style="display:none"></section>
-      </div>
-
-      <div class="grid">
-        <div class="stack">
-          <div class="sec" id="calendar">
-          <section class="panel" id="calendar-panel">
-        <h2>Calendar <span class="hint">click a day</span></h2>
-        <div class="row" id="quick" style="margin-bottom:12px">
-          <button class="btn small" data-quick="today">Today</button>
-          <button class="btn small" data-quick="yesterday">Yesterday</button>
-          <button class="btn small" data-quick="last7">Last 7 days</button>
-          <button class="btn small" data-quick="all">All</button>
-        </div>
-        <div class="cal-head">
-          <button class="btn small" id="prev-month" aria-label="Previous month">‹</button>
-          <div class="m" id="month-label"></div>
-          <button class="btn small" id="next-month" aria-label="Next month">›</button>
-        </div>
-        <div class="cal" id="cal"></div>
-        <div class="range">
-          <label>From<input type="date" id="from"></label>
-          <label>To<input type="date" id="to"></label>
-        </div>
-      </section>
+      <div class="hero-grid">
+        <div class="card">
+          <div class="card-h">
+            <div>
+              <div class="card-kicker" id="area-kicker">APPLICATIONS SUBMITTED</div>
+              <div class="hero-num-row">
+                <div class="hero-num" id="area-total">0</div>
+                <span class="trend-pill" id="area-trend">+0 today</span>
+              </div>
+              <div class="card-sub" id="area-sub">Across all tracked days</div>
+            </div>
+            <div class="seg" id="area-mode">
+              <button type="button" class="on" data-amode="submissions">Submissions</button>
+              <button type="button" data-amode="replies">Replies</button>
+            </div>
           </div>
-
-          <section class="panel summary" id="summary-panel">
-        <h2 id="summary-heading">Selected period</h2>
-        <div class="big" id="summary-title"></div>
-        <div class="lines" id="summary-lines"></div>
-      </section>
-
-          <div class="sec" id="chart-sec">
-          <section class="panel chart" id="chart-panel">
-        <h2>Submissions per day</h2>
-        <div id="chart"></div>
-      </section>
+          <div class="pill-tabs" id="area-range">
+            <button type="button" class="on" data-arange="all">All days</button>
+            <button type="button" data-arange="14">Last 14D</button>
+            <button type="button" data-arange="7">Last 7D</button>
+          </div>
+          <div class="chart-box" id="area-chart-box">
+            <div id="area-chart"></div>
+            <div class="chart-tip" id="area-tip"></div>
           </div>
         </div>
 
-        <div class="stack">
-          <div class="sec" id="filters">
-          <section class="panel" id="filters-panel">
-        <h2>Filters <button class="btn small" id="reset">Reset all</button></h2>
+        <div class="card">
+          <div class="card-h" style="margin-bottom:6px">
+            <div>
+              <h2 class="card-t">Response Rate</h2>
+              <div class="card-sub" id="gauge-sub">Replies across all submissions</div>
+            </div>
+          </div>
+          <div class="gauge-wrap">
+            <div id="gauge-svg"></div>
+            <div class="gauge-badge" id="gauge-badge">↗ 0 active in pipeline</div>
+            <div class="sub-tiles" id="gauge-tiles"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+      <div class="card" id="today-card">
+        <div class="card-h">
+          <div>
+            <h2 class="card-t" id="today-card-title">Today's Applications</h2>
+            <div class="card-sub" id="today-card-sub">Submissions recorded today (ET)</div>
+          </div>
+          <div class="seg" id="today-tabs">
+            <button type="button" class="on" data-ttab="today">Today</button>
+            <button type="button" data-ttab="pending">Pending Manual</button>
+          </div>
+        </div>
+        <div class="tablewrap" style="max-height:360px">
+          <table>
+            <thead id="today-thead"></thead>
+            <tbody id="today-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ANALYTICS VIEW ============ -->
+    <section class="view" id="view-analytics" aria-label="Analytics">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">PERFORMANCE &amp; PIPELINE</div>
+          <h1 class="page-title">Analytics</h1>
+          <div class="page-sub" id="an-sub">Submission velocity, reply rates, and source breakdown</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn" type="button" id="an-export">↓ Export CSV</button>
+          <button class="btn pink" type="button" data-goto="applications">Explore Ledger</button>
+        </div>
+      </div>
+
+      <div class="fin-grid" id="fin-cards"></div>
+
+      <div class="an-bottom">
+        <div class="card">
+          <div class="card-h">
+            <div>
+              <h2 class="card-t" id="bar-title">Submissions by day</h2>
+              <div class="card-sub" id="bar-sub">Daily volume since Dec 7</div>
+            </div>
+            <div class="seg" id="bar-mode">
+              <button type="button" class="on" data-bmode="day">By Day</button>
+              <button type="button" data-bmode="source">Top Sources</button>
+            </div>
+          </div>
+          <div class="chart-box" id="bar-chart-box">
+            <div id="bar-chart"></div>
+            <div class="chart-tip" id="bar-tip"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <div>
+              <h2 class="card-t">Outcome Split</h2>
+              <div class="card-sub">Replies &amp; pipeline share</div>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <div id="donut-svg"></div>
+            <div class="sub-tiles" id="donut-tiles"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APPLICATIONS VIEW ============ -->
+    <section class="view" id="view-applications" aria-label="Applications">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">FULL LEDGER</div>
+          <h1 class="page-title">Applications</h1>
+          <div class="page-sub" id="apps-sub">Search, filter, sort, and export every tracked record</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn" type="button" id="reset">Reset filters</button>
+          <button class="btn pink" type="button" id="export">↓ Export CSV</button>
+        </div>
+      </div>
+
+      <div class="card filter-card" id="filters-panel">
+        <div class="date-bar">
+          <div class="row" id="quick">
+            <button class="btn small" type="button" data-quick="all">All</button>
+            <button class="btn small" type="button" data-quick="today">Today</button>
+            <button class="btn small" type="button" data-quick="yesterday">Yesterday</button>
+            <button class="btn small" type="button" data-quick="last7">Last 7 days</button>
+          </div>
+          <div class="row" style="margin-left:auto">
+            <label class="note">From <input type="date" id="from"></label>
+            <label class="note">To <input type="date" id="to"></label>
+          </div>
+        </div>
+        <div class="fgroup"><div class="t">Status</div><div class="chips" id="chips-status"></div></div>
         <div class="fgroup"><div class="t">Source</div><div class="chips" id="chips-source"></div></div>
         <div class="fgroup"><div class="t">Applied by</div><div class="chips" id="chips-by"></div></div>
-        <div class="fgroup"><div class="t">Status</div><div class="chips" id="chips-status"></div></div>
-      </section>
-          </div>
+      </div>
 
-          <div class="sec" id="results">
-          <section class="panel" id="results-panel">
-        <h2>Results <span class="row"><span class="hint" id="results-count"></span> <button class="btn small" id="export">Export CSV</button></span></h2>
-        <div class="row" id="active-filters" style="margin-bottom:10px"></div>
-        <div class="note" id="no-rows" style="display:none;padding:6px 0 12px">Nothing matches the current filters.</div>
+      <div class="card" id="results-panel">
+        <div class="card-h" style="margin-bottom:10px">
+          <div>
+            <h2 class="card-t">Results</h2>
+            <div class="card-sub" id="results-count">0 rows</div>
+          </div>
+          <div class="row" id="active-filters"></div>
+        </div>
+        <div class="note" id="no-rows" style="display:none;padding:12px 0">Nothing matches the current filters.</div>
         <div class="tablewrap">
           <table id="table">
             <thead><tr>
@@ -347,19 +775,68 @@ td.jidcell{white-space:nowrap}
             <tbody id="tbody"></tbody>
           </table>
         </div>
-      </section>
+      </div>
+    </section>
+
+    <!-- ============ CALENDAR VIEW ============ -->
+    <section class="view" id="view-calendar" aria-label="Calendar">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">DAILY TIMELINE</div>
+          <h1 class="page-title">Calendar</h1>
+          <div class="page-sub" id="cal-sub">Click any day to inspect applications and replies</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn" type="button" id="cal-today-btn">Today</button>
+          <button class="btn pink" type="button" id="cal-open-apps">Open Day in Ledger</button>
+        </div>
+      </div>
+
+      <div class="cal-layout">
+        <div class="card">
+          <div class="cal-top">
+            <div class="cal-month">
+              <button class="cal-nav" id="prev-month" type="button" aria-label="Previous month">‹</button>
+              <div class="m" id="month-label">December 2026</div>
+              <button class="cal-nav" id="next-month" type="button" aria-label="Next month">›</button>
+            </div>
+            <div class="cal-legend">
+              <span><i style="background:var(--pink)"></i>Submitted</span>
+              <span><i style="background:var(--green)"></i>Interview</span>
+              <span><i style="background:var(--amber)"></i>Assessment</span>
+              <span><i style="background:var(--red)"></i>Rejected</span>
+            </div>
+          </div>
+          <div class="cal-grid" id="cal"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card">
+            <div class="card-h" style="margin-bottom:10px">
+              <div>
+                <h2 class="card-t" id="cal-day-title">Selected Day</h2>
+                <div class="card-sub" id="cal-day-sub">0 records</div>
+              </div>
+            </div>
+            <div class="day-list" id="cal-day-list"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-t" style="margin:0 0 2px">Activity Breakdown</h2>
+            <div class="card-sub" id="cal-bars-sub">All tracked days</div>
+            <div class="bar-list" id="cal-bars"></div>
           </div>
         </div>
       </div>
-    </main>
+    </section>
   </div>
 </div>
 
 <div class="lock" id="lock">
   <div class="lock-card">
     <div class="lock-icon" aria-hidden="true">🔒</div>
-    <h1 class="lock-title">Job Application Dashboard</h1>
-    <p class="lock-sub">Enter the passcode to view the dashboard.</p>
+    <h1 class="lock-title">Job Dashboard</h1>
+    <p class="lock-sub">Enter your passcode to unlock the dashboard.</p>
     <input type="password" id="passcode" placeholder="Passcode" autocomplete="current-password" aria-label="Passcode">
     <label class="remember"><input type="checkbox" id="remember" checked> Remember on this device</label>
     <button class="btn primary" id="unlock" type="button">Unlock</button>
@@ -367,34 +844,46 @@ td.jidcell{white-space:nowrap}
   </div>
 </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="v40bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
-
 <script>
 (function () {
   "use strict";
   let START = "2026-12-07";
   let RECS = [];
+  let EXTRA = null;
   let DATA_UPDATED = "";
   let DATA_ASOF = "";
   let END = START;
-  const OUTCOMES = ["Rejected", "Interview", "Assessment", "Offer"];
+
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const WDFULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const SOURCE_ORDER = ["Greenhouse", "Lever", "Ashby", "Dice", "Workday", "LinkedIn"];
+  const STATUS_ORDER = ["Submitted", "Rejected", "Interview", "Assessment", "Offer"];
 
+  const $ = (id) => document.getElementById(id);
   function p2(n) { return String(n).padStart(2, "0"); }
   function ymd(y, m, d) { const t = new Date(Date.UTC(y, m, d)); return t.getUTCFullYear() + "-" + p2(t.getUTCMonth() + 1) + "-" + p2(t.getUTCDate()); }
-  function parse(d) { const p = d.split("-").map(Number); return p; }
+  function parse(d) { return d.split("-").map(Number); }
   function shift(d, n) { const [y, m, dd] = parse(d); return ymd(y, m - 1, dd + n); }
   function etToday() {
-    const f = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
-    return f.format(new Date());
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  }
+  function etHour() {
+    return Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false }).format(new Date()));
   }
   function fmtLong(d) { const [y, m, dd] = parse(d); const wd = new Date(Date.UTC(y, m - 1, dd)).getUTCDay(); return WD[wd] + ", " + MON[m - 1] + " " + dd + ", " + y; }
+  function fmtEyebrow(d) { const [y, m, dd] = parse(d); const wd = new Date(Date.UTC(y, m - 1, dd)).getUTCDay(); return (WDFULL[wd] + ", " + MONTHS[m - 1] + " " + dd).toUpperCase(); }
   function fmtMed(d) { const [y, m, dd] = parse(d); return MON[m - 1] + " " + dd + ", " + y; }
   function fmtShort(d) { const [, m, dd] = parse(d); return MON[m - 1] + " " + dd; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+  function shortId(id) {
+    if (!id) return "";
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(id)) return id.slice(0, 8) + "…";
+    if (id.length > 16) return id.slice(0, 14) + "…";
+    return id;
+  }
 
   const TODAY = etToday();
   function computeEnd() {
@@ -402,16 +891,21 @@ td.jidcell{white-space:nowrap}
     END = [DATA_ASOF || TODAY, lastData, START].sort().pop();
   }
 
-  // dateSel: {kind:'all'} | {kind:'day', day} | {kind:'range', from, to}
   const state = {
+    view: "overview",
+    areaMode: "submissions",
+    areaRange: "all",
+    todayTab: "today",
+    barMode: "day",
     dateSel: { kind: "all" },
-    source: new Set(), by: new Set(), status: new Set(),
+    source: new Set(),
+    by: new Set(),
+    status: new Set(),
     q: "",
     sort: { key: "date", dir: "desc" },
-    month: END.slice(0, 7),
+    month: TODAY.slice(0, 7),
+    calDay: TODAY,
   };
-
-  const $ = (id) => document.getElementById(id);
 
   function dateBounds() {
     const s = state.dateSel;
@@ -430,14 +924,6 @@ td.jidcell{white-space:nowrap}
     const hay = [r.company, r.role, r.jobId, r.source, r.by, r.status, r.url].join(" ").toLowerCase();
     return state.q.toLowerCase().split(/\s+/).every(t => hay.includes(t));
   }
-  function shortId(id) {
-    if (!id) return "";
-    if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(id)) return id.slice(0, 8) + "…";
-    if (id.length > 16) return id.slice(0, 14) + "…";
-    return id;
-  }
-
-  // Facet filters excluding one facet, so each chip count reflects the other active filters.
   function passFacets(r, skip) {
     if (skip !== "source" && state.source.size && !state.source.has(r.source)) return false;
     if (skip !== "by" && state.by.size && !state.by.has(r.by)) return false;
@@ -448,7 +934,6 @@ td.jidcell{white-space:nowrap}
     opts = opts || {};
     return RECS.filter(r => (opts.ignoreDates || inDates(r)) && matchText(r) && passFacets(r, opts.skip));
   }
-
   function counts(rows) {
     const c = { submitted: 0, Rejected: 0, Interview: 0, Assessment: 0, Offer: 0 };
     rows.forEach(r => {
@@ -457,98 +942,356 @@ td.jidcell{white-space:nowrap}
     });
     return c;
   }
-
-  function renderKpis() {
-    const c = counts(filtered());
-    const items = [
-      ["Submitted", c.submitted, "var(--blue)"],
-      ["Rejected", c.Rejected, "var(--red)"],
-      ["Interviews", c.Interview, "var(--green)"],
-      ["Assessments", c.Assessment, "var(--amber)"],
-      ["Offers", c.Offer, "var(--violet)"],
-    ];
-    $("kpis").innerHTML = items.map(([l, v, col]) =>
-      '<div class="kpi" style="--c:' + col + '" data-kpi="' + l + '"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>').join("");
+  function allDays() {
+    const out = [];
+    for (let d = START; d <= END; d = shift(d, 1)) out.push(d);
+    return out;
   }
-
   function periodLabelRaw() {
     const s = state.dateSel;
     if (s.kind === "all") return "All days since " + fmtMed(START);
     if (s.kind === "day") return fmtLong(s.day);
     const [a, b] = dateBounds();
-    if (a === b) return fmtLong(a);
-    return fmtMed(a) + " – " + fmtMed(b);
+    return a === b ? fmtLong(a) : fmtMed(a) + " – " + fmtMed(b);
   }
-  function periodLabel() {
-    if (globalSearch()) return "All dates (search)";
-    const s = state.dateSel;
-    if (s.kind === "all") return "All days since " + fmtMed(START);
-    if (s.kind === "day") return fmtLong(s.day);
-    const [a, b] = dateBounds();
-    if (a === b) return fmtLong(a);
-    return fmtMed(a) + " – " + fmtMed(b);
-  }
+  function periodLabel() { return globalSearch() ? "All dates (search)" : periodLabelRaw(); }
 
-  function renderSummary() {
-    const c = counts(filtered());
-    $("summary-title").textContent = periodLabel();
-    $("summary-heading").textContent = globalSearch() ? "Search results" : "Selected period";
-    $("summary-lines").innerHTML =
-      '<div class="k">Submitted</div><div class="v" data-sum="submitted">' + c.submitted + '</div>' +
-      '<div class="k">Rejections</div><div class="v" data-sum="rejected">' + c.Rejected + '</div>' +
-      '<div class="k">Interviews</div><div class="v" data-sum="interviews">' + c.Interview + '</div>' +
-      (c.Assessment ? '<div class="k">Assessments</div><div class="v">' + c.Assessment + '</div>' : "") +
-      (c.Offer ? '<div class="k">Offers</div><div class="v">' + c.Offer + '</div>' : "");
-  }
-
-  function renderQuick() {
-    const s = state.dateSel;
-    const g = globalSearch();
-    document.querySelectorAll("#quick .btn").forEach(b => {
-      const k = b.dataset.quick;
-      let on = false;
-      if (k === "all") on = s.kind === "all";
-      if (k === "today") on = s.kind === "day" && s.day === TODAY;
-      if (k === "yesterday") on = s.kind === "day" && s.day === shift(TODAY, -1);
-      if (k === "last7") on = s.kind === "range" && s.quick === "last7";
-      if (g) on = false;
+  // ---------- View Switching ----------
+  const VIEW_NAMES = { overview: "Overview", analytics: "Analytics", applications: "Applications", calendar: "Calendar" };
+  function setView(v) {
+    if (!VIEW_NAMES[v]) return;
+    state.view = v;
+    document.querySelectorAll(".view").forEach(el => el.classList.toggle("active", el.id === "view-" + v));
+    document.querySelectorAll("#nav .nav-item").forEach(b => {
+      const on = b.dataset.view === v;
       b.classList.toggle("active", on);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
+    $("crumb-view").textContent = VIEW_NAMES[v];
+    $("rail-label").textContent = VIEW_NAMES[v].toUpperCase();
+    closeDrawer();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  function closeDrawer() {
+    document.body.classList.remove("nav-open");
+    $("menu-btn").setAttribute("aria-expanded", "false");
   }
 
-  function renderCalendar() {
-    const [y, m] = state.month.split("-").map(Number);
-    $("month-label").textContent = MONTHS[m - 1] + " " + y;
-    const [sy, sm] = parse(START);
-    $("prev-month").disabled = (y < sy) || (y === sy && m <= sm);
-    const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
-    const ndays = new Date(Date.UTC(y, m, 0)).getUTCDate();
-    const subs = {};
-    filtered({ ignoreDates: true }).forEach(r => { if (r.kind === "submission") subs[r.date] = (subs[r.date] || 0) + 1; });
-    const g = globalSearch();
-    const [a, b] = g ? [null, null] : dateBounds();
-    const s = state.dateSel;
-    let html = WD.map(w => '<div class="wd">' + w[0] + '</div>').join("");
-    for (let i = 0; i < first; i++) html += '<div class="day blank"></div>';
-    for (let d = 1; d <= ndays; d++) {
-      const key = ymd(y, m - 1, d);
-      const before = key < START;
-      const cls = ["day"];
-      if (before) cls.push("before"); else cls.push("in");
-      if (subs[key]) cls.push("has");
-      if (key === TODAY) cls.push("today");
-      if (!g && s.kind !== "all" && key >= a && key <= b) cls.push(s.kind === "day" || a === b ? "sel" : "inrange");
-      const badge = subs[key] ? '<span class="badge">' + subs[key] + "</span>" : "";
-      html += '<button class="' + cls.join(" ") + '" data-day="' + key + '"' + (before ? " disabled" : "") +
-        ' aria-label="' + fmtLong(key) + (subs[key] ? ", " + subs[key] + " submitted" : "") + '">' + d + badge + "</button>";
+  // ---------- Sidebar Badges & Overview Header ----------
+  function renderChrome() {
+    const allC = counts(RECS);
+    const todayDate = (EXTRA && EXTRA.goal && EXTRA.goal.date) || END;
+    const todaySubs = RECS.filter(r => r.kind === "submission" && r.date === todayDate).length;
+    const replies = allC.Rejected + allC.Interview + allC.Assessment + allC.Offer;
+    const active = allC.Interview + allC.Assessment + allC.Offer;
+
+    $("badge-analytics").textContent = replies;
+    $("badge-apps").textContent = RECS.length;
+    $("badge-today").textContent = todaySubs;
+    $("side-pipeline").textContent = allC.Interview + " interviews · " + allC.Assessment + " tests";
+    $("side-today-pill").textContent = todaySubs + " today";
+
+    const hr = etHour();
+    const greet = hr < 12 ? "Good morning, Sai" : hr < 18 ? "Good afternoon, Sai" : "Good evening, Sai";
+    $("ov-eyebrow").textContent = fmtEyebrow(todayDate);
+    $("ov-greeting").textContent = greet;
+    $("ov-sub").textContent = allC.submitted + " applications submitted since " + fmtMed(START) + " · " + todaySubs + " today · " + active + " active in pipeline.";
+  }
+
+  // ---------- Smooth Cubic Bezier Area Chart ----------
+  function smoothPath(pts) {
+    if (pts.length < 2) return pts.length ? "M" + pts[0][0] + "," + pts[0][1] : "";
+    let d = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const c1y = Math.min(pts.maxY, Math.max(pts.minY, p1[1] + (p2[1] - p0[1]) / 6));
+      const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const c2y = Math.min(pts.maxY, Math.max(pts.minY, p2[1] - (p3[1] - p1[1]) / 6));
+      d += " C" + c1x.toFixed(1) + "," + c1y.toFixed(1) + " " + c2x.toFixed(1) + "," + c2y.toFixed(1) + " " + p2[0].toFixed(1) + "," + p2[1].toFixed(1);
     }
-    $("cal").innerHTML = html;
-    const hide = s.kind === "all" || g;
-    $("from").value = hide ? "" : (s.kind === "day" ? s.day : s.from || "");
-    $("to").value = hide ? "" : (s.kind === "day" ? s.day : s.to || "");
-    $("from").min = START; $("to").min = START;
+    return d;
   }
 
+  function renderAreaChart() {
+    let days = allDays();
+    if (state.areaRange === "7") days = days.slice(-7);
+    else if (state.areaRange === "14") days = days.slice(-14);
+    const byDay = {};
+    RECS.forEach(r => {
+      if (state.areaMode === "submissions" && r.kind === "submission") byDay[r.date] = (byDay[r.date] || 0) + 1;
+      if (state.areaMode === "replies" && r.kind === "outcome") byDay[r.date] = (byDay[r.date] || 0) + 1;
+    });
+    const vals = days.map(d => byDay[d] || 0);
+    const total = vals.reduce((a, b) => a + b, 0);
+    const latest = vals.length ? vals[vals.length - 1] : 0;
+    const avg = days.length ? (total / days.length).toFixed(1) : "0";
+
+    $("area-kicker").textContent = state.areaMode === "submissions" ? "APPLICATIONS SUBMITTED" : "REPLIES RECEIVED";
+    $("area-total").textContent = total.toLocaleString();
+    $("area-trend").textContent = "+" + latest + " on " + fmtShort(days[days.length - 1] || END);
+    $("area-sub").textContent = avg + "/day avg across " + days.length + " days (" + fmtShort(days[0] || START) + " – " + fmtShort(days[days.length - 1] || END) + ")";
+
+    const W = 680, H = 225, padL = 38, padR = 16, padT = 18, padB = 30;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxV = Math.max(4, ...vals);
+    const stepX = days.length > 1 ? plotW / (days.length - 1) : 0;
+    const pts = days.map((d, i) => [padL + (days.length > 1 ? i * stepX : plotW / 2), padT + plotH * (1 - vals[i] / maxV)]);
+    pts.minY = padT; pts.maxY = padT + plotH;
+
+    const lineD = smoothPath(pts);
+    const areaD = pts.length >= 2
+      ? lineD + " L" + pts[pts.length - 1][0].toFixed(1) + "," + (padT + plotH) + " L" + pts[0][0].toFixed(1) + "," + (padT + plotH) + " Z"
+      : "";
+
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Daily trend">';
+    svg += '<defs><linearGradient id="v40area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f08bc6" stop-opacity="0.45"/><stop offset="75%" stop-color="#a855f7" stop-opacity="0.08"/><stop offset="100%" stop-color="#160c16" stop-opacity="0"/></linearGradient></defs>';
+    for (let i = 0; i <= 4; i++) {
+      const v = Math.round(maxV * i / 4);
+      const y = padT + plotH * (1 - v / maxV);
+      svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,215,238,0.08)" stroke-width="1"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#9a8899" font-size="11">' + v + '</text>';
+    }
+    if (areaD) svg += '<path d="' + areaD + '" fill="url(#v40area)"/>';
+    if (lineD) svg += '<path d="' + lineD + '" fill="none" stroke="#f08bc6" stroke-width="2.5" stroke-linecap="round"/>';
+
+    const labelEvery = Math.max(1, Math.ceil(days.length / 8));
+    days.forEach((d, i) => {
+      const [x, y] = pts[i];
+      if (i % labelEvery === 0 || i === days.length - 1) {
+        svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#9a8899" font-size="11">' + fmtShort(d) + '</text>';
+      }
+      svg += '<circle class="area-pt" data-i="' + i + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.5" fill="#f08bc6" stroke="#180f18" stroke-width="1.5" opacity="0.85"/>';
+    });
+    svg += '<line id="area-cross" x1="0" x2="0" y1="' + padT + '" y2="' + (padT + plotH) + '" stroke="rgba(240,139,198,0.45)" stroke-dasharray="3 3" opacity="0"/>';
+    svg += '<rect id="area-hit" x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair"/>';
+    svg += '</svg>';
+    $("area-chart").innerHTML = svg;
+
+    const hit = $("area-hit"), cross = $("area-cross"), tip = $("area-tip"), box = $("area-chart-box");
+    if (hit && days.length) {
+      hit.addEventListener("mousemove", (e) => {
+        const rect = hit.getBoundingClientRect();
+        const rel = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const idx = Math.round(rel * (days.length - 1));
+        const [px, py] = pts[idx];
+        cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("opacity", "1");
+        tip.innerHTML = '<b>' + esc(fmtLong(days[idx])) + '</b><br>' + vals[idx] + ' ' + (state.areaMode === "submissions" ? "submitted" : "replies");
+        const boxRect = box.getBoundingClientRect();
+        const tx = Math.min(boxRect.width - 150, Math.max(8, e.clientX - boxRect.left + 12));
+        const ty = Math.max(6, e.clientY - boxRect.top - 42);
+        tip.style.left = tx + "px"; tip.style.top = ty + "px";
+        tip.classList.add("show");
+      });
+      hit.addEventListener("mouseleave", () => {
+        cross.setAttribute("opacity", "0");
+        tip.classList.remove("show");
+      });
+    }
+  }
+
+  // ---------- Semicircular Dial Gauge (V40 Monthly Target Style) ----------
+  function renderGauge() {
+    const c = counts(RECS);
+    const replies = c.Rejected + c.Interview + c.Assessment + c.Offer;
+    const active = c.Interview + c.Assessment + c.Offer;
+    const rate = c.submitted ? Math.min(100, Math.round((replies / c.submitted) * 100)) : 0;
+
+    const cx = 140, cy = 126, r = 92;
+    const startAng = Math.PI, endAng = 0;
+    const valAng = Math.PI - (rate / 100) * Math.PI;
+    const arcPt = (a, rad) => [cx + rad * Math.cos(a), cy - rad * Math.sin(a)];
+    const [sx, sy] = arcPt(Math.PI, r);
+    const [ex, ey] = arcPt(0, r);
+    const [vx, vy] = arcPt(valAng, r);
+    const [nx, ny] = arcPt(valAng, 34);
+
+    let ticks = "";
+    for (let i = 0; i <= 16; i++) {
+      const a = Math.PI - (i / 16) * Math.PI;
+      const [x1, y1] = arcPt(a, r + 10);
+      const [x2, y2] = arcPt(a, r + (i % 4 === 0 ? 18 : 14));
+      ticks += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(255,215,238,' + (i % 4 === 0 ? '0.32' : '0.14') + ')" stroke-width="1.5" stroke-linecap="round"/>';
+    }
+
+    const svg = '<svg viewBox="0 0 280 156" role="img" aria-label="Response rate ' + rate + '%">' +
+      '<defs><linearGradient id="v40gauge" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#f08bc6"/></linearGradient></defs>' +
+      ticks +
+      '<path d="M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14" stroke-linecap="round"/>' +
+      (rate > 0 ? '<path d="M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + vx.toFixed(1) + ' ' + vy.toFixed(1) + '" fill="none" stroke="url(#v40gauge)" stroke-width="14" stroke-linecap="round"/>' : '') +
+      '<text x="' + cx + '" y="' + (cy - 42) + '" text-anchor="middle" fill="#fff" font-family="var(--serif)" font-size="34">' + rate + '%</text>' +
+      '<line x1="' + cx + '" y1="' + cy + '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#fff"/>' +
+      '</svg>';
+
+    $("gauge-svg").innerHTML = svg;
+    $("gauge-sub").textContent = replies + " replies out of " + c.submitted + " submissions";
+    $("gauge-badge").textContent = "↗ " + c.Interview + " interviews · " + c.Assessment + " assessments" + (c.Offer ? " · " + c.Offer + " offers" : "");
+    $("gauge-tiles").innerHTML =
+      '<div class="sub-tile"><div class="sv">' + c.submitted + '</div><div class="sl">Submitted</div></div>' +
+      '<div class="sub-tile"><div class="sv">' + replies + '</div><div class="sl">Replies</div></div>' +
+      '<div class="sub-tile"><div class="sv">' + active + '</div><div class="sl">Active</div></div>';
+  }
+
+  // ---------- KPI Sparkline Cards ----------
+  function sparkSvg(vals, col) {
+    const W = 160, H = 26, max = Math.max(1, ...vals);
+    if (vals.length < 2) return "";
+    const step = W / (vals.length - 1);
+    const pts = vals.map((v, i) => [i * step, H - 3 - (H - 6) * (v / max)]);
+    pts.minY = 2; pts.maxY = H - 2;
+    const d = smoothPath(pts);
+    const area = d + " L" + W + "," + H + " L0," + H + " Z";
+    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
+      '<path d="' + area + '" fill="' + col + '" fill-opacity="0.14"/>' +
+      '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+
+  function renderKpis() {
+    const c = counts(RECS);
+    const days = allDays().slice(-14);
+    const series = (fn) => days.map(d => RECS.filter(r => r.date === d && fn(r)).length);
+    const items = [
+      { key: "Submitted", v: c.submitted, col: "#f08bc6", s: series(r => r.kind === "submission"), foot: "Click to filter submitted" },
+      { key: "Rejected", v: c.Rejected, col: "#fb7185", s: series(r => r.kind === "outcome" && r.status === "Rejected"), foot: "Click to view rejections" },
+      { key: "Interview", label: "Interviews", v: c.Interview, col: "#34d399", s: series(r => r.kind === "outcome" && r.status === "Interview"), foot: "Active interviews" },
+      { key: "Assessment", label: "Assessments", v: c.Assessment, col: "#f5b553", s: series(r => r.kind === "outcome" && r.status === "Assessment"), foot: "Coding & tests" },
+      { key: "Offer", label: "Offers", v: c.Offer, col: "#c084fc", s: series(r => r.kind === "outcome" && r.status === "Offer"), foot: "Offers received" },
+    ];
+    $("kpis").innerHTML = items.map(it =>
+      '<button type="button" class="kpi" style="--c:' + it.col + '" data-kpi="' + (it.label || it.key) + '" data-status="' + it.key + '">' +
+      '<div class="kpi-top"><span class="kpi-lbl"><span class="kpi-dot"></span>' + esc(it.label || it.key) + '</span></div>' +
+      '<div class="v">' + it.v + '</div>' +
+      sparkSvg(it.s, it.col) +
+      '<div class="kfoot">' + esc(it.foot) + '</div>' +
+      '</button>'
+    ).join("");
+  }
+
+  // ---------- Today / Pending Card on Overview ----------
+  function renderTodayCard() {
+    const gDate = (EXTRA && EXTRA.goal && EXTRA.goal.date) || END;
+    const todaySubs = RECS.filter(r => r.kind === "submission" && r.date === gDate).sort((a, b) => a.company.localeCompare(b.company));
+    const pend = (EXTRA && EXTRA.pending) || [];
+    const link = r => safeUrl(r.url) ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.company) + '</a>' : esc(r.company);
+
+    document.querySelectorAll("#today-tabs button").forEach(b => b.classList.toggle("on", b.dataset.ttab === state.todayTab));
+    if (state.todayTab === "today") {
+      $("today-card-title").textContent = "Today's Applications (" + fmtShort(gDate) + ")";
+      $("today-card-sub").textContent = todaySubs.length + " recorded on " + fmtLong(gDate) + " (ET)";
+      $("today-thead").innerHTML = '<tr><th>Company</th><th>Role</th><th>Job ID</th><th>Platform</th><th>Applied by</th><th>Status</th><th>Counts?</th></tr>';
+      $("today-tbody").innerHTML = todaySubs.length ? todaySubs.map(r =>
+        '<tr><td>' + link(r) + '</td><td>' + esc(r.role) + '</td><td class="jidcell">' + (r.jobId ? '<code>' + esc(shortId(r.jobId)) + '</code>' : '<span class="note">—</span>') + '</td><td>' + esc(r.source) + '</td><td>' + esc(r.who || r.by || "") + '</td><td><span class="status st-' + esc(r.status) + '">' + esc(r.status) + '</span></td><td class="note">' + (r.applied === false ? "Not submitted" : r.dice ? "Dice (excluded)" : r.contract ? "Contract (excluded)" : "Counted") + '</td></tr>'
+      ).join("") : '<tr><td colspan="7" class="note">No submissions recorded yet today.</td></tr>';
+    } else {
+      $("today-card-title").textContent = "Pending Manual Applications (" + pend.length + ")";
+      $("today-card-sub").textContent = "Not counted as submitted until completed";
+      $("today-thead").innerHTML = '<tr><th>Company</th><th>Role</th><th>Platform</th><th>State</th><th>Reason</th></tr>';
+      $("today-tbody").innerHTML = pend.length ? pend.map(p =>
+        '<tr><td>' + link(p) + '</td><td>' + esc(p.role) + '</td><td>' + esc(p.source) + '</td><td>' + (p.submitted ? "Submitted since" : "Not submitted") + '</td><td class="note">' + esc(p.reason) + '</td></tr>'
+      ).join("") : '<tr><td colspan="5" class="note">No pending manual items.</td></tr>';
+    }
+  }
+
+  // ---------- Analytics View (V40 Finance Style) ----------
+  function renderAnalytics() {
+    const c = counts(RECS);
+    const replies = c.Rejected + c.Interview + c.Assessment + c.Offer;
+    const active = c.Interview + c.Assessment + c.Offer;
+    const rate = c.submitted ? ((replies / c.submitted) * 100).toFixed(1) : "0.0";
+    const days = allDays();
+    const byDay = {};
+    RECS.forEach(r => { if (r.kind === "submission") byDay[r.date] = (byDay[r.date] || 0) + 1; });
+    const avg = days.length ? (c.submitted / days.length).toFixed(1) : "0";
+    let peakDay = START, peakVal = 0;
+    days.forEach(d => { if ((byDay[d] || 0) > peakVal) { peakVal = byDay[d]; peakDay = d; } });
+
+    $("an-sub").textContent = "Tracking " + c.submitted + " submissions and " + replies + " replies across " + days.length + " days";
+    $("fin-cards").innerHTML = [
+      { ic: "✦", val: c.submitted.toLocaleString(), lbl: "Total Submitted", sub: "Since " + fmtMed(START), col: "#f08bc6" },
+      { ic: "↩", val: rate + "%", lbl: "Reply Rate (" + replies + " replies)", sub: c.Rejected + " rejected · " + active + " positive/active", col: "#38bdf8" },
+      { ic: "★", val: String(active), lbl: "Active Pipeline", sub: c.Interview + " interviews · " + c.Assessment + " assessments · " + c.Offer + " offers", col: "#34d399" },
+      { ic: "⚡", val: avg + "/day", lbl: "Daily Velocity", sub: "Peak: " + peakVal + " on " + fmtShort(peakDay), col: "#f5b553" },
+    ].map(x =>
+      '<div class="fin-card" style="--c:' + x.col + '"><div class="fin-ic">' + x.ic + '</div><div class="fin-val">' + esc(x.val) + '</div><div class="fin-lbl">' + esc(x.lbl) + '</div><div class="fin-sub">' + esc(x.sub) + '</div></div>'
+    ).join("");
+
+    // Bar chart (By Day or Top Sources)
+    document.querySelectorAll("#bar-mode button").forEach(b => b.classList.toggle("on", b.dataset.bmode === state.barMode));
+    let entries = [];
+    if (state.barMode === "day") {
+      $("bar-title").textContent = "Submissions by day";
+      $("bar-sub").textContent = "Daily volume since " + fmtMed(START);
+      entries = days.map(d => ({ label: fmtShort(d), full: fmtLong(d), v: byDay[d] || 0 }));
+    } else {
+      $("bar-title").textContent = "Top application sources";
+      $("bar-sub").textContent = "Top 8 platforms by submitted volume";
+      const smap = {};
+      RECS.forEach(r => { if (r.kind === "submission") smap[r.source] = (smap[r.source] || 0) + 1; });
+      entries = Object.entries(smap).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => ({ label: k.length > 12 ? k.slice(0, 11) + "…" : k, full: k, v }));
+    }
+
+    const W = 680, H = 230, padL = 38, padR = 14, padT = 26, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxV = Math.max(1, ...entries.map(e => e.v));
+    const step = plotW / Math.max(1, entries.length);
+    const bw = Math.min(36, step * 0.56);
+    const highlightIdx = entries.reduce((bi, e, i) => e.v >= (entries[bi] ? entries[bi].v : 0) ? i : bi, 0);
+
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Bar chart">';
+    for (let i = 0; i <= 4; i++) {
+      const v = Math.round(maxV * i / 4);
+      const y = padT + plotH * (1 - v / maxV);
+      svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,215,238,0.08)" stroke-width="1"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#9a8899" font-size="11">' + v + '</text>';
+    }
+    const labelEvery = state.barMode === "day" ? Math.max(1, Math.ceil(entries.length / 8)) : 1;
+    entries.forEach((e, i) => {
+      const h = Math.max(2, plotH * (e.v / maxV));
+      const x = padL + step * i + (step - bw) / 2;
+      const y = padT + plotH - h;
+      const hi = i === highlightIdx || (state.barMode === "day" && i === entries.length - 1);
+      const fill = i === highlightIdx ? "#f08bc6" : "rgba(186,104,158,0.48)";
+      svg += '<rect class="an-bar" data-idx="' + i + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="7" fill="' + fill + '" style="cursor:pointer"><title>' + esc(e.full) + ': ' + e.v + '</title></rect>';
+      if (hi || state.barMode === "source" || entries.length <= 15) {
+        svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" fill="' + (i === highlightIdx ? '#fff' : '#cbb9c9') + '" font-size="11" font-weight="' + (i === highlightIdx ? '700' : '500') + '">' + e.v + '</text>';
+      }
+      if (i % labelEvery === 0 || i === entries.length - 1) {
+        svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#9a8899" font-size="10.5">' + esc(e.label) + '</text>';
+      }
+    });
+    svg += '</svg>';
+    $("bar-chart").innerHTML = svg;
+
+    // Donut chart (Outcome Split)
+    const totalOut = Math.max(1, c.submitted);
+    const rejPct = Math.round((c.Rejected / totalOut) * 100);
+    const actPct = Math.round((active / totalOut) * 100);
+    const waitPct = Math.max(0, 100 - rejPct - actPct);
+    const R = 70, C = 2 * Math.PI * R;
+    const segs = [
+      { pct: rejPct, col: "#f08bc6" },
+      { pct: actPct, col: "#34d399" },
+      { pct: waitPct, col: "rgba(255,255,255,0.12)" },
+    ];
+    let offset = 0;
+    const rings = segs.map(s => {
+      const len = (s.pct / 100) * C;
+      const el = '<circle cx="95" cy="95" r="' + R + '" fill="none" stroke="' + s.col + '" stroke-width="18" stroke-dasharray="' + len.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + (-offset).toFixed(1) + '" transform="rotate(-90 95 95)"/>';
+      offset += len;
+      return el;
+    }).join("");
+    $("donut-svg").innerHTML = '<svg viewBox="0 0 190 190" role="img" aria-label="Outcome split">' + rings +
+      '<text x="95" y="92" text-anchor="middle" fill="#fff" font-family="var(--serif)" font-size="34">' + rate + '%</text>' +
+      '<text x="95" y="112" text-anchor="middle" fill="#b8a7b6" font-size="11">reply rate</text></svg>';
+    $("donut-tiles").innerHTML =
+      '<div class="sub-tile"><div class="sv">' + c.Rejected + '</div><div class="sl">Rejected</div></div>' +
+      '<div class="sub-tile"><div class="sv">' + active + '</div><div class="sl">Active</div></div>' +
+      '<div class="sub-tile"><div class="sv">' + Math.max(0, c.submitted - replies) + '</div><div class="sl">Pending</div></div>';
+  }
+
+  // ---------- Applications View (Full Filter + Sort + Table) ----------
   function chipCounts(field) {
     const rows = filtered({ skip: field });
     const map = new Map();
@@ -556,8 +1299,6 @@ td.jidcell{white-space:nowrap}
     rows.forEach(r => map.set(r[field], (map.get(r[field]) || 0) + 1));
     return map;
   }
-  const SOURCE_ORDER = ["Greenhouse", "Lever", "Ashby", "Dice", "Workday", "LinkedIn"];
-  const STATUS_ORDER = ["Submitted", "Rejected", "Interview", "Assessment", "Offer"];
   function renderChips(id, field, order) {
     const map = chipCounts(field);
     let keys = Array.from(map.keys());
@@ -573,10 +1314,10 @@ td.jidcell{white-space:nowrap}
       keys.sort((x, y) => (map.get(y) - map.get(x)) || x.localeCompare(y));
     }
     $(id).innerHTML = keys.map(k =>
-      '<button class="chip' + (state[field].has(k) ? " on" : "") + '" data-field="' + field + '" data-value="' + esc(k) + '" aria-pressed="' + state[field].has(k) + '">' +
-      esc(k) + '<span class="n">' + map.get(k) + "</span></button>").join("");
+      '<button type="button" class="chip' + (state[field].has(k) ? " on" : "") + '" data-field="' + field + '" data-value="' + esc(k) + '" aria-pressed="' + state[field].has(k) + '">' +
+      esc(k) + '<span class="n">' + map.get(k) + '</span></button>'
+    ).join("");
   }
-
   function sortedRows() {
     const rows = filtered().slice();
     const { key, dir } = state.sort;
@@ -587,18 +1328,33 @@ td.jidcell{white-space:nowrap}
       let c = String(x[key] || "").localeCompare(String(y[key] || ""), undefined, { numeric: true, sensitivity: "base" });
       if (c !== 0) return c * mul;
       c = x.company.localeCompare(y.company, undefined, { sensitivity: "base" });
-      if (c === 0) c = x.role.localeCompare(y.role);
-      return c;
+      return c === 0 ? x.role.localeCompare(y.role) : c;
     });
     return rows;
   }
-
+  function renderQuick() {
+    const s = state.dateSel, g = globalSearch();
+    document.querySelectorAll("#quick .btn").forEach(b => {
+      const k = b.dataset.quick;
+      let on = false;
+      if (k === "all") on = s.kind === "all";
+      if (k === "today") on = s.kind === "day" && s.day === TODAY;
+      if (k === "yesterday") on = s.kind === "day" && s.day === shift(TODAY, -1);
+      if (k === "last7") on = s.kind === "range" && s.quick === "last7";
+      if (g) on = false;
+      b.classList.toggle("active", on);
+    });
+    const hide = s.kind === "all" || g;
+    $("from").value = hide ? "" : (s.kind === "day" ? s.day : s.from || "");
+    $("to").value = hide ? "" : (s.kind === "day" ? s.day : s.to || "");
+    $("from").min = START; $("to").min = START;
+  }
   function renderTable() {
     const rows = sortedRows();
-    $("results-count").textContent = rows.length + (rows.length === 1 ? " row" : " rows");
+    $("results-count").textContent = rows.length + (rows.length === 1 ? " row" : " rows") + " · " + periodLabel();
     $("no-rows").style.display = rows.length ? "none" : "";
     document.querySelector("#results-panel .tablewrap").style.display = rows.length ? "" : "none";
-    document.querySelectorAll("thead th").forEach(th => {
+    document.querySelectorAll("#table thead th").forEach(th => {
       const k = th.dataset.sort;
       const base = th.textContent.replace(/[▲▼]/g, "").trim();
       th.innerHTML = esc(base) + (state.sort.key === k ? '<span class="ar">' + (state.sort.dir === "asc" ? "▲" : "▼") + "</span>" : "");
@@ -606,12 +1362,12 @@ td.jidcell{white-space:nowrap}
     $("tbody").innerHTML = rows.map(r => {
       const u = safeUrl(r.url);
       const role = u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.role) + "</a>" : esc(r.role);
-      const note = r.kind === "outcome" ? ' <span class="note">(reply received)</span>' : "";
+      const note = r.kind === "outcome" ? ' <span class="note">(reply)</span>' : "";
       return "<tr>" +
         '<td class="date">' + esc(fmtShort(r.date)) + "</td>" +
-        "<td>" + esc(r.company) + "</td>" +
+        "<td><b>" + esc(r.company) + "</b></td>" +
         '<td class="role">' + role + note + "</td>" +
-        '<td class="jidcell">' + (r.jobId ? '<span class="jid"><code title="' + esc(r.jobId) + '">' + esc(shortId(r.jobId)) + '</code><button class="copy" type="button" data-copy="' + esc(r.jobId) + '" title="Copy job ID" aria-label="Copy job ID ' + esc(r.jobId) + '">Copy</button></span>' : '<span class="note">—</span>') + "</td>" +
+        '<td class="jidcell">' + (r.jobId ? '<span class="jid"><code title="' + esc(r.jobId) + '">' + esc(shortId(r.jobId)) + '</code><button class="copy" type="button" data-copy="' + esc(r.jobId) + '" title="Copy job ID">Copy</button></span>' : '<span class="note">—</span>') + "</td>" +
         "<td>" + esc(r.source) + "</td>" +
         "<td>" + esc(r.by) + "</td>" +
         '<td><span class="status st-' + esc(r.status) + '">' + esc(r.status) + "</span></td>" +
@@ -621,91 +1377,176 @@ td.jidcell{white-space:nowrap}
     const pills = [];
     const s = state.dateSel;
     if (globalSearch()) {
-      const back = s.kind === "all" ? "all days" : periodLabelRaw();
-      pills.push('<span class="pill global">Searching all dates for "' + esc(state.q) + '"<button type="button" data-clear-search aria-label="Clear search" title="Clear search and go back to ' + esc(back) + '">×</button></span>');
-    } else if (s.kind !== "all") pills.push('<span class="pill">' + esc(periodLabel()) + "</span>");
-    state.source.forEach(v => pills.push('<span class="pill">Source: ' + esc(v) + "</span>"));
-    state.by.forEach(v => pills.push('<span class="pill">Applied by: ' + esc(v) + "</span>"));
+      pills.push('<span class="pill global">Search: "' + esc(state.q) + '"<button type="button" data-clear-search aria-label="Clear search">×</button></span>');
+    } else if (s.kind !== "all") {
+      pills.push('<span class="pill">' + esc(periodLabel()) + "</span>");
+    }
     state.status.forEach(v => pills.push('<span class="pill">Status: ' + esc(v) + "</span>"));
+    state.source.forEach(v => pills.push('<span class="pill">Source: ' + esc(v) + "</span>"));
+    state.by.forEach(v => pills.push('<span class="pill">By: ' + esc(v) + "</span>"));
     $("active-filters").innerHTML = pills.join("");
   }
 
-  function renderChart() {
-    const subs = {};
-    filtered({ ignoreDates: true }).forEach(r => { if (r.kind === "submission") subs[r.date] = (subs[r.date] || 0) + 1; });
-    const days = [];
-    for (let d = START; d <= END; d = shift(d, 1)) days.push(d);
-    const W = 320, H = 170, padL = 26, padR = 6, padT = 18, padB = 26;
-    const max = Math.max(1, ...days.map(d => subs[d] || 0));
-    const step = (W - padL - padR) / days.length;
-    const bw = Math.min(40, step * 0.62);
-    const [a, b] = dateBounds();
-    const sel = state.dateSel.kind !== "all" && !globalSearch();
-    let svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Submissions per day">';
-    const ticks = max <= 5 ? max : 4;
-    for (let i = 0; i <= ticks; i++) {
-      const v = Math.round(max * i / ticks);
-      const y = padT + (H - padT - padB) * (1 - v / max);
-      svg += '<line class="grid" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y + '" y2="' + y + '"/>';
-      svg += '<text x="' + (padL - 5) + '" y="' + (y + 4) + '" text-anchor="end">' + v + "</text>";
-    }
-    const labelEvery = Math.ceil(days.length / 8);
-    days.forEach((d, i) => {
-      const v = subs[d] || 0;
-      const h = (H - padT - padB) * v / max;
-      const x = padL + step * i + (step - bw) / 2;
-      const y = H - padB - h;
-      const dim = sel && !(d >= a && d <= b);
-      svg += '<rect class="bar' + (dim ? " dim" : "") + '" x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="3"><title>' + fmtLong(d) + ": " + v + " submitted</title></rect>";
-      if (v) svg += '<text class="val" x="' + (x + bw / 2) + '" y="' + (y - 5) + '" text-anchor="middle">' + v + "</text>";
-      if (i % labelEvery === 0 || i === days.length - 1) svg += '<text x="' + (x + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + fmtShort(d) + "</text>";
-    });
-    svg += "</svg>";
-    $("chart").innerHTML = svg;
-  }
+  // ---------- Calendar View (V40 Calendar + Right Day Panel) ----------
+  function renderCalendar() {
+    const [y, m] = state.month.split("-").map(Number);
+    $("month-label").textContent = MONTHS[m - 1] + " " + y;
+    const [sy, sm] = parse(START);
+    $("prev-month").disabled = (y < sy) || (y === sy && m <= sm);
+    const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+    const ndays = new Date(Date.UTC(y, m, 0)).getUTCDate();
 
-  let EXTRA = null;
-  function kvList(o) {
-    const ks = Object.keys(o || {});
-    if (!ks.length) return '<div class="muted">None</div>';
-    return ks.map(k => '<div class="kv"><span>' + esc(k) + '</span><b>' + o[k] + '</b></div>').join("");
-  }
-  function renderGoal() {
-    // Dec 14, 2026 (Sai 12:18 PM ET): top summary box removed; only the "Today's applications" list (and the
-    // pending manual list) remain from this panel.
-    const el = $("goal-panel");
-    if (!EXTRA || !EXTRA.goal) { el.style.display = "none"; return; }
-    el.style.display = "";
-    const g = EXTRA.goal;
-    const subs = RECS.filter(r => r.kind === "submission");
-    const today = subs.filter(r => r.date === g.date).sort((a, b) => a.company.localeCompare(b.company));
-    const link = r => safeUrl(r.url) ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.company) + '</a>' : esc(r.company);
-    const todayRows = today.length ? today.map(r => '<tr><td>' + link(r) + '</td><td>' + esc(r.role) + '</td><td>' + esc(shortId(r.jobId)) + '</td><td>' + esc(r.source) + '</td><td>' + esc(r.who || "") + '</td><td>' + esc(r.status) + '</td><td>' + esc(r.confirmed || (r.src === "Gmail" ? "Gmail only" : "")) + '</td><td>' + (r.applied === false ? "Not submitted" : r.dice ? "Dice, not counted" : r.contract ? "Contract, not counted" : "Counted") + '</td></tr>').join("")
-      : '<tr><td colspan="8" class="muted">No submissions recorded yet today.</td></tr>';
-    const pend = (EXTRA.pending || []);
-    const pendRows = pend.length ? pend.map(p => '<tr><td>' + link(p) + '</td><td>' + esc(p.role) + '</td><td>' + esc(p.source) + '</td><td>' + esc(p.list) + '</td><td>' + (p.submitted ? "Submitted since" : "Not submitted") + '</td><td class="muted">' + esc(p.reason) + '</td></tr>').join("") : '<tr><td colspan="6" class="muted">None</td></tr>';
-    el.innerHTML =
-      '<div class="cols">' +
-      '<div class="full"><h3>Today\'s applications (' + esc(fmtLong(g.date)) + ', ET)</h3><table><thead><tr><th>Company</th><th>Role</th><th>Job ID</th><th>Platform</th><th>Applied by</th><th>Status</th><th>Confirmation</th><th>Counts?</th></tr></thead><tbody>' + todayRows + '</tbody></table></div>' +
-      '<div class="full"><h3>Pending manual applications (not counted as submitted)</h3><table><thead><tr><th>Company</th><th>Role</th><th>Platform</th><th>List</th><th>State</th><th>Reason</th></tr></thead><tbody>' + pendRows + '</tbody></table></div>' +
-      '</div>';
+    const byDay = {};
+    RECS.forEach(r => {
+      if (!byDay[r.date]) byDay[r.date] = { sub: 0, int: 0, ass: 0, rej: 0, off: 0, rows: [] };
+      const b = byDay[r.date];
+      b.rows.push(r);
+      if (r.kind === "submission") b.sub++;
+      else if (r.status === "Interview") b.int++;
+      else if (r.status === "Assessment") b.ass++;
+      else if (r.status === "Rejected") b.rej++;
+      else if (r.status === "Offer") b.off++;
+    });
+
+    let html = WD.map(w => '<div class="cal-wd">' + w + '</div>').join("");
+    for (let i = 0; i < first; i++) html += '<div class="cal-cell blank"></div>';
+    for (let d = 1; d <= ndays; d++) {
+      const key = ymd(y, m - 1, d);
+      const before = key < START;
+      const b = byDay[key];
+      const cls = ["cal-cell"];
+      if (before) cls.push("before");
+      if (key === TODAY) cls.push("today");
+      if (key === state.calDay) cls.push("sel");
+      let evs = "";
+      if (b) {
+        if (b.sub) evs += '<span class="cal-ev sub">' + b.sub + ' applied</span>';
+        if (b.int) evs += '<span class="cal-ev int">' + b.int + ' interview</span>';
+        if (b.ass) evs += '<span class="cal-ev ass">' + b.ass + ' test</span>';
+        if (b.rej) evs += '<span class="cal-ev rej">' + b.rej + ' rejected</span>';
+      }
+      html += '<button type="button" class="' + cls.join(" ") + '" data-day="' + key + '"' + (before ? " disabled" : "") + '>' +
+        '<span class="cal-dnum">' + d + '</span>' + evs + '</button>';
+    }
+    $("cal").innerHTML = html;
+
+    // Right panel: selected day details
+    const sel = byDay[state.calDay];
+    const rows = sel ? sel.rows : [];
+    $("cal-day-title").textContent = fmtLong(state.calDay);
+    $("cal-day-sub").textContent = rows.length ? (sel.sub + " submitted · " + (rows.length - sel.sub) + " replies") : "No activity recorded on this day";
+    $("cal-day-list").innerHTML = rows.length ? rows.map(r => {
+      const u = safeUrl(r.url);
+      const co = u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.company) + '</a>' : esc(r.company);
+      const init = (r.company || "?").slice(0, 2).toUpperCase();
+      return '<div class="day-item">' +
+        '<div class="day-ic">' + esc(init) + '</div>' +
+        '<div class="day-info"><div class="day-co">' + co + '</div><div class="day-role">' + esc(r.role) + ' · ' + esc(r.source) + '</div></div>' +
+        '<span class="status st-' + esc(r.status) + '">' + esc(r.status) + '</span>' +
+        '</div>';
+    }).join("") : '<div class="note" style="padding:12px 0">Select a highlighted day on the calendar to inspect its applications.</div>';
+
+    // Bottom right card: horizontal status bars
+    const allC = counts(RECS);
+    const maxC = Math.max(1, allC.submitted, allC.Rejected, allC.Interview, allC.Assessment, allC.Offer);
+    const bars = [
+      ["Submitted", allC.submitted, "#f08bc6"],
+      ["Rejected", allC.Rejected, "#fb7185"],
+      ["Interview", allC.Interview, "#34d399"],
+      ["Assessment", allC.Assessment, "#f5b553"],
+      ["Offer", allC.Offer, "#c084fc"],
+    ];
+    $("cal-bars").innerHTML = bars.map(([lbl, v, col]) =>
+      '<div class="bar-row"><span class="note">' + lbl + '</span><div class="bar-track"><div class="bar-fill" style="width:' + Math.max(v ? 4 : 0, Math.round((v / maxC) * 100)) + '%;background:' + col + '"></div></div><b style="text-align:right">' + v + '</b></div>'
+    ).join("");
   }
 
   function renderAll() {
-    renderGoal();
-    renderKpis(); renderSummary(); renderQuick(); renderCalendar();
+    renderChrome();
+    renderAreaChart();
+    renderGauge();
+    renderKpis();
+    renderTodayCard();
+    renderAnalytics();
+    renderQuick();
+    renderChips("chips-status", "status", STATUS_ORDER);
     renderChips("chips-source", "source", SOURCE_ORDER);
     renderChips("chips-by", "by", null);
-    renderChips("chips-status", "status", STATUS_ORDER);
-    renderTable(); renderChart();
+    renderTable();
+    renderCalendar();
   }
 
-  // Events
-  function clearSearch() {
-    state.q = "";
-    $("search").value = "";
-    $("gsearch").classList.remove("has");
+  // ---------- Events ----------
+  function clearSearch() { state.q = ""; $("search").value = ""; $("gsearch").classList.remove("has"); }
+  function exportCsv() {
+    const csvCell = (v) => { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    const rows = sortedRows();
+    const lines = [["Date", "Company", "Role", "Job ID", "Job URL", "Source", "Applied by", "Status"].join(",")];
+    rows.forEach(r => lines.push([r.date, r.company, r.role, r.jobId || "", r.url, r.source, r.by, r.status].map(csvCell).join(",")));
+    const blob = new Blob(["\ufeff" + lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    const s = state.dateSel;
+    a.download = globalSearch() ? "applications_search_" + state.q.replace(/[^a-z0-9]+/gi, "_") + ".csv" :
+      "applications_" + (s.kind === "all" ? "since_" + START : dateBounds().join("_to_")) + ".csv";
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
+
+  $("nav").addEventListener("click", (e) => {
+    const b = e.target.closest(".nav-item[data-view]");
+    if (b) setView(b.dataset.view);
+  });
+  document.addEventListener("click", (e) => {
+    const g = e.target.closest("[data-goto]");
+    if (g) setView(g.dataset.goto);
+  });
+  $("menu-btn").addEventListener("click", () => {
+    const open = document.body.classList.toggle("nav-open");
+    $("menu-btn").setAttribute("aria-expanded", String(open));
+  });
+  $("backdrop").addEventListener("click", closeDrawer);
+  $("side-search-btn").addEventListener("click", () => { closeDrawer(); $("search").focus(); });
+  $("rail-search").addEventListener("click", () => $("search").focus());
+  $("rail-export").addEventListener("click", exportCsv);
+  $("export").addEventListener("click", exportCsv);
+  $("an-export").addEventListener("click", exportCsv);
+  $("rail-today").addEventListener("click", () => {
+    state.calDay = END; state.month = END.slice(0, 7); renderCalendar(); setView("calendar");
+  });
+
+  $("area-mode").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-amode]"); if (!b) return;
+    state.areaMode = b.dataset.amode;
+    document.querySelectorAll("#area-mode button").forEach(x => x.classList.toggle("on", x === b));
+    renderAreaChart();
+  });
+  $("area-range").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-arange]"); if (!b) return;
+    state.areaRange = b.dataset.arange;
+    document.querySelectorAll("#area-range button").forEach(x => x.classList.toggle("on", x === b));
+    renderAreaChart();
+  });
+  $("today-tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-ttab]"); if (!b) return;
+    state.todayTab = b.dataset.ttab;
+    renderTodayCard();
+  });
+  $("bar-mode").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-bmode]"); if (!b) return;
+    state.barMode = b.dataset.bmode;
+    renderAnalytics();
+  });
+  $("kpis").addEventListener("click", (e) => {
+    const k = e.target.closest(".kpi[data-status]"); if (!k) return;
+    state.status.clear();
+    state.status.add(k.dataset.status);
+    state.dateSel = { kind: "all" };
+    clearSearch();
+    renderAll();
+    setView("applications");
+  });
+
   $("quick").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-quick]"); if (!b) return;
     clearSearch();
@@ -714,16 +1555,6 @@ td.jidcell{white-space:nowrap}
     if (k === "today") state.dateSel = { kind: "day", day: TODAY };
     if (k === "yesterday") state.dateSel = { kind: "day", day: shift(TODAY, -1) };
     if (k === "last7") state.dateSel = { kind: "range", from: shift(TODAY, -6), to: TODAY, quick: "last7" };
-    const focus = state.dateSel.kind === "day" ? state.dateSel.day : (state.dateSel.to || END);
-    state.month = focus.slice(0, 7);
-    renderAll();
-  });
-  $("cal").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-day]"); if (!b || b.disabled) return;
-    const d = b.dataset.day;
-    clearSearch();
-    if (state.dateSel.kind === "day" && state.dateSel.day === d) state.dateSel = { kind: "all" };
-    else state.dateSel = { kind: "day", day: d };
     renderAll();
   });
   function onRange() {
@@ -736,24 +1567,40 @@ td.jidcell{white-space:nowrap}
   }
   $("from").addEventListener("change", onRange);
   $("to").addEventListener("change", onRange);
-  $("prev-month").addEventListener("click", () => { const [y, m] = state.month.split("-").map(Number); state.month = ymd(y, m - 2, 1).slice(0, 7); renderCalendar(); });
-  $("next-month").addEventListener("click", () => { const [y, m] = state.month.split("-").map(Number); state.month = ymd(y, m, 1).slice(0, 7); renderCalendar(); });
 
   $("filters-panel").addEventListener("click", (e) => {
     const c = e.target.closest(".chip"); if (!c) return;
-    const set = state[c.dataset.field];
-    const v = c.dataset.value;
+    const set = state[c.dataset.field], v = c.dataset.value;
     if (set.has(v)) set.delete(v); else set.add(v);
     renderAll();
   });
-  $("search").addEventListener("input", (e) => { state.q = e.target.value.trim(); $("gsearch").classList.toggle("has", !!state.q); renderAll(); });
+  $("reset").addEventListener("click", () => {
+    state.dateSel = { kind: "all" }; state.source.clear(); state.by.clear(); state.status.clear();
+    clearSearch(); renderAll();
+  });
+  $("search").addEventListener("input", (e) => {
+    state.q = e.target.value.trim();
+    $("gsearch").classList.toggle("has", !!state.q);
+    if (state.q && state.view !== "applications") setView("applications");
+    renderAll();
+  });
   $("search-clear").addEventListener("click", () => { clearSearch(); renderAll(); $("search").focus(); });
   $("active-filters").addEventListener("click", (e) => { if (e.target.closest("[data-clear-search]")) { clearSearch(); renderAll(); } });
   document.addEventListener("keydown", (e) => {
     const t = e.target;
     const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
     if (e.key === "/" && !typing) { e.preventDefault(); $("search").focus(); $("search").select(); }
-    if (e.key === "Escape" && t === $("search")) { clearSearch(); renderAll(); $("search").blur(); }
+    if (e.key === "Escape") {
+      closeDrawer();
+      if (t === $("search")) { clearSearch(); renderAll(); $("search").blur(); }
+    }
+  });
+  document.querySelector("#table thead").addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-sort]"); if (!th) return;
+    const k = th.dataset.sort;
+    if (state.sort.key === k) state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc";
+    else state.sort = { key: k, dir: k === "date" ? "desc" : "asc" };
+    renderTable();
   });
   $("tbody").addEventListener("click", (e) => {
     const b = e.target.closest("button.copy"); if (!b) return;
@@ -767,39 +1614,26 @@ td.jidcell{white-space:nowrap}
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fallback); else fallback();
   });
-  $("reset").addEventListener("click", () => {
-    state.dateSel = { kind: "all" }; state.source.clear(); state.by.clear(); state.status.clear();
-    clearSearch();
-    renderAll();
-  });
-  document.querySelector("thead").addEventListener("click", (e) => {
-    const th = e.target.closest("th[data-sort]"); if (!th) return;
-    const k = th.dataset.sort;
-    if (state.sort.key === k) state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc";
-    else state.sort = { key: k, dir: k === "date" ? "desc" : "asc" };
-    renderTable();
-  });
 
-  function csvCell(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-  $("export").addEventListener("click", () => {
-    const rows = sortedRows();
-    const lines = [["Date", "Company", "Role", "Job ID", "Job URL", "Source", "Applied by", "Status"].join(",")];
-    rows.forEach(r => lines.push([r.date, r.company, r.role, r.jobId || "", r.url, r.source, r.by, r.status].map(csvCell).join(",")));
-    const blob = new Blob(["\ufeff" + lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    const s = state.dateSel;
-    a.download = globalSearch() ? "applications_search_" + state.q.replace(/[^a-z0-9]+/gi, "_") + ".csv" :
-      "applications_" + (s.kind === "all" ? "since_" + START : dateBounds().join("_to_")) + ".csv";
-    document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  // Calendar events
+  $("cal").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-day]"); if (!b || b.disabled) return;
+    state.calDay = b.dataset.day;
+    renderCalendar();
+  });
+  $("prev-month").addEventListener("click", () => { const [y, m] = state.month.split("-").map(Number); state.month = ymd(y, m - 2, 1).slice(0, 7); renderCalendar(); });
+  $("next-month").addEventListener("click", () => { const [y, m] = state.month.split("-").map(Number); state.month = ymd(y, m, 1).slice(0, 7); renderCalendar(); });
+  $("cal-today-btn").addEventListener("click", () => { state.calDay = END; state.month = END.slice(0, 7); renderCalendar(); });
+  $("cal-open-apps").addEventListener("click", () => {
+    state.dateSel = { kind: "day", day: state.calDay };
+    clearSearch(); renderAll(); setView("applications");
   });
 
   function setUpdated() {
-    $("updated").innerHTML = '<span class="live-dot" title="Checks for new data every minute"></span>Last updated: ' + esc(DATA_UPDATED || "");
+    $("updated").innerHTML = '<span class="live-dot" title="Checks for new data every minute"></span>' + esc(DATA_UPDATED || "Live");
   }
 
-  // ---------- encryption / passcode ----------
+  // ---------- encryption / passcode (preserved verbatim) ----------
   const DATA_URL = "data.enc.json";
   const STORE_KEY = "jobdash_key_v1";
   const b64d = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -830,6 +1664,8 @@ td.jidcell{white-space:nowrap}
     DATA_ASOF = d.asof || "";
     EXTRA = d.extra || null;
     computeEnd();
+    state.calDay = END;
+    state.month = END.slice(0, 7);
     setUpdated();
     $("tracking").textContent = "Tracking since " + fmtMed(START);
   }
@@ -904,96 +1740,16 @@ td.jidcell{white-space:nowrap}
       encFile = f.json; encRaw = f.text;
       applyData(data);
       renderAll();
-    } catch (e) { /* keep showing the last good data */ }
+    } catch (e) {}
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
 
   $("unlock").addEventListener("click", tryPasscode);
   $("passcode").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); tryPasscode(); } });
 
-  
   tryRemembered().then((ok) => { if (!ok) setTimeout(() => $("passcode").focus(), 50); });
 })();
-</script>
-</body>
-</html>
-<script>
-(function () {
-  "use strict";
-  var nav = document.getElementById("nav");
-  var pill = document.getElementById("nav-pill");
-  var wrap = document.querySelector(".wrap");
-  var items = Array.prototype.slice.call(nav.querySelectorAll(".nav-item"));
-  var targets = { overview: "overview", today: "today", calendar: "calendar", chart: "chart-sec", filters: "filters", results: "results" };
-  var lockSpy = 0;
-  function visible(el) { return el && el.offsetParent !== null && el.getBoundingClientRect().height > 0; }
-  function movePill(btn) {
-    if (!btn) return;
-    pill.style.height = btn.offsetHeight + "px";
-    pill.style.transform = "translateY(" + btn.offsetTop + "px)";
-    pill.style.opacity = "1";
-  }
-  function setActive(key, animate) {
-    var btn = null;
-    items.forEach(function (b) {
-      var on = b.dataset.target === key;
-      b.classList.toggle("active", on);
-      if (on) { btn = b; b.setAttribute("aria-current", "true"); } else b.removeAttribute("aria-current");
-    });
-    movePill(btn);
-    if (animate) {
-      var sec = document.getElementById(targets[key]);
-      if (sec) { sec.classList.remove("flash"); void sec.offsetWidth; sec.classList.add("flash"); }
-    }
-  }
-  function closeDrawer() { document.body.classList.remove("nav-open"); document.getElementById("menu-btn").setAttribute("aria-expanded", "false"); }
-  nav.addEventListener("click", function (e) {
-    var b = e.target.closest(".nav-item"); if (!b) return;
-    var sec = document.getElementById(targets[b.dataset.target]);
-    lockSpy = Date.now() + 900;
-    setActive(b.dataset.target, true);
-    closeDrawer();
-    if (sec && visible(sec)) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-    else if (b.dataset.target === "today") document.getElementById("overview").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-  document.getElementById("menu-btn").addEventListener("click", function () {
-    var open = document.body.classList.toggle("nav-open");
-    this.setAttribute("aria-expanded", String(open));
-  });
-  document.getElementById("backdrop").addEventListener("click", closeDrawer);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
 
-  function spy() {
-    if (Date.now() < lockSpy || wrap.classList.contains("locked")) return;
-    var y = window.scrollY + 120, best = "overview";
-    var doc = document.documentElement;
-    var atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 4;
-    items.forEach(function (b) {
-      var sec = document.getElementById(targets[b.dataset.target]);
-      if (visible(sec) && sec.getBoundingClientRect().top + window.scrollY <= y) best = b.dataset.target;
-    });
-    if (atBottom) {
-      for (var i = items.length - 1; i >= 0; i--) { if (visible(document.getElementById(targets[items[i].dataset.target]))) { best = items[i].dataset.target; break; } }
-    }
-    var cur = nav.querySelector(".nav-item.active");
-    if (!cur || cur.dataset.target !== best) setActive(best, false);
-  }
-  window.addEventListener("scroll", spy, { passive: true });
-  window.addEventListener("resize", function () { movePill(nav.querySelector(".nav-item.active")); spy(); });
-
-  var wasLocked = wrap.classList.contains("locked");
-  new MutationObserver(function () {
-    var locked = wrap.classList.contains("locked");
-    if (wasLocked && !locked) {
-      wrap.classList.add("enter");
-      requestAnimationFrame(function () { movePill(nav.querySelector(".nav-item.active")); });
-      setTimeout(function () { wrap.classList.remove("enter"); }, 1200);
-    }
-    wasLocked = locked;
-  }).observe(wrap, { attributes: true, attributeFilter: ["class"] });
-  if (!wasLocked) movePill(nav.querySelector(".nav-item.active"));
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { movePill(nav.querySelector(".nav-item.active")); });
-})();
 </script>
 </body>
 </html>
