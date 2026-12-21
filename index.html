@@ -195,7 +195,9 @@
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 16px 18px 18px 88px;
+    padding: 26px 26px 26px 100px;
+    box-sizing: border-box;
+    overflow-x: clip;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -206,7 +208,7 @@
   /* ---------- Left Floating Icon Rail ---------- */
   .rail {
     position: fixed;
-    left: 20px;
+    left: 24px;
     top: 50%;
     transform: translateY(-50%);
     z-index: 40;
@@ -949,6 +951,7 @@
   /* Table */
   .table-scroll {
     width: 100%;
+    min-width: 0;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -957,6 +960,15 @@
     border-collapse: collapse;
     min-width: 720px;
   }
+  .view .card { min-width: 0; max-width: 100%; }
+  tr.app-row { cursor: pointer; }
+  tr.app-row:focus-visible { outline: 2px solid rgba(155, 214, 255, 0.55); outline-offset: -2px; }
+  tr.app-row.open td { background: rgba(155, 214, 255, 0.05); border-bottom-color: transparent; }
+  tr.app-row .chev { vertical-align: middle; margin-left: 6px; }
+  tr.app-row.open .chev { transform: rotate(180deg); color: var(--ice-hi); }
+  tr.app-detail-row > td { padding: 0 4px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+  tr.app-detail-row .reply-detail { margin: 2px 0 0; }
+  .link-cell { white-space: nowrap; display: inline-flex; align-items: center; }
   table.app-table th {
     text-align: left;
     font-size: 11px;
@@ -1970,17 +1982,22 @@
 
     $("apps-count").textContent = rows.length + " matching applications";
     const slice = rows.slice(0, state.appLimit);
-    $("apps-tbody").innerHTML = slice.map(r =>
-      '<tr>' +
+    $("apps-tbody").innerHTML = slice.map(r => {
+      const k = appKey(r);
+      const open = openApps.has(k);
+      return '<tr class="app-row' + (open ? " open" : "") + '" tabindex="0" role="button" aria-expanded="' + (open ? "true" : "false") + '" data-ak="' + esc(k) + '">' +
         '<td class="co-cell">' + esc(r.company) + '</td>' +
         '<td class="role-cell">' + esc(r.role) + '</td>' +
         '<td><span class="badge">' + esc(bucketSource(r.source)) + '</span></td>' +
         '<td><span class="badge st-' + esc(r.status) + '">' + esc(r.status) + '</span></td>' +
         '<td style="color:var(--text-2);font-size:12.5px;">' + esc(r.by) + '</td>' +
-        '<td class="num" style="color:var(--text-2);white-space:nowrap;">' + esc(fmtMed(r.date)) + '</td>' +
-        '<td>' + (r.url ? '<a class="ext-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open &#8599;</a>' : '<span style="color:var(--text-3)">&mdash;</span>') + '</td>' +
-      '</tr>'
-    ).join("") || '<tr><td colspan="7" style="text-align:center;color:var(--text-2);padding:28px;">No matching applications found.</td></tr>';
+        '<td class="num" style="color:var(--text-2);white-space:nowrap;">' + esc(fmtStamp(r.appliedAt, r.date)) + '</td>' +
+        '<td><span class="link-cell">' + (r.url ? '<a class="ext-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open &#8599;</a>' : '<span style="color:var(--text-3)">&mdash;</span>') +
+          '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></td>' +
+      '</tr>' +
+      (open ? '<tr class="app-detail-row"><td colspan="7">' + appDetailHtml(r) + '</td></tr>' : '');
+    }).join("") || '<tr><td colspan="7" style="text-align:center;color:var(--text-2);padding:28px;">No matching applications found.</td></tr>';
+    wireAppRows();
 
     const moreBtn = $("apps-more");
     if (rows.length > state.appLimit) {
@@ -2170,6 +2187,53 @@
         '<td class="num" style="color:var(--text-2)">' + (rej || "&mdash;") + '</td>' +
       '</tr>';
     }).join("");
+  }
+
+  const openApps = new Set();
+  function appKey(r) { return [r.date, r.company, r.role, r.jobId || ""].join("|"); }
+  function noteLines(t) { return String(t || "").split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean).join("\n"); }
+  function appDetailHtml(r) {
+    const logs = Array.isArray(r.replyLog) ? r.replyLog : [];
+    const subjects = logs.length
+      ? logs.map(l => esc(l.subject || "(no subject)")).filter((v, i, a) => a.indexOf(v) === i).join("<br>")
+      : (r.replySubject ? esc(r.replySubject) : "");
+    const notes = noteLines(r.appNotes);
+    const rnotes = noteLines(r.replyNotes);
+    const showReplyNotes = rnotes && rnotes !== notes;
+    return '<div class="reply-detail">' +
+      '<div class="rd-head"><span><span class="badge st-' + esc(r.status) + '">' + esc(r.status) + '</span>' +
+        (r.replyStatus && r.replyStatus !== r.status ? ' <span class="badge st-' + esc(r.replyStatus) + '" style="margin-left:6px">Reply: ' + esc(r.replyStatus) + '</span>' : '') +
+        '</span><span class="rd-when num">Applied ' + esc(fmtStamp(r.appliedAt, r.date)) + '</span></div>' +
+      '<div class="rd-grid">' +
+        rdField("Email Used (Inbox)", r.emailUsed ? esc(r.emailUsed) : "", "Inbox not recorded") +
+        rdField("Applied", esc(fmtStamp(r.appliedAt, r.date))) +
+        rdField("Applied By", r.by ? esc(r.by) : "") +
+        (r.replyStatus ? rdField("Reply From", r.replyFrom ? esc(r.replyFrom) : "", "Sender not recorded") : "") +
+        (r.replyStatus ? rdField("Reply Subject", subjects, "Subject not recorded") : "") +
+        (r.replyStatus ? rdField("Reply Date", esc(fmtStamp(r.replyTime))) : "") +
+        rdField("Role", esc(r.role) + ' <span style="color:var(--text-2)">&middot; ' + esc(r.source) + '</span>') +
+        (r.jobId ? rdField("Job ID", esc(r.jobId)) : "") +
+      '</div>' +
+      '<div class="rd-body-label">Application Notes (as recorded)</div>' +
+      '<div class="rd-body">' + (notes ? esc(notes) : '<span style="color:var(--text-3);font-style:italic">No notes recorded.</span>') + '</div>' +
+      (showReplyNotes ? '<div class="rd-body-label">Reply Details (as recorded)</div><div class="rd-body">' + esc(rnotes) + '</div>' : '') +
+      (r.url ? '<div class="rd-actions"><a class="rd-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open Job Link &#8599;</a></div>' : '') +
+    '</div>';
+  }
+  function wireAppRows() {
+    const tb = $("apps-tbody");
+    tb.querySelectorAll("tr.app-row").forEach(row => {
+      const toggle = () => {
+        const k = row.dataset.ak;
+        if (openApps.has(k)) openApps.delete(k); else openApps.add(k);
+        renderApplications();
+        const again = [...tb.querySelectorAll("tr.app-row")].find(x => x.dataset.ak === k);
+        if (again) again.focus({ preventScroll: true });
+      };
+      row.addEventListener("click", (e) => { if (e.target.closest("a")) return; toggle(); });
+      row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    });
+    tb.querySelectorAll("a").forEach(a => a.addEventListener("click", e => e.stopPropagation()));
   }
 
   function renderAll() {
