@@ -192,9 +192,10 @@
   .wrap {
     position: relative;
     z-index: 1;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 14px 20px 18px 86px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 16px 18px 18px 88px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -424,6 +425,16 @@
     grid-template-columns: minmax(0, 63fr) minmax(330px, 37fr);
     gap: 13px;
     align-items: stretch;
+  }
+  /* Wide / tall screens: stretch the overview to fill the viewport (no dead margins) */
+  @media (min-width: 1101px) {
+    #view-overview.active { display: flex; flex-direction: column; flex: 1 1 auto; }
+    #view-overview .overview-grid { flex: 1 1 auto; grid-template-rows: minmax(0, 1fr); }
+    #view-overview .bottom-row .card { justify-content: flex-start; }
+    #view-overview .mix-body { align-items: center; }
+  }
+  @media (min-width: 821px) {
+    .wrap > .view.active { flex: 1 1 auto; }
   }
   .left-col {
     display: flex;
@@ -1022,6 +1033,50 @@
     background: linear-gradient(90deg, #5cb8f5, #c8ebff);
   }
 
+  /* ---------- Expandable reply / email details ---------- */
+  .reply-item { display: flex; flex-direction: column; gap: 0; }
+  .act-row.expandable { cursor: pointer; }
+  .act-row.expandable:focus-visible { outline: 2px solid rgba(155, 214, 255, 0.55); outline-offset: 2px; }
+  .reply-side { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+  .inbox-pill {
+    font-size: 10.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+    background: rgba(155, 214, 255, 0.1); border: 1px solid rgba(155, 214, 255, 0.22); color: var(--ice-hi);
+    white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis;
+  }
+  .chev { width: 14px; height: 14px; color: var(--text-2); transition: transform 0.22s ease; flex-shrink: 0; }
+  .reply-item.open .chev { transform: rotate(180deg); color: var(--ice-hi); }
+  .reply-item.open > .act-row { border-color: rgba(155, 214, 255, 0.28); background: rgba(155, 214, 255, 0.05); }
+  .reply-detail {
+    margin: 6px 0 4px 0; padding: 14px 16px; border-radius: 16px;
+    background: rgba(10, 18, 25, 0.62); border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: rdIn 0.2s ease;
+  }
+  @keyframes rdIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .rd-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .rd-when { font-size: 12px; color: var(--ice-mid); font-weight: 600; }
+  .rd-grid { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 7px 12px; font-size: 12.5px; }
+  .rd-k { color: var(--text-2); }
+  .rd-v { color: var(--text); word-break: break-word; }
+  .rd-v.muted { color: var(--text-3); font-style: italic; }
+  .rd-body-label { margin-top: 12px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); font-weight: 600; }
+  .rd-body { margin-top: 6px; font-size: 12.5px; color: #c9d8e4; line-height: 1.55; white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow-y: auto; }
+  .rd-log { margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+  .rd-log-row { font-size: 12.5px; color: #c9d8e4; padding: 6px 9px; border-radius: 10px; background: rgba(255,255,255,0.035); }
+  .rd-log-row span { color: var(--text-2); }
+  .rd-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .rd-link { display: inline-flex; align-items: center; height: 30px; padding: 0 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    color: #08131d; background: linear-gradient(135deg, #d6f0ff 0%, #9bd6ff 100%); text-decoration: none; }
+  @media (max-width: 820px) {
+    .rd-grid { grid-template-columns: 1fr; gap: 2px 0; }
+    .rd-k { margin-top: 6px; font-size: 11px; }
+    .reply-side .act-time { font-size: 10.5px; }
+    .act-row.expandable { flex-wrap: wrap; row-gap: 6px; position: relative; }
+    .act-row.expandable .act-main { flex: 1 1 calc(100% - 60px); }
+    .act-row.expandable .reply-side { flex: 1 1 100%; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; padding-left: 44px; }
+    .act-row.expandable .chev { position: absolute; right: 12px; top: 18px; }
+  }
+
   /* Tooltip */
   #tip {
     position: fixed;
@@ -1568,7 +1623,7 @@
         cls: "indent-1",
         dotCls: "",
         icon: "&#9733;",
-        html: "<strong>" + esc(latestPriority.company) + "</strong> <span>&middot; " + esc(latestPriority.status) + " (" + fmtShort(latestPriority.date) + ")</span>",
+        html: "<strong>" + esc(latestPriority.company) + "</strong> <span>&middot; " + esc(latestPriority.status) + " (" + fmtMed(latestPriority.date) + ")</span>",
         action: () => switchView("replies")
       });
     }
@@ -1747,7 +1802,7 @@
         '<div>' +
           '<div class="kpi-top"><span class="kpi-label">Applied Today</span><span class="tag-pill ' + (goalMet ? "sage" : "") + '">' + (goalMet ? "Goal met" : "Rising") + '</span></div>' +
           '<div class="kpi-val num">' + todayCount + '</div>' +
-          '<div class="kpi-sub">' + fmtShort(todayDate) + ' &middot; non-Dice FT</div>' +
+          '<div class="kpi-sub">' + fmtMed(todayDate) + ' &middot; non-Dice FT</div>' +
         '</div>' +
         '<div class="kpi-viz">' + sparkLine + '</div>' +
       '</div>' +
@@ -1775,7 +1830,7 @@
       '</div>' +
       '<div class="goal-segs">' + segsHtml + '</div>' +
       '<div class="goal-foot">' +
-        '<span>Full-time non-Dice &middot; ' + dayName(todayDate) + ' ' + fmtShort(todayDate) + '</span>' +
+        '<span>Full-time non-Dice &middot; ' + dayName(todayDate) + ', ' + fmtMed(todayDate) + '</span>' +
         '<span style="color:' + (goalMet ? "var(--sage)" : "var(--ice-mid)") + ';font-weight:600">' + (goalMet ? "Target achieved" : (todayTarget - todayCount) + " remaining") + '</span>' +
       '</div>';
 
@@ -1793,7 +1848,7 @@
           '<div class="act-title">' + esc(r.company) + ' &middot; ' + esc(r.status) + '</div>' +
           '<div class="act-sub">' + esc(r.role) + ' &middot; ' + esc(bucketSource(r.source)) + '</div>' +
         '</div>' +
-        '<div class="act-time">' + esc(relDate(r.date)) + '</div>' +
+        '<div class="act-time">' + esc(fmtMed(r.date)) + '</div>' +
       '</div>'
     ).join("");
     $("act-list").querySelectorAll(".act-row").forEach(row => {
@@ -1922,7 +1977,7 @@
         '<td><span class="badge">' + esc(bucketSource(r.source)) + '</span></td>' +
         '<td><span class="badge st-' + esc(r.status) + '">' + esc(r.status) + '</span></td>' +
         '<td style="color:var(--text-2);font-size:12.5px;">' + esc(r.by) + '</td>' +
-        '<td class="num" style="color:var(--text-2);white-space:nowrap;">' + esc(fmtShort(r.date)) + '</td>' +
+        '<td class="num" style="color:var(--text-2);white-space:nowrap;">' + esc(fmtMed(r.date)) + '</td>' +
         '<td>' + (r.url ? '<a class="ext-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open &#8599;</a>' : '<span style="color:var(--text-3)">&mdash;</span>') + '</td>' +
       '</tr>'
     ).join("") || '<tr><td colspan="7" style="text-align:center;color:var(--text-2);padding:28px;">No matching applications found.</td></tr>';
@@ -1936,32 +1991,136 @@
     }
   }
 
+  // ---------- Date / time formatting (full dates) ----------
+  const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function fmtClock(h, m) {
+    h = Number(h); const ap = h >= 12 ? "PM" : "AM"; const hh = (h % 12) || 12;
+    return hh + ":" + pad2(m) + " " + ap;
+  }
+  function parseStamp(s) {
+    s = String(s || "").trim();
+    if (!s) return null;
+    let m = s.match(/^(\d{4}-\d{2}-\d{2})(?:[ T](\d{1,2}):(\d{2})(?::\d{2})?\s*([AP]M)?)?/i);
+    if (m) {
+      let time = "";
+      if (m[2] != null) {
+        let h = Number(m[2]); const ap = (m[4] || "").toUpperCase();
+        if (ap === "PM" && h < 12) h += 12;
+        if (ap === "AM" && h === 12) h = 0;
+        time = fmtClock(h, m[3]);
+      }
+      return { ymd: m[1], time };
+    }
+    m = s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?(?:\s+(\d{1,2}):(\d{2})\s*([AP]M)?)?/);
+    if (m && MON[m[1].toLowerCase()]) {
+      const y = m[3] || "2026";
+      let time = "";
+      if (m[4] != null) {
+        let h = Number(m[4]); const ap = (m[6] || "").toUpperCase();
+        if (ap === "PM" && h < 12) h += 12;
+        if (ap === "AM" && h === 12) h = 0;
+        time = fmtClock(h, m[5]);
+      }
+      return { ymd: y + "-" + pad2(MON[m[1].toLowerCase()]) + "-" + pad2(m[2]), time };
+    }
+    return null;
+  }
+  function fmtStamp(s, fallbackYmd) {
+    const p = parseStamp(s) || (fallbackYmd ? { ymd: fallbackYmd, time: "" } : null);
+    if (!p) return "";
+    return fmtMed(p.ymd) + (p.time ? " \u00b7 " + p.time + " ET" : "");
+  }
+  function inboxLabel(e) {
+    e = String(e || "").trim();
+    return e ? e.replace(/@gmail\.com$/i, "") : "";
+  }
+
+  const openReplies = new Set();
+  function replyKey(r) { return [r.date, r.status, r.company, r.role].join("|"); }
+
+  function replyRowHtml(r, withBadge) {
+    const key = replyKey(r);
+    const open = openReplies.has(key);
+    const when = fmtStamp(r.replyTime, r.date);
+    return '<div class="reply-item' + (open ? " open" : "") + '">' +
+      '<div class="act-row expandable" role="button" tabindex="0" aria-expanded="' + (open ? "true" : "false") + '" data-rk="' + esc(key) + '">' +
+        '<div class="mono-av">' + esc(initials(r.company)) + '</div>' +
+        '<div class="act-main">' +
+          '<div class="act-title">' + esc(r.company) + ' &middot; ' + (withBadge ? '<span class="badge st-' + esc(r.status) + '" style="margin-left:4px">' + esc(r.status) + '</span>' : esc(r.status)) + '</div>' +
+          '<div class="act-sub">' + esc(r.role) + ' &middot; ' + esc(withBadge ? r.source : bucketSource(r.source)) + '</div>' +
+        '</div>' +
+        '<div class="reply-side">' +
+          '<div class="act-time">' + esc(when) + '</div>' +
+          (r.emailUsed ? '<span class="inbox-pill" title="Received in ' + esc(r.emailUsed) + '">' + esc(inboxLabel(r.emailUsed)) + '</span>' : '') +
+        '</div>' +
+        '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>' +
+      '</div>' +
+      (open ? replyDetailHtml(r) : '') +
+    '</div>';
+  }
+
+  function rdField(k, v, fallback) {
+    const has = v != null && String(v).trim() !== "";
+    return '<div class="rd-k">' + k + '</div><div class="rd-v' + (has ? "" : " muted") + '">' + (has ? v : esc(fallback || "Not recorded")) + '</div>';
+  }
+
+  function replyDetailHtml(r) {
+    const logs = Array.isArray(r.replyLog) ? r.replyLog : [];
+    const notes = String(r.replyNotes || "").split(/\s+\|\s+/).map(t => t.trim()).filter(Boolean).join("\n");
+    const inbox = r.emailUsed ? esc(r.emailUsed) : "";
+    let subjects = "";
+    if (logs.length) {
+      subjects = logs.map(l => esc(l.subject || "(no subject)")).filter((v, i, a) => a.indexOf(v) === i).join("<br>");
+    } else if (r.replySubject) {
+      subjects = esc(r.replySubject);
+    }
+    const logHtml = logs.length > 1
+      ? '<div class="rd-body-label">Logged emails (' + logs.length + ')</div><div class="rd-log">' + logs.map(l =>
+          '<div class="rd-log-row">' + esc(l.subject || "(no subject)") + ' <span>&middot; ' + esc(l.from || "") + (l.time ? ' &middot; ' + esc(fmtStamp(l.time)) : '') + '</span></div>').join("") + '</div>'
+      : "";
+    return '<div class="reply-detail">' +
+      '<div class="rd-head"><span class="badge st-' + esc(r.status) + '">' + esc(r.status) + '</span><span class="rd-when num">' + esc(fmtStamp(r.replyTime, r.date)) + '</span></div>' +
+      '<div class="rd-grid">' +
+        rdField("From", r.replyFrom ? esc(r.replyFrom) : "", "Sender not recorded") +
+        rdField("To (Your Email)", inbox, "Receiving inbox not recorded") +
+        rdField("Subject", subjects, "Subject not recorded") +
+        rdField("Reply Date", esc(fmtStamp(r.replyTime, r.date))) +
+        rdField("Applied", r.appliedAt ? esc(fmtStamp(r.appliedAt)) : "", "Applied date not recorded") +
+        rdField("Role", esc(r.role) + ' <span style="color:var(--text-2)">&middot; ' + esc(r.source) + '</span>') +
+      '</div>' +
+      logHtml +
+      '<div class="rd-body-label">Email Details (as recorded)</div>' +
+      '<div class="rd-body">' + (notes ? esc(notes) : '<span style="color:var(--text-3);font-style:italic">No email details recorded.</span>') + '</div>' +
+      (r.url ? '<div class="rd-actions"><a class="rd-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open Job Link &#8599;</a></div>' : '') +
+    '</div>';
+  }
+
+  function wireReplyRows(container) {
+    container.querySelectorAll(".act-row.expandable").forEach(row => {
+      const toggle = () => {
+        const k = row.dataset.rk;
+        if (openReplies.has(k)) openReplies.delete(k); else openReplies.add(k);
+        renderReplies();
+        const again = container.querySelector('.act-row.expandable[data-rk="' + CSS.escape(k) + '"]');
+        if (again) again.focus({ preventScroll: true });
+      };
+      row.addEventListener("click", (e) => { if (e.target.closest("a")) return; toggle(); });
+      row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    });
+  }
+
   function renderReplies() {
     const outs = getOuts();
     const prio = outs.filter(r => r.status !== "Rejected");
-    $("replies-priority").innerHTML = prio.map(r =>
-      '<div class="act-row">' +
-        '<div class="mono-av">' + esc(initials(r.company)) + '</div>' +
-        '<div class="act-main">' +
-          '<div class="act-title">' + esc(r.company) + ' &middot; <span class="badge st-' + esc(r.status) + '" style="margin-left:4px">' + esc(r.status) + '</span></div>' +
-          '<div class="act-sub">' + esc(r.role) + ' &middot; ' + esc(r.source) + '</div>' +
-        '</div>' +
-        '<div class="act-time">' + esc(fmtShort(r.date)) + '</div>' +
-      '</div>'
-    ).join("") || '<div style="color:var(--text-2);padding:12px 0;">No active interviews or assessments yet.</div>';
+    $("replies-priority").innerHTML = prio.map(r => replyRowHtml(r, true)).join("")
+      || '<div style="color:var(--text-2);padding:12px 0;">No active interviews or assessments yet.</div>';
 
     const filt = state.outcomeFilter === "all" ? outs : outs.filter(r => r.status === state.outcomeFilter);
-    $("replies-summary").textContent = filt.length + " outcomes shown (" + outs.length + " total)";
-    $("replies-timeline").innerHTML = filt.slice(0, 40).map(r =>
-      '<div class="act-row">' +
-        '<div class="mono-av">' + esc(initials(r.company)) + '</div>' +
-        '<div class="act-main">' +
-          '<div class="act-title">' + esc(r.company) + ' &middot; ' + esc(r.status) + '</div>' +
-          '<div class="act-sub">' + esc(r.role) + ' &middot; ' + esc(bucketSource(r.source)) + '</div>' +
-        '</div>' +
-        '<div class="act-time">' + esc(fmtShort(r.date)) + '</div>' +
-      '</div>'
-    ).join("");
+    $("replies-summary").textContent = filt.length + " outcomes shown (" + outs.length + " total) \u00b7 click a row to expand the email";
+    $("replies-timeline").innerHTML = filt.slice(0, 40).map(r => replyRowHtml(r, false)).join("");
+    wireReplyRows($("replies-priority"));
+    wireReplyRows($("replies-timeline"));
   }
 
   function renderSources() {
@@ -2001,7 +2160,7 @@
       const rej = outs.filter(r => r.date === d && r.status === "Rejected").length;
       const tgt = dailyTargetFor(d);
       return '<tr>' +
-        '<td class="num" style="font-weight:600">' + esc(fmtShort(d)) + '</td>' +
+        '<td class="num" style="font-weight:600">' + esc(fmtMed(d)) + '</td>' +
         '<td style="color:var(--text-2)">' + esc(dayName(d)) + '</td>' +
         '<td class="num" style="color:var(--text-2)">' + tgt + '/day</td>' +
         '<td class="num" style="color:' + (ft >= tgt ? "var(--sage)" : "var(--ice-hi)") + ';font-weight:600">' + ft + '</td>' +
