@@ -1076,6 +1076,47 @@
   .rd-log { margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
   .rd-log-row { font-size: 12.5px; color: #c9d8e4; padding: 6px 9px; border-radius: 10px; background: rgba(255,255,255,0.035); }
   .rd-log-row span { color: var(--text-2); }
+
+  /* Exact Gmail email reader (Dec 20, 2026) */
+  .em-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .em-bar .rd-grid { flex: 1 1 420px; }
+  .em-bar .rd-actions { margin-top: 0; }
+  .em-tabs { display: flex; gap: 6px; margin: 12px 0 0; flex-wrap: wrap; }
+  .em-tab { height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(16, 25, 33, 0.6); color: var(--text-2); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
+  .em-tab:hover { color: var(--text); border-color: rgba(255,255,255,0.22); }
+  .em-tab.active { background: linear-gradient(135deg, #d6f0ff 0%, #9bd6ff 100%); color: #08131d; border-color: transparent; font-weight: 600; }
+  .em-card { margin-top: 10px; background: #ffffff; color: #202124; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.28); overflow: hidden; }
+  .em-card-head { padding: 16px 22px 12px; border-bottom: 1px solid #eceff1; }
+  .em-subject { font-size: 17px; font-weight: 500; color: #202124; line-height: 1.35; word-break: break-word; }
+  .em-fromline { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .em-avatar { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: #1a73e8; color: #fff; display: flex; align-items: center;
+    justify-content: center; font-size: 14px; font-weight: 600; }
+  .em-fromname { font-size: 13.5px; color: #202124; font-weight: 600; word-break: break-word; }
+  .em-fromname span { font-weight: 400; color: #5f6368; }
+  .em-toline { font-size: 12px; color: #5f6368; word-break: break-word; }
+  .em-date { margin-left: auto; font-size: 12px; color: #5f6368; white-space: nowrap; }
+  .em-body { padding: 16px 22px 20px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.6; color: #202124;
+    word-break: break-word; overflow-wrap: anywhere; }
+  .em-body p { margin: 0 0 12px; }
+  .em-body div { margin: 0; }
+  .em-body ul, .em-body ol { margin: 4px 0 12px; padding-left: 26px; }
+  .em-body li { margin: 3px 0; }
+  .em-body a { color: #1a73e8; text-decoration: underline; }
+  .em-body hr { border: 0; border-top: 1px solid #e0e0e0; margin: 14px 0; }
+  .em-body h1, .em-body h2, .em-body h3, .em-body h4 { font-size: 15px; margin: 12px 0 8px; color: #202124; }
+  .em-body blockquote { margin: 8px 0 8px 8px; padding-left: 10px; border-left: 2px solid #dadce0; color: #3c4043; }
+  .em-body pre, .em-body .em-plain { white-space: pre-wrap; font-family: Arial, Helvetica, sans-serif; margin: 0; }
+  .em-body table { border-collapse: collapse; max-width: 100%; }
+  .em-body td, .em-body th { padding: 2px 6px; vertical-align: top; }
+  .em-note-label { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em;
+    color: #f2c98a; font-weight: 600; }
+  @media (max-width: 640px) {
+    .em-card-head, .em-body { padding-left: 14px; padding-right: 14px; }
+    .em-date { margin-left: 0; width: 100%; }
+    .em-fromline { flex-wrap: wrap; }
+  }
   .rd-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
   .rd-link { display: inline-flex; align-items: center; height: 30px; padding: 0 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
     color: #08131d; background: linear-gradient(135deg, #d6f0ff 0%, #9bd6ff 100%); text-decoration: none; }
@@ -1982,8 +2023,8 @@
 
     $("apps-count").textContent = rows.length + " matching applications";
     const slice = rows.slice(0, state.appLimit);
-    $("apps-tbody").innerHTML = slice.map(r => {
-      const k = appKey(r);
+    $("apps-tbody").innerHTML = slice.map((r, idx) => {
+      const k = "ledger-" + idx + "|" + appKey(r);
       const open = openApps.has(k);
       return '<tr class="app-row' + (open ? " open" : "") + '" tabindex="0" role="button" aria-expanded="' + (open ? "true" : "false") + '" data-ak="' + esc(k) + '">' +
         '<td class="co-cell">' + esc(r.company) + '</td>' +
@@ -1995,7 +2036,7 @@
         '<td><span class="link-cell">' + (r.url ? '<a class="ext-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open &#8599;</a>' : '<span style="color:var(--text-3)">&mdash;</span>') +
           '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span></td>' +
       '</tr>' +
-      (open ? '<tr class="app-detail-row"><td colspan="7">' + appDetailHtml(r) + '</td></tr>' : '');
+      (open ? '<tr class="app-detail-row"><td colspan="7">' + appDetailHtml(r, k) + '</td></tr>' : '');
     }).join("") || '<tr><td colspan="7" style="text-align:center;color:var(--text-2);padding:28px;">No matching applications found.</td></tr>';
     wireAppRows();
 
@@ -2056,8 +2097,8 @@
   const openReplies = new Set();
   function replyKey(r) { return [r.date, r.status, r.company, r.role].join("|"); }
 
-  function replyRowHtml(r, withBadge) {
-    const key = replyKey(r);
+  function replyRowHtml(r, withBadge, key) {
+    key = key || replyKey(r);
     const open = openReplies.has(key);
     const when = fmtStamp(r.replyTime, r.date);
     return '<div class="reply-item' + (open ? " open" : "") + '">' +
@@ -2073,7 +2114,7 @@
         '</div>' +
         '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>' +
       '</div>' +
-      (open ? replyDetailHtml(r) : '') +
+      (open ? replyDetailHtml(r, key) : '') +
     '</div>';
   }
 
@@ -2082,7 +2123,7 @@
     return '<div class="rd-k">' + k + '</div><div class="rd-v' + (has ? "" : " muted") + '">' + (has ? v : esc(fallback || "Not recorded")) + '</div>';
   }
 
-  function replyDetailHtml(r) {
+  function replyDetailHtml(r, key) {
     const logs = Array.isArray(r.replyLog) ? r.replyLog : [];
     const notes = String(r.replyNotes || "").split(/\s+\|\s+/).map(t => t.trim()).filter(Boolean).join("\n");
     const inbox = r.emailUsed ? esc(r.emailUsed) : "";
@@ -2096,8 +2137,16 @@
       ? '<div class="rd-body-label">Logged emails (' + logs.length + ')</div><div class="rd-log">' + logs.map(l =>
           '<div class="rd-log-row">' + esc(l.subject || "(no subject)") + ' <span>&middot; ' + esc(l.from || "") + (l.time ? ' &middot; ' + esc(fmtStamp(l.time)) : '') + '</span></div>').join("") + '</div>'
       : "";
-    return '<div class="reply-detail">' +
-      '<div class="rd-head"><span class="badge st-' + esc(r.status) + '">' + esc(r.status) + '</span><span class="rd-when num">' + esc(fmtStamp(r.replyTime, r.date)) + '</span></div>' +
+    const head = '<div class="reply-detail">' +
+      '<div class="rd-head"><span class="badge st-' + esc(r.status) + '">' + esc(r.status) + '</span><span class="rd-when num">' + esc(fmtStamp(r.replyTime, r.date)) + '</span></div>';
+    if (r.replyEmail || r.confirmationEmail) {
+      return head + emailSectionHtml(r, key || replyKey(r), "replies",
+        '<div class="rd-grid" style="margin-top:10px">' +
+          rdField("Applied", r.appliedAt ? esc(fmtStamp(r.appliedAt)) : "", "Applied date not recorded") +
+          rdField("Role", esc(r.role) + ' <span style="color:var(--text-2)">&middot; ' + esc(r.source) + '</span>') +
+        '</div>') + '</div>';
+    }
+    return head +
       '<div class="rd-grid">' +
         rdField("From", r.replyFrom ? esc(r.replyFrom) : "", "Sender not recorded") +
         rdField("To (Your Email)", inbox, "Receiving inbox not recorded") +
@@ -2107,17 +2156,124 @@
         rdField("Role", esc(r.role) + ' <span style="color:var(--text-2)">&middot; ' + esc(r.source) + '</span>') +
       '</div>' +
       logHtml +
-      '<div class="rd-body-label">Email Details (as recorded)</div>' +
+      '<div class="rd-body-label em-note-label">Summary note (full email not cached)</div>' +
       '<div class="rd-body">' + (notes ? esc(notes) : '<span style="color:var(--text-3);font-style:italic">No email details recorded.</span>') + '</div>' +
       (r.url ? '<div class="rd-actions"><a class="rd-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open Job Link &#8599;</a></div>' : '') +
     '</div>';
+  }
+
+
+  // ---------- Exact Gmail email reader (cached emails from email_cache.json) ----------
+  const emailTab = {};
+  const EM_ALLOWED = new Set(["P","BR","UL","OL","LI","A","STRONG","B","EM","I","U","DIV","SPAN","HR","H1","H2","H3","H4","H5","H6","BLOCKQUOTE","PRE","TABLE","TBODY","THEAD","TR","TD","TH","FONT","CENTER","SMALL","SUP","SUB"]);
+  const EM_DROP = new Set(["SCRIPT","STYLE","IMG","IFRAME","OBJECT","EMBED","LINK","META","HEAD","TITLE","SVG","FORM","INPUT","BUTTON","VIDEO","AUDIO","NOSCRIPT","PICTURE","SOURCE"]);
+  function sanitizeEmailHtml(html) {
+    const doc = new DOMParser().parseFromString("<div>" + String(html || "") + "</div>", "text/html");
+    const root = doc.body.firstElementChild || doc.body;
+    const walk = (node) => {
+      [...node.childNodes].forEach(ch => {
+        if (ch.nodeType === 8) { ch.remove(); return; }
+        if (ch.nodeType !== 1) return;
+        const tag = ch.tagName.toUpperCase();
+        if (EM_DROP.has(tag)) { ch.remove(); return; }
+        walk(ch);
+        if (!EM_ALLOWED.has(tag)) { ch.replaceWith(...ch.childNodes); return; }
+        [...ch.attributes].forEach(a => {
+          const n = a.name.toLowerCase();
+          if (tag === "A" && n === "href") return;
+          if ((tag === "TD" || tag === "TH") && (n === "colspan" || n === "rowspan")) return;
+          ch.removeAttribute(a.name);
+        });
+        if (tag === "A") {
+          const href = (ch.getAttribute("href") || "").trim();
+          if (/^(https?:|mailto:)/i.test(href)) {
+            ch.setAttribute("target", "_blank");
+            ch.setAttribute("rel", "noopener noreferrer");
+          } else {
+            ch.removeAttribute("href");
+          }
+        }
+      });
+    };
+    walk(root);
+    return root.innerHTML;
+  }
+  function plainToHtml(t) {
+    t = String(t || "").replace(/\r/g, "");
+    let h = esc(t);
+    h = h.replace(/(https?:\/\/[^\s<]+[^\s<.,;:)\]])/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    return '<div class="em-plain">' + h + '</div>';
+  }
+  function senderName(from) {
+    const f = String(from || "").trim();
+    const m = f.match(/^"?([^"<]+?)"?\s*<([^>]+)>$/);
+    if (m) return { name: m[1].trim(), addr: m[2].trim() };
+    return { name: f.replace(/[<>]/g, ""), addr: /@/.test(f) ? f.replace(/[<>]/g, "") : "" };
+  }
+  function emailCardHtml(e) {
+    const sn = senderName(e.from);
+    const body = e.bodyHtml && String(e.bodyHtml).trim() ? sanitizeEmailHtml(e.bodyHtml) : plainToHtml(e.bodyText);
+    const initial = (sn.name || sn.addr || "?").trim().charAt(0).toUpperCase();
+    return '<div class="em-card">' +
+      '<div class="em-card-head">' +
+        '<div class="em-subject">' + esc(e.subject || "(no subject)") + '</div>' +
+        '<div class="em-fromline">' +
+          '<div class="em-avatar">' + esc(initial) + '</div>' +
+          '<div><div class="em-fromname">' + esc(sn.name) + (sn.addr && sn.addr !== sn.name ? ' <span>&lt;' + esc(sn.addr) + '&gt;</span>' : '') + '</div>' +
+          '<div class="em-toline">to ' + esc(e.to || e.inbox || "me") + '</div></div>' +
+          '<div class="em-date num">' + esc(fmtStamp(e.date)) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="em-body">' + body + '</div>' +
+    '</div>';
+  }
+  function emailSectionHtml(r, key, view, extraGrid) {
+    const rep = r.replyEmail || null, conf = r.confirmationEmail || null;
+    const both = rep && conf && rep.id !== conf.id;
+    let which = emailTab[key];
+    if (!which || (which === "reply" && !rep) || (which === "confirmation" && !conf)) {
+      which = rep ? "reply" : "confirmation";
+    }
+    if (rep && conf && rep.id === conf.id) which = "reply";
+    const e = which === "reply" ? (rep || conf) : (conf || rep);
+    const tabs = both
+      ? '<div class="em-tabs" data-ek="' + esc(key) + '">' +
+          '<button type="button" class="em-tab' + (which === "reply" ? " active" : "") + '" data-et="reply">Reply Email</button>' +
+          '<button type="button" class="em-tab' + (which === "confirmation" ? " active" : "") + '" data-et="confirmation">Confirmation Email</button>' +
+        '</div>'
+      : "";
+    return '<div class="em-bar"><div class="rd-grid">' +
+        rdField("From", e.from ? esc(e.from) : "", "Sender not recorded") +
+        rdField("To", (e.to || e.inbox) ? esc(e.to || e.inbox) : "", "Recipient not recorded") +
+        rdField("Subject", e.subject ? esc(e.subject) : "", "(no subject)") +
+        rdField("Date", esc(fmtStamp(e.date))) +
+        (e.inbox && e.to && e.to.indexOf(e.inbox) < 0 ? rdField("Inbox", esc(e.inbox)) : "") +
+      '</div>' +
+      (r.url ? '<div class="rd-actions"><a class="rd-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open Job Link &#8599;</a></div>' : '') +
+      '</div>' +
+      (extraGrid || "") +
+      tabs +
+      emailCardHtml(e);
+  }
+  function wireEmailTabs(container, rerender) {
+    container.querySelectorAll(".em-tabs .em-tab").forEach(btn => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const k = btn.parentElement.dataset.ek;
+        emailTab[k] = btn.dataset.et;
+        rerender();
+      });
+    });
+    container.querySelectorAll(".reply-detail a, .em-card a").forEach(a => a.addEventListener("click", ev => ev.stopPropagation()));
   }
 
   function wireReplyRows(container) {
     container.querySelectorAll(".act-row.expandable").forEach(row => {
       const toggle = () => {
         const k = row.dataset.rk;
-        if (openReplies.has(k)) openReplies.delete(k); else openReplies.add(k);
+        const wasOpen = openReplies.has(k);
+        openReplies.clear();
+        if (!wasOpen) openReplies.add(k);
         renderReplies();
         const again = container.querySelector('.act-row.expandable[data-rk="' + CSS.escape(k) + '"]');
         if (again) again.focus({ preventScroll: true });
@@ -2130,14 +2286,16 @@
   function renderReplies() {
     const outs = getOuts();
     const prio = outs.filter(r => r.status !== "Rejected");
-    $("replies-priority").innerHTML = prio.map(r => replyRowHtml(r, true)).join("")
+    $("replies-priority").innerHTML = prio.map((r, i) => replyRowHtml(r, true, "active-" + i)).join("")
       || '<div style="color:var(--text-2);padding:12px 0;">No active interviews or assessments yet.</div>';
 
     const filt = state.outcomeFilter === "all" ? outs : outs.filter(r => r.status === state.outcomeFilter);
     $("replies-summary").textContent = filt.length + " outcomes shown (" + outs.length + " total) \u00b7 click a row to expand the email";
-    $("replies-timeline").innerHTML = filt.slice(0, 40).map(r => replyRowHtml(r, false)).join("");
+    $("replies-timeline").innerHTML = filt.slice(0, 40).map((r, i) => replyRowHtml(r, false, "timeline-" + i)).join("");
     wireReplyRows($("replies-priority"));
     wireReplyRows($("replies-timeline"));
+    wireEmailTabs($("replies-priority"), renderReplies);
+    wireEmailTabs($("replies-timeline"), renderReplies);
   }
 
   function renderSources() {
@@ -2192,7 +2350,7 @@
   const openApps = new Set();
   function appKey(r) { return [r.date, r.company, r.role, r.jobId || ""].join("|"); }
   function noteLines(t) { return String(t || "").split(/\s+\|\s+/).map(x => x.trim()).filter(Boolean).join("\n"); }
-  function appDetailHtml(r) {
+  function appDetailHtml(r, key) {
     const logs = Array.isArray(r.replyLog) ? r.replyLog : [];
     const subjects = logs.length
       ? logs.map(l => esc(l.subject || "(no subject)")).filter((v, i, a) => a.indexOf(v) === i).join("<br>")
@@ -2200,10 +2358,19 @@
     const notes = noteLines(r.appNotes);
     const rnotes = noteLines(r.replyNotes);
     const showReplyNotes = rnotes && rnotes !== notes;
-    return '<div class="reply-detail">' +
+    const head = '<div class="reply-detail">' +
       '<div class="rd-head"><span><span class="badge st-' + esc(r.status) + '">' + esc(r.status) + '</span>' +
         (r.replyStatus && r.replyStatus !== r.status ? ' <span class="badge st-' + esc(r.replyStatus) + '" style="margin-left:6px">Reply: ' + esc(r.replyStatus) + '</span>' : '') +
-        '</span><span class="rd-when num">Applied ' + esc(fmtStamp(r.appliedAt, r.date)) + '</span></div>' +
+        '</span><span class="rd-when num">Applied ' + esc(fmtStamp(r.appliedAt, r.date)) + '</span></div>';
+    if (r.replyEmail || r.confirmationEmail) {
+      return head + emailSectionHtml(r, key || appKey(r), "ledger",
+        '<div class="rd-grid" style="margin-top:10px">' +
+          rdField("Applied By", r.by ? esc(r.by) : "") +
+          rdField("Role", esc(r.role) + ' <span style="color:var(--text-2)">&middot; ' + esc(r.source) + '</span>') +
+          (r.jobId ? rdField("Job ID", esc(r.jobId)) : "") +
+        '</div>') + '</div>';
+    }
+    return head +
       '<div class="rd-grid">' +
         rdField("Email Used (Inbox)", r.emailUsed ? esc(r.emailUsed) : "", "Inbox not recorded") +
         rdField("Applied", esc(fmtStamp(r.appliedAt, r.date))) +
@@ -2214,7 +2381,7 @@
         rdField("Role", esc(r.role) + ' <span style="color:var(--text-2)">&middot; ' + esc(r.source) + '</span>') +
         (r.jobId ? rdField("Job ID", esc(r.jobId)) : "") +
       '</div>' +
-      '<div class="rd-body-label">Application Notes (as recorded)</div>' +
+      '<div class="rd-body-label em-note-label">Summary note (full email not cached)</div>' +
       '<div class="rd-body">' + (notes ? esc(notes) : '<span style="color:var(--text-3);font-style:italic">No notes recorded.</span>') + '</div>' +
       (showReplyNotes ? '<div class="rd-body-label">Reply Details (as recorded)</div><div class="rd-body">' + esc(rnotes) + '</div>' : '') +
       (r.url ? '<div class="rd-actions"><a class="rd-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open Job Link &#8599;</a></div>' : '') +
@@ -2225,7 +2392,9 @@
     tb.querySelectorAll("tr.app-row").forEach(row => {
       const toggle = () => {
         const k = row.dataset.ak;
-        if (openApps.has(k)) openApps.delete(k); else openApps.add(k);
+        const wasOpen = openApps.has(k);
+        openApps.clear();
+        if (!wasOpen) openApps.add(k);
         renderApplications();
         const again = [...tb.querySelectorAll("tr.app-row")].find(x => x.dataset.ak === k);
         if (again) again.focus({ preventScroll: true });
@@ -2234,6 +2403,7 @@
       row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     });
     tb.querySelectorAll("a").forEach(a => a.addEventListener("click", e => e.stopPropagation()));
+    wireEmailTabs(tb, renderApplications);
   }
 
   function renderAll() {
